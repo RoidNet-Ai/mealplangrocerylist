@@ -71,14 +71,16 @@ class _GroceryPageState extends State<GroceryPage> {
             const SizedBox(height: 6),
             Row(
               children: [
-                Text(
-                  s.f('picked', [
-                    '$picked',
-                    '${lines.length + extrasAll.length}',
-                  ]),
-                  style: Theme.of(context).textTheme.bodySmall,
+                Expanded(
+                  child: Text(
+                    s.f('picked', [
+                      '$picked',
+                      '${lines.length + extrasAll.length}',
+                    ]),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
                 ),
-                const Spacer(),
+                const SizedBox(width: 8),
                 FilterChip(
                   label: Text(s.t('only_left')),
                   selected: _onlyLeft,
