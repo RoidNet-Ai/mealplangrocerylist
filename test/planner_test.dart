@@ -141,4 +141,74 @@ void main() {
     expect(Planner.formatQty(2.2, 'piece'), '3 pieces');
     expect(Planner.formatQty(1200, 'g', arabic: true), '1.2 كغ');
   });
+
+  test('a pot can be swapped without losing its nights or the plan id', () {
+    final plan = planner.buildPlan(
+      people: 4,
+      dinners: 6,
+      packId: 'levantine',
+      diet: 'any',
+      allowLeftovers: true,
+      seed: 11,
+    );
+    final pot = plan.cookingSlots.first;
+    final alt = planner.alternatives(plan).first;
+    final next = plan.withRecipeAt(pot.dinnerIndex, alt);
+    expect(
+      next.createdAt,
+      plan.createdAt,
+      reason: 'shopping ticks stay attached',
+    );
+    expect(next.slots.length, plan.slots.length);
+    expect(
+      next.cookingSlots
+          .firstWhere((s) => s.dinnerIndex == pot.dinnerIndex)
+          .servings,
+      pot.servings,
+    );
+    var seen = false;
+    for (final slot in next.slots.where(
+      (s) => s.dinnerIndex >= pot.dinnerIndex,
+    )) {
+      if (!slot.isLeftover) {
+        if (seen) break;
+        seen = true;
+      }
+      expect(slot.recipe.id, alt.id);
+    }
+    final lines = planner.groceryList(next).map((l) => l.ingredientId).toSet();
+    expect(
+      alt.ingredients.any((i) => lines.contains(i.ingredientId)),
+      isTrue,
+      reason: 'the shopping list follows the new recipe',
+    );
+  });
+
+  test('skipping a night drops its shopping lines and can be undone', () {
+    final plan = planner.buildPlan(
+      people: 3,
+      dinners: 5,
+      packId: 'gulf',
+      diet: 'any',
+      allowLeftovers: true,
+      seed: 3,
+    );
+    final pot = plan.cookingSlots.first;
+    final before = planner.groceryList(plan).length;
+    final skipped = plan.skipPot(pot.dinnerIndex);
+    expect(
+      skipped.activeCookingSlots.length,
+      plan.activeCookingSlots.length - 1,
+    );
+    expect(planner.groceryList(skipped).length, lessThan(before));
+    final back = Plan.fromJson(skipped.toJson(), repo);
+    expect(back.skipped, {pot.dinnerIndex});
+    expect(
+      planner.groceryList(back).length,
+      planner.groceryList(skipped).length,
+    );
+    final restored = skipped.restorePot(pot.dinnerIndex);
+    expect(restored.skipped, isEmpty);
+    expect(planner.groceryList(restored).length, before);
+  });
 }

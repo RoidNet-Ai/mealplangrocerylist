@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
 import '../../core/theme.dart';
+import '../../data/models.dart';
 import '../../data/planner.dart';
 import '../recipes/recipe_page.dart';
 import 'grocery_page.dart';
@@ -16,6 +17,90 @@ class PlanPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final s = app.s;
+    final plan = app.plan ?? this.plan;
+
+    Future<void> swap(MealSlot slot) async {
+      final options = app.planner.alternatives(plan);
+      final picked = await showModalBottomSheet<Recipe>(
+        context: context,
+        showDragHandle: true,
+        builder: (ctx) => SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                child: Text(
+                  s.t('choose_recipe'),
+                  style: Theme.of(ctx).textTheme.titleMedium,
+                ),
+              ),
+              if (options.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Text(s.t('no_other_recipe')),
+                )
+              else
+                Flexible(
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: options.length,
+                    itemBuilder: (ctx, i) {
+                      final recipe = options[i];
+                      return ListTile(
+                        title: Text(recipe.name(s.code)),
+                        subtitle: Text(
+                          '${s.f('serves', [s.digits(recipe.baseServings)])} · '
+                          '${s.digits(recipe.totalMin)} ${s.code == 'ar' ? 'دقيقة' : 'min'}',
+                        ),
+                        trailing: const Icon(Icons.swap_horiz),
+                        onTap: () => Navigator.of(ctx).pop(recipe),
+                      );
+                    },
+                  ),
+                ),
+            ],
+          ),
+        ),
+      );
+      if (picked == null) return;
+      await app.setPlan(plan.withRecipeAt(slot.dinnerIndex, picked));
+    }
+
+    Future<void> skip(MealSlot slot) =>
+        app.setPlan(plan.skipPot(slot.dinnerIndex));
+
+    Future<void> restore(MealSlot slot) =>
+        app.setPlan(plan.restorePot(slot.dinnerIndex));
+
+    final rows = <Widget>[];
+    MealSlot? cook;
+    final leftovers = <MealSlot>[];
+    void flush() {
+      final pot = cook;
+      if (pot == null) return;
+      if (plan.skipped.contains(pot.dinnerIndex)) {
+        rows.add(_SkippedCard(slot: pot, onRestore: () => restore(pot)));
+      } else {
+        rows.add(
+          _PotCard(slot: pot, onSwap: () => swap(pot), onSkip: () => skip(pot)),
+        );
+        for (final row in leftovers) {
+          rows.add(_LeftoverRow(slot: row));
+        }
+      }
+      leftovers.clear();
+    }
+
+    for (final slot in plan.slots) {
+      if (slot.isLeftover) {
+        leftovers.add(slot);
+      } else {
+        flush();
+        cook = slot;
+      }
+    }
+    flush();
 
     return Scaffold(
       appBar: AppBar(title: Text(s.t('your_week'))),
@@ -31,10 +116,7 @@ class PlanPage extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 12),
-                  for (final slot in plan.slots)
-                    slot.isLeftover
-                        ? _LeftoverRow(slot: slot)
-                        : _PotCard(slot: slot),
+                  ...rows,
                 ],
               ),
             ),
@@ -57,7 +139,7 @@ class PlanPage extends StatelessWidget {
                       Expanded(
                         child: OutlinedButton.icon(
                           icon: const Icon(Icons.shuffle),
-                          onPressed: () {
+                          onPressed: () async {
                             final next = app.planner.buildPlan(
                               people: plan.people,
                               dinners: plan.dinners,
@@ -65,12 +147,7 @@ class PlanPage extends StatelessWidget {
                               diet: plan.diet,
                               allowLeftovers: plan.allowLeftovers,
                             );
-                            app.setPlan(next);
-                            Navigator.of(context).pushReplacement(
-                              MaterialPageRoute(
-                                builder: (_) => PlanPage(plan: next),
-                              ),
-                            );
+                            await app.setPlan(next);
                           },
                           label: Text(s.t('shuffle')),
                         ),
@@ -101,9 +178,15 @@ class PlanPage extends StatelessWidget {
 }
 
 class _PotCard extends StatelessWidget {
-  const _PotCard({required this.slot});
+  const _PotCard({
+    required this.slot,
+    required this.onSwap,
+    required this.onSkip,
+  });
 
   final MealSlot slot;
+  final VoidCallback onSwap;
+  final VoidCallback onSkip;
 
   @override
   Widget build(BuildContext context) {
@@ -150,9 +233,61 @@ class _PotCard extends StatelessWidget {
                   ],
                 ),
               ),
+              PopupMenuButton<int>(
+                tooltip: s.t('swap_recipe'),
+                icon: const Icon(Icons.more_vert, size: 20),
+                onSelected: (choice) => choice == 0 ? onSwap() : onSkip(),
+                itemBuilder: (context) => [
+                  PopupMenuItem(value: 0, child: Text(s.t('swap_recipe'))),
+                  PopupMenuItem(value: 1, child: Text(s.t('skip_night'))),
+                ],
+              ),
               const Icon(Icons.chevron_right),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SkippedCard extends StatelessWidget {
+  const _SkippedCard({required this.slot, required this.onRestore});
+
+  final MealSlot slot;
+  final VoidCallback onRestore;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context).s;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      color: AppTheme.sand.withValues(alpha: 0.5),
+      elevation: 0,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          children: [
+            _DayBadge(day: slot.dinnerIndex),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    s.t('no_cook'),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    slot.recipe.name(s.code),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+            TextButton(onPressed: onRestore, child: Text(s.t('restore_night'))),
+          ],
         ),
       ),
     );

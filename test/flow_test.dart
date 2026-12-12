@@ -95,6 +95,31 @@ void main() {
     await tester.tap(find.text('قائمة التسوق'));
     await tester.pumpAndSettle();
     expect(tester.widget<CheckboxListTile>(first).value, isTrue);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('استبدال الوصفة').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('استبدال الوصفة').last);
+    await tester.pumpAndSettle();
+    await snap('meal-swap-ar');
+    final choice = find.byType(ListTile).first;
+    final chosen = ((tester.widget<ListTile>(choice).title) as Text).data!;
+    await tester.tap(choice);
+    await tester.pumpAndSettle();
+    expect(
+      find.text(chosen),
+      findsWidgets,
+      reason: 'the pot took the new recipe',
+    );
+    await tester.tap(find.byTooltip('استبدال الوصفة').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('لا طبخ هذه الليلة').last);
+    await tester.pumpAndSettle();
+    expect(find.text('لا طبخ'), findsWidgets);
+    await snap('meal-plan-skip-ar');
+    await tester.tap(find.text('أعدها إلى الخطة'));
+    await tester.pumpAndSettle();
+    expect(find.text('لا طبخ'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

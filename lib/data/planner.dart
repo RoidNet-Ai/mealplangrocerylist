@@ -35,6 +35,7 @@ class Plan {
     required this.seed,
     required this.slots,
     required this.createdAt,
+    this.skipped = const {},
   });
 
   final int people;
@@ -46,9 +47,68 @@ class Plan {
   final List<MealSlot> slots;
   final DateTime createdAt;
 
+  /// Dinner indexes of pots the user chose not to cook (eating out, away).
+  final Set<int> skipped;
+
   /// Distinct pots to cook, in order.
   List<MealSlot> get cookingSlots =>
       slots.where((s) => !s.isLeftover).toList(growable: false);
+
+  /// Pots that still go on the shopping list.
+  List<MealSlot> get activeCookingSlots =>
+      cookingSlots.where((s) => !skipped.contains(s.dinnerIndex)).toList();
+
+  Set<String> get usedRecipeIds => {for (final s in slots) s.recipe.id};
+
+  Plan copyWith({List<MealSlot>? slots, Set<int>? skipped}) => Plan(
+    people: people,
+    dinners: dinners,
+    packId: packId,
+    diet: diet,
+    allowLeftovers: allowLeftovers,
+    seed: seed,
+    slots: slots ?? this.slots,
+    createdAt: createdAt,
+    skipped: skipped ?? this.skipped,
+  );
+
+  /// Puts another recipe in the pot that cooks on [dinnerIndex], keeping the
+  /// nights it covers and the portions it was planned for.
+  Plan withRecipeAt(int dinnerIndex, Recipe recipe) {
+    final next = <MealSlot>[];
+    var current = recipe;
+    for (final s in slots) {
+      if (!s.isLeftover) {
+        if (s.dinnerIndex == dinnerIndex) current = recipe;
+        next.add(
+          MealSlot(
+            recipe: s.dinnerIndex == dinnerIndex ? recipe : s.recipe,
+            people: s.people,
+            servings: s.servings,
+            dinnerIndex: s.dinnerIndex,
+            isLeftover: false,
+          ),
+        );
+      } else {
+        next.add(
+          MealSlot(
+            recipe: current,
+            people: s.people,
+            servings: s.servings,
+            dinnerIndex: s.dinnerIndex,
+            isLeftover: true,
+          ),
+        );
+      }
+    }
+    return copyWith(slots: next);
+  }
+
+  /// Drops this pot, and its leftover night, from the shopping list.
+  Plan skipPot(int dinnerIndex) => copyWith(skipped: {...skipped, dinnerIndex});
+
+  Plan restorePot(int dinnerIndex) =>
+      copyWith(skipped: {...skipped}..remove(dinnerIndex));
 
   Map<String, dynamic> toJson() => {
     'people': people,
@@ -58,6 +118,7 @@ class Plan {
     'allowLeftovers': allowLeftovers,
     'seed': seed,
     'createdAt': createdAt.toIso8601String(),
+    'skipped': skipped.toList(),
     'slots': [
       for (final s in slots)
         {
@@ -79,6 +140,7 @@ class Plan {
       allowLeftovers: json['allowLeftovers'] as bool,
       seed: json['seed'] as int,
       createdAt: DateTime.parse(json['createdAt'] as String),
+      skipped: ((json['skipped'] as List?) ?? const []).cast<int>().toSet(),
       slots: [
         for (final raw in (json['slots'] as List<dynamic>))
           if (repo.recipe((raw as Map<String, dynamic>)['recipeId'] as String)
@@ -222,10 +284,22 @@ class Planner {
     );
   }
 
+  /// Recipes that could replace a pot: same diet, not already in the week.
+  List<Recipe> alternatives(Plan plan) {
+    final used = plan.usedRecipeIds;
+    return _candidates(plan.diet).where((r) => !used.contains(r.id)).toList()
+      ..sort((a, b) {
+        final packA = a.cuisine == plan.packId ? 0 : 1;
+        final packB = b.cuisine == plan.packId ? 0 : 1;
+        if (packA != packB) return packA.compareTo(packB);
+        return a.name('en').compareTo(b.name('en'));
+      });
+  }
+
   /// Totals the ingredients of every cooked pot, scaled to its servings.
   List<GroceryLine> groceryList(Plan plan) {
     final merged = <String, GroceryLine>{};
-    for (final slot in plan.cookingSlots) {
+    for (final slot in plan.activeCookingSlots) {
       final factor = slot.servings / slot.recipe.baseServings;
       for (final item in slot.recipe.ingredients) {
         final normalised = _normalise(item.unit, item.qty * factor);
