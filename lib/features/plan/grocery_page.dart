@@ -54,6 +54,11 @@ class GroceryPage extends StatelessWidget {
               s.t('grocery_sub'),
               style: Theme.of(context).textTheme.bodyMedium,
             ),
+            const SizedBox(height: 6),
+            Text(
+              s.f('picked', ['$picked', '${lines.length + extras.length}']),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
             const SizedBox(height: 12),
             Card(
               margin: EdgeInsets.zero,
@@ -144,11 +149,6 @@ class GroceryPage extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                s.f('picked', ['$picked', '${lines.length + extras.length}']),
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              const SizedBox(height: 8),
               Row(
                 children: [
                   Expanded(
