@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mealplangrocerylist/app.dart';
+import 'package:mealplangrocerylist/data/planner.dart';
 import 'package:mealplangrocerylist/data/repository.dart';
 import 'package:mealplangrocerylist/data/storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -132,6 +133,76 @@ void main() {
     await tester.tap(find.widgetWithText(CheckboxListTile, 'قهوة'));
     await tester.pumpAndSettle();
     await snap('meal-grocery-extras-ar');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('saved weeks list their dishes and open as the current plan', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({'lang': 'ar'});
+    final storage = (await tester.runAsync(Storage.load))!;
+    final repo = (await tester.runAsync(ContentRepository.load))!;
+    final plan = Planner(repo).buildPlan(
+      people: 4,
+      dinners: 4,
+      packId: 'levantine',
+      diet: 'any',
+      allowLeftovers: true,
+      seed: 5,
+    );
+    await storage.savePlan(plan.toJson());
+    final key = GlobalKey();
+    final capture = Platform.environment['QA_SHOTS'] == '1';
+    if (capture) {
+      await tester.runAsync(() async {
+        for (final (family, path) in [
+          ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
+          (
+            'MaterialIcons',
+            '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+          ),
+        ]) {
+          final bytes = ByteData.sublistView(File(path).readAsBytesSync());
+          await (FontLoader(family)..addFont(Future.value(bytes))).load();
+        }
+      });
+    }
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: key,
+        child: MealPlanApp(storage: storage, repo: repo),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('خطط محفوظة'));
+    await tester.pumpAndSettle();
+    final dish = plan.cookingSlots.first.recipe.name('ar');
+    expect(find.textContaining(dish), findsOneWidget);
+    expect(find.text('تبقى آخر ١٠ أسابيع على هذا الجهاز.'), findsOneWidget);
+    expect(
+      find.byIcon(Icons.delete_outline),
+      findsNothing,
+      reason: 'delete sits behind the row menu',
+    );
+    if (capture) {
+      await tester.runAsync(() async {
+        final image =
+            await (key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary)
+                .toImage();
+        final data = (await image.toByteData(format: ui.ImageByteFormat.png))!;
+        File('/downloads/meal-saved-ar.png')
+            .writeAsBytesSync(data.buffer.asUint8List());
+        image.dispose();
+      });
+    }
+    await tester.tap(find.textContaining(dish).first);
+    await tester.pumpAndSettle();
+    expect(find.text('أسبوعك'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

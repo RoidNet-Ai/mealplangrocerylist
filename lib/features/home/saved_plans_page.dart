@@ -7,6 +7,33 @@ import '../plan/plan_page.dart';
 class SavedPlansPage extends StatelessWidget {
   const SavedPlansPage({super.key});
 
+  Future<void> deleteSaved(
+    BuildContext context,
+    AppState app,
+    Map<String, dynamic> raw,
+  ) async {
+    final s = app.s;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(s.t('delete_plan')),
+        content: Text(s.t('delete_plan_ask')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(s.t('cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(s.t('delete_plan')),
+          ),
+        ],
+      ),
+    );
+    if (yes != true) return;
+    await app.deleteSaved(raw['createdAt'] as String);
+  }
+
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
@@ -27,10 +54,20 @@ class SavedPlansPage extends StatelessWidget {
               ),
             )
           : ListView.separated(
-              padding: const EdgeInsets.all(16),
-              itemCount: saved.length,
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              itemCount: saved.length + 1,
               separatorBuilder: (_, _) => const SizedBox(height: 10),
               itemBuilder: (context, index) {
+                if (index == saved.length) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    child: Text(
+                      s.t('saved_footer'),
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  );
+                }
                 final raw = saved[index];
                 final plan = Plan.fromJson(raw, app.repo);
                 final date = plan.createdAt;
@@ -40,22 +77,45 @@ class SavedPlansPage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16),
                     ),
                     title: Text(s.weekSummary(plan.dinners, plan.people)),
-                    subtitle: Text(
-                      s.digits(
-                        '${date.day.toString().padLeft(2, '0')}.'
-                        '${date.month.toString().padLeft(2, '0')}.'
-                        '${date.year}',
-                      ),
+                    subtitle: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          s.digits(
+                            '${date.day.toString().padLeft(2, '0')}.'
+                            '${date.month.toString().padLeft(2, '0')}.'
+                            '${date.year}',
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          plan.cookingSlots
+                              .map((slot) => slot.recipe.name(s.code))
+                              .take(3)
+                              .join(s.rtl ? '، ' : ', '),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
                     ),
-                    trailing: IconButton(
-                      tooltip: s.t('delete_plan'),
-                      icon: const Icon(Icons.delete_outline),
-                      onPressed: () =>
-                          app.deleteSaved(raw['createdAt'] as String),
+                    trailing: PopupMenuButton<String>(
+                      tooltip: s.t('plan_options'),
+                      icon: const Icon(Icons.more_vert, size: 20),
+                      onSelected: (_) => deleteSaved(context, app, raw),
+                      itemBuilder: (context) => [
+                        PopupMenuItem(
+                          value: 'delete',
+                          child: Text(s.t('delete_plan')),
+                        ),
+                      ],
                     ),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => PlanPage(plan: plan)),
-                    ),
+                    onTap: () async {
+                      await app.setPlan(plan);
+                      if (!context.mounted) return;
+                      await Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => PlanPage(plan: plan)),
+                      );
+                    },
                   ),
                 );
               },

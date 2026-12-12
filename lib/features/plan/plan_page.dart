@@ -17,7 +17,9 @@ class PlanPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final s = app.s;
-    final plan = app.plan ?? this.plan;
+    final plan = app.plan?.createdAt == this.plan.createdAt
+        ? app.plan!
+        : this.plan;
 
     Future<void> swap(MealSlot slot) async {
       final options = app.planner.alternatives(plan);
