@@ -73,18 +73,22 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.runAsync(() async {
-      for (final (family, path) in [
-        ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
-        (
-          'MaterialIcons',
-          '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
-        ),
-      ]) {
-        final bytes = ByteData.sublistView(File(path).readAsBytesSync());
-        await (FontLoader(family)..addFont(Future.value(bytes))).load();
-      }
-    });
+    final capture = Platform.environment['QA_SHOTS'] == '1';
+    if (capture) {
+      final root = Platform.environment['FLUTTER_ROOT'] ?? '/tmp/flutter';
+      await tester.runAsync(() async {
+        for (final (family, path) in [
+          ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
+          (
+            'MaterialIcons',
+            '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+          ),
+        ]) {
+          final bytes = ByteData.sublistView(File(path).readAsBytesSync());
+          await (FontLoader(family)..addFont(Future.value(bytes))).load();
+        }
+      });
+    }
     final key = GlobalKey();
     await tester.pumpWidget(
       RepaintBoundary(
@@ -123,7 +127,7 @@ void main() {
     expect(find.text('تم تجهيز ٠ من أصل ٢٥'), findsOneWidget);
     expect(find.text('تم تجهيز ٠ من أصل ٥٢'), findsOneWidget);
     expect(find.text('تم تجهيز ٠ من أصل ١٠٤'), findsOneWidget);
-    if (Platform.environment['QA_SHOTS'] == '1') {
+    if (capture) {
       await tester.runAsync(() async {
         final image =
             await (key.currentContext!.findRenderObject()!
