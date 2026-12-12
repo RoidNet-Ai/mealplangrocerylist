@@ -133,6 +133,17 @@ void main() {
     await tester.tap(find.widgetWithText(CheckboxListTile, 'قهوة'));
     await tester.pumpAndSettle();
     await snap('meal-grocery-extras-ar');
+    // the shopping filter hides what is already ticked, and puts it back
+    await tester.ensureVisible(find.text('المتبقي فقط'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('المتبقي فقط'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<FilterChip>(find.byType(FilterChip)).selected, isTrue);
+    expect(find.text('قهوة'), findsNothing);
+    expect(find.widgetWithText(CheckboxListTile, 'قهوة'), findsNothing);
+    await tester.tap(find.text('المتبقي فقط'));
+    await tester.pumpAndSettle();
+    expect(find.text('قهوة'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

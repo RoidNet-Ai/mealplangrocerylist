@@ -5,18 +5,28 @@ import 'package:share_plus/share_plus.dart';
 import '../../app.dart';
 import '../../data/planner.dart';
 
-class GroceryPage extends StatelessWidget {
+class GroceryPage extends StatefulWidget {
   const GroceryPage({super.key, required this.plan});
 
   final Plan plan;
 
   @override
+  State<GroceryPage> createState() => _GroceryPageState();
+}
+
+class _GroceryPageState extends State<GroceryPage> {
+  bool _onlyLeft = false;
+
+  @override
   Widget build(BuildContext context) {
+    final plan = widget.plan;
     final app = AppScope.of(context);
     final s = app.s;
     final lines = app.planner.groceryList(plan);
+    final checked = app.checkedFor(plan);
     final byAisle = <String, List<GroceryLine>>{};
     for (final line in lines) {
+      if (_onlyLeft && checked.contains(line.ingredientId)) continue;
       final aisle = app.repo.ingredient(line.ingredientId).aisle;
       byAisle.putIfAbsent(aisle, () => []).add(line);
     }
@@ -28,12 +38,16 @@ class GroceryPage extends StatelessWidget {
                 (item) => lines.any((l) => l.ingredientId == item.ingredientId),
               )
               .toList();
-    final checked = app.checkedFor(plan);
-    final extras = app.extrasFor(plan).toList()..sort();
+    final extrasAll = app.extrasFor(plan).toList()..sort();
+    final extras = _onlyLeft
+        ? extrasAll.where((e) => !checked.contains('extra:$e')).toList()
+        : extrasAll;
     final picked =
         lines.where((l) => checked.contains(l.ingredientId)).length +
-        extras.where((e) => checked.contains('extra:$e')).length;
-    final recent = app.recentItems.where((r) => !extras.contains(r)).toList();
+        extrasAll.where((e) => checked.contains('extra:$e')).length;
+    final recent = app.recentItems
+        .where((r) => !extrasAll.contains(r))
+        .toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -55,9 +69,23 @@ class GroceryPage extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 6),
-            Text(
-              s.f('picked', ['$picked', '${lines.length + extras.length}']),
-              style: Theme.of(context).textTheme.bodySmall,
+            Row(
+              children: [
+                Text(
+                  s.f('picked', [
+                    '$picked',
+                    '${lines.length + extrasAll.length}',
+                  ]),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                const Spacer(),
+                FilterChip(
+                  label: Text(s.t('only_left')),
+                  selected: _onlyLeft,
+                  visualDensity: VisualDensity.compact,
+                  onSelected: (value) => setState(() => _onlyLeft = value),
+                ),
+              ],
             ),
             const SizedBox(height: 12),
             Card(
@@ -111,15 +139,17 @@ class GroceryPage extends StatelessWidget {
                 subtitle: s.t('staple_hint'),
               ),
               for (final item in staples)
-                CheckboxListTile(
-                  value: checked.contains(item.ingredientId),
-                  onChanged: (_) => app.toggleChecked(plan, item.ingredientId),
-                  controlAffinity: ListTileControlAffinity.leading,
-                  title: Text(
-                    app.repo.ingredient(item.ingredientId).name(s.code),
+                if (!_onlyLeft || !checked.contains(item.ingredientId))
+                  CheckboxListTile(
+                    value: checked.contains(item.ingredientId),
+                    onChanged: (_) =>
+                        app.toggleChecked(plan, item.ingredientId),
+                    controlAffinity: ListTileControlAffinity.leading,
+                    title: Text(
+                      app.repo.ingredient(item.ingredientId).name(s.code),
+                    ),
+                    subtitle: Text(item.note(s.code)),
                   ),
-                  subtitle: Text(item.note(s.code)),
-                ),
               const SizedBox(height: 16),
             ],
             for (final entry in byAisle.entries) ...[
