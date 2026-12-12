@@ -89,14 +89,40 @@ class _GroceryPageState extends State<GroceryPage> {
                 ),
               ],
             ),
-            const SizedBox(height: 12),
-            Card(
-              margin: EdgeInsets.zero,
-              child: ListTile(
-                leading: const Icon(Icons.add),
-                title: Text(s.t('add_own')),
-                subtitle: Text(s.t('add_item_hint')),
+            const SizedBox(height: 8),
+            // One action, so it gets one slim row instead of a card that ate
+            // the top of the screen before the first aisle.
+            Material(
+              color: Theme.of(context).colorScheme.secondaryContainer,
+              borderRadius: BorderRadius.circular(12),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
                 onTap: () => addExtra(context, app, plan),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.add, size: 20),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              s.t('add_own'),
+                              style: Theme.of(context).textTheme.titleSmall,
+                            ),
+                            Text(
+                              s.t('add_item_hint'),
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Icon(Icons.chevron_left, size: 20),
+                    ],
+                  ),
+                ),
               ),
             ),
             if (recent.isNotEmpty) ...[
