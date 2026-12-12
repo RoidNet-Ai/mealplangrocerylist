@@ -48,7 +48,7 @@ class GroceryPage extends StatelessWidget {
       ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
           children: [
             Text(
               s.t('grocery_sub'),
