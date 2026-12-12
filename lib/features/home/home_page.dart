@@ -82,7 +82,40 @@ class HomePage extends StatelessWidget {
               style: theme.textTheme.bodyLarge,
             ),
             const SizedBox(height: 20),
-            for (var i = 0; i < days; i++) ...[
+            if (plan == null)
+              Container(
+                padding: const EdgeInsets.fromLTRB(18, 24, 18, 22),
+                decoration: BoxDecoration(
+                  border: Border.all(color: theme.colorScheme.outlineVariant),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Column(
+                  children: [
+                    Icon(
+                      Icons.restaurant_menu,
+                      size: 38,
+                      color: theme.colorScheme.primary,
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      t('No plan yet', 'لا خطة بعد'),
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      t(
+                        'Pick your nights once, then shop and cook from one plan.',
+                        'اختر لياليك مرة واحدة، ثم تسوّق واطبخ من خطة واحدة.',
+                      ),
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
+              ),
+            for (var i = 0; i < (plan == null ? 0 : days); i++) ...[
               Builder(
                 builder: (context) {
                   final date = first.add(Duration(days: i));
