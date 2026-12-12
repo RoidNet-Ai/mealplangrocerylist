@@ -25,7 +25,10 @@ class HomePage extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => app.setLanguage(s.code == 'ar' ? 'en' : 'ar'),
-            child: Text(s.code == 'ar' ? 'EN' : 'عربي'),
+            child: Text(
+              s.code == 'ar' ? 'EN' : 'عربي',
+              style: TextStyle(fontFamily: s.rtl ? 'Noto Sans' : 'Almarai'),
+            ),
           ),
           IconButton(
             tooltip: s.t('settings'),

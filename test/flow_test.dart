@@ -26,7 +26,7 @@ void main() {
     if (capture) {
       await tester.runAsync(() async {
         for (final (family, path) in [
-          ('Noto Sans Arabic', 'assets/fonts/NotoSansArabic-Regular.ttf'),
+          ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
           (
             'MaterialIcons',
             '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',

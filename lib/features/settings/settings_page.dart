@@ -32,11 +32,17 @@ class SettingsPage extends StatelessWidget {
                       children: [
                         RadioListTile<String>(
                           value: 'en',
-                          title: Text('English'),
+                          title: Text(
+                            'English',
+                            style: TextStyle(fontFamily: 'Noto Sans'),
+                          ),
                         ),
                         RadioListTile<String>(
                           value: 'ar',
-                          title: Text('العربية'),
+                          title: Text(
+                            'العربية',
+                            style: TextStyle(fontFamily: 'Almarai'),
+                          ),
                         ),
                       ],
                     ),

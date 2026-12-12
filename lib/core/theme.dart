@@ -11,7 +11,7 @@ class AppTheme {
   static const Color ink = Color(0xFF2B2118);
   static const Color sand = Color(0xFFEFE3D0);
 
-  static ThemeData light() {
+  static ThemeData light({required bool arabic}) {
     final scheme = ColorScheme.fromSeed(
       seedColor: pomegranate,
       primary: pomegranate,
@@ -19,27 +19,40 @@ class AppTheme {
       surface: cream,
       brightness: Brightness.light,
     );
-    return _base(scheme, cream, ink);
+    return _base(scheme, cream, ink, arabic);
   }
 
-  static ThemeData dark() {
+  static ThemeData dark({required bool arabic}) {
     final scheme = ColorScheme.fromSeed(
       seedColor: pomegranate,
       primary: const Color(0xFFE8A08F),
       secondary: const Color(0xFFB6C48A),
       brightness: Brightness.dark,
     );
-    return _base(scheme, const Color(0xFF1A1512), const Color(0xFFF3E9DC));
+    return _base(
+      scheme,
+      const Color(0xFF1A1512),
+      const Color(0xFFF3E9DC),
+      arabic,
+    );
   }
 
-  static ThemeData _base(ColorScheme scheme, Color background, Color ink) {
+  static ThemeData _base(
+    ColorScheme scheme,
+    Color background,
+    Color ink,
+    bool arabic,
+  ) {
+    final family = arabic ? 'Almarai' : 'Noto Sans';
     final text = Typography.material2021().black.apply(
-      fontFamily: "Noto Sans Arabic",
+      fontFamily: family,
+      fontFamilyFallback: const ['Almarai', 'Noto Sans'],
       bodyColor: ink,
       displayColor: ink,
     );
     return ThemeData(
-      fontFamily: "Noto Sans Arabic",
+      fontFamily: family,
+      fontFamilyFallback: const ['Almarai', 'Noto Sans'],
       useMaterial3: true,
       colorScheme: scheme,
       scaffoldBackgroundColor: background,
@@ -78,8 +91,9 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: const TextStyle(
-            fontFamily: "Noto Sans Arabic",
+          textStyle: TextStyle(
+            fontFamily: family,
+            fontFamilyFallback: const ['Almarai', 'Noto Sans'],
             fontSize: 17,
             fontWeight: FontWeight.w600,
           ),

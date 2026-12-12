@@ -128,8 +128,8 @@ class _MealPlanAppState extends State<MealPlanApp> {
           return MaterialApp(
             title: s.t('app_name'),
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.light(),
-            darkTheme: AppTheme.dark(),
+            theme: AppTheme.light(arabic: s.rtl),
+            darkTheme: AppTheme.dark(arabic: s.rtl),
             themeMode: ThemeMode.system,
             builder: (context, child) => Directionality(
               textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
