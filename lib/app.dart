@@ -39,6 +39,26 @@ class AppState extends ChangeNotifier {
   Set<String> checkedFor(Plan plan) =>
       storage.checkedFor(plan.createdAt.toIso8601String());
   List<Map<String, dynamic>> get savedPlans => _saved;
+  Set<String> extrasFor(Plan plan) =>
+      storage.extrasFor(plan.createdAt.toIso8601String());
+  List<String> get recentItems => storage.recentItems;
+
+  Future<void> addExtra(Plan plan, String text) async {
+    final clean = text.trim();
+    if (clean.isEmpty) return;
+    final next = extrasFor(plan)..add(clean);
+    await storage.setExtras(plan.createdAt.toIso8601String(), next);
+    await storage.rememberItem(clean);
+    notifyListeners();
+  }
+
+  Future<void> removeExtra(Plan plan, String text) async {
+    final next = extrasFor(plan)..remove(text);
+    await storage.setExtras(plan.createdAt.toIso8601String(), next);
+    final checked = checkedFor(plan)..remove('extra:$text');
+    await storage.setChecked(plan.createdAt.toIso8601String(), checked);
+    notifyListeners();
+  }
 
   void restore() {
     final raw = storage.lastPlan;

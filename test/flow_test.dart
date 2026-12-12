@@ -120,6 +120,18 @@ void main() {
     await tester.tap(find.text('أعدها إلى الخطة'));
     await tester.pumpAndSettle();
     expect(find.text('لا طبخ'), findsNothing);
+    await tester.tap(find.text('قائمة التسوق'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('هل تحتاج شيئًا آخر؟'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'قهوة');
+    await tester.tap(find.text('أضف'));
+    await tester.pumpAndSettle();
+    expect(find.text('قهوة'), findsOneWidget);
+    expect(find.text('إضافاتي'), findsWidgets);
+    await tester.tap(find.widgetWithText(CheckboxListTile, 'قهوة'));
+    await tester.pumpAndSettle();
+    await snap('meal-grocery-extras-ar');
     expect(tester.takeException(), isNull);
   });
 }

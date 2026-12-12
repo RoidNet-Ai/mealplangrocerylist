@@ -13,6 +13,8 @@ class Storage {
   static const _checkedKey = 'checked';
   static const _planKey = 'plan';
   static const _savedKey = 'saved_plans';
+  static const _extrasKey = 'extras';
+  static const _recentKey = 'recent_items';
   static const _maxSaved = 10;
 
   static Future<Storage> load() async =>
@@ -63,6 +65,23 @@ class Storage {
       ..insert(0, plan);
     final trimmed = list.take(_maxSaved).toList();
     await _prefs.setString(_savedKey, jsonEncode(trimmed));
+  }
+
+  Set<String> extrasFor(String planId) =>
+      (_prefs.getStringList('$_extrasKey:$planId') ?? []).toSet();
+
+  Future<void> setExtras(String planId, Set<String> items) async {
+    await _prefs.setStringList('$_extrasKey:$planId', items.toList());
+  }
+
+  List<String> get recentItems =>
+      (_prefs.getStringList(_recentKey) ?? const []).toList();
+
+  Future<void> rememberItem(String text) async {
+    final clean = text.trim();
+    if (clean.isEmpty) return;
+    final next = [clean, ...recentItems.where((x) => x != clean)];
+    await _prefs.setStringList(_recentKey, next.take(12).toList());
   }
 
   Future<void> deletePlan(String createdAt) async {

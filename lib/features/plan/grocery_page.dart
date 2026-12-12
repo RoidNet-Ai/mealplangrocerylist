@@ -29,7 +29,11 @@ class GroceryPage extends StatelessWidget {
               )
               .toList();
     final checked = app.checkedFor(plan);
-    final picked = lines.where((l) => checked.contains(l.ingredientId)).length;
+    final extras = app.extrasFor(plan).toList()..sort();
+    final picked =
+        lines.where((l) => checked.contains(l.ingredientId)).length +
+        extras.where((e) => checked.contains('extra:$e')).length;
+    final recent = app.recentItems.where((r) => !extras.contains(r)).toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -50,6 +54,51 @@ class GroceryPage extends StatelessWidget {
               s.t('grocery_sub'),
               style: Theme.of(context).textTheme.bodyMedium,
             ),
+            const SizedBox(height: 12),
+            Card(
+              margin: EdgeInsets.zero,
+              child: ListTile(
+                leading: const Icon(Icons.add),
+                title: Text(s.t('add_own')),
+                subtitle: Text(s.t('add_item_hint')),
+                onTap: () => addExtra(context, app, plan),
+              ),
+            ),
+            if (recent.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Text(
+                s.t('recent_items'),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 4),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (final item in recent)
+                    ActionChip(
+                      label: Text(item),
+                      onPressed: () => app.addExtra(plan, item),
+                    ),
+                ],
+              ),
+            ],
+            if (extras.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              _SectionHeader(title: s.t('my_extras')),
+              for (final item in extras)
+                CheckboxListTile(
+                  value: checked.contains('extra:$item'),
+                  onChanged: (_) => app.toggleChecked(plan, 'extra:$item'),
+                  controlAffinity: ListTileControlAffinity.leading,
+                  title: Text(item),
+                  secondary: IconButton(
+                    tooltip: s.t('remove'),
+                    icon: const Icon(Icons.close, size: 18),
+                    onPressed: () => app.removeExtra(plan, item),
+                  ),
+                ),
+            ],
             const SizedBox(height: 16),
             if (staples.isNotEmpty) ...[
               _SectionHeader(
@@ -96,7 +145,7 @@ class GroceryPage extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                s.f('picked', ['$picked', '${lines.length}']),
+                s.f('picked', ['$picked', '${lines.length + extras.length}']),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: 8),
@@ -146,6 +195,35 @@ class GroceryPage extends StatelessWidget {
     );
   }
 
+  Future<void> addExtra(BuildContext context, AppState app, Plan plan) async {
+    final s = app.s;
+    var typed = '';
+    final text = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(s.t('add_own')),
+        content: TextField(
+          autofocus: true,
+          maxLength: 60,
+          onChanged: (v) => typed = v,
+          decoration: InputDecoration(labelText: s.t('my_extras')),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(s.t('cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(typed.trim()),
+            child: Text(s.t('add')),
+          ),
+        ],
+      ),
+    );
+    if (text == null || text.isEmpty) return;
+    await app.addExtra(plan, text);
+  }
+
   String _listText(BuildContext context, Plan plan, List<GroceryLine> lines) {
     final app = AppScope.of(context);
     final s = app.s;
@@ -153,6 +231,14 @@ class GroceryPage extends StatelessWidget {
       ..writeln(s.t('grocery_title'))
       ..writeln(s.weekSummary(plan.dinners, plan.people))
       ..writeln();
+    final extras = app.extrasFor(plan).toList()..sort();
+    if (extras.isNotEmpty) {
+      buffer.writeln('\n[${s.t('my_extras')}]');
+      for (final item in extras) {
+        final done = app.checkedFor(plan).contains('extra:$item');
+        buffer.writeln('${done ? '✔' : '•'} $item');
+      }
+    }
     String? aisle;
     for (final line in lines) {
       final info = app.repo.ingredient(line.ingredientId);
