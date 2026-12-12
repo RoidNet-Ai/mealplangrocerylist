@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
+import '../../core/count_pill.dart';
 import 'plan_page.dart';
 
 /// Four questions, one per screen, then the week.
@@ -207,12 +208,7 @@ class _StepperQuestion extends StatelessWidget {
               icon: Icons.remove,
               onPressed: value > min ? () => onChanged(value - 1) : null,
             ),
-            Text(
-              AppScope.of(context).s.digits(value),
-              style: theme.textTheme.displayMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
+            CountPill(text: AppScope.of(context).s.digits(value), large: true),
             _RoundButton(
               icon: Icons.add,
               onPressed: value < max ? () => onChanged(value + 1) : null,

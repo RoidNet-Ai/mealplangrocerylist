@@ -54,6 +54,23 @@ void main() {
     await tester.pumpAndSettle();
     await shot('06-recipe');
 
+    // The servings count sits between the two buttons: it has to read as a
+    // value at one and at twelve, on a real screen.
+    for (var i = 0; i < 20; i++) {
+      final minus = find.byIcon(Icons.remove);
+      if (minus.evaluate().isEmpty) break;
+      final button = tester.widget<IconButton>(minus.first);
+      if (button.onPressed == null) break;
+      await tester.tap(minus.first);
+      await tester.pumpAndSettle();
+    }
+    await shot('06b-servings-one');
+    for (var i = 0; i < 11; i++) {
+      await tester.tap(find.byIcon(Icons.add).first);
+      await tester.pumpAndSettle();
+    }
+    await shot('06c-servings-twelve');
+
     await tester.tap(find.text('ابدأ الطهي'));
     await tester.pumpAndSettle();
     await shot('07-cook');

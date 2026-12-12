@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
+import '../../core/count_pill.dart';
 import '../../data/models.dart';
 import '../../data/planner.dart';
 import '../plan/plan_page.dart';
@@ -261,10 +262,7 @@ class _ServingsStepper extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Text(
-            AppScope.of(context).s.digits(servings),
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
+          child: CountPill(text: AppScope.of(context).s.digits(servings)),
         ),
         IconButton.filledTonal(
           icon: const Icon(Icons.add),

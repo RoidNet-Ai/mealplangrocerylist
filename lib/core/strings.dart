@@ -222,8 +222,8 @@ class S {
     'leftover_note': 'البواقي',
     'subs': 'إذا نقصك شيء',
     'allergens': 'يحتوي',
-    'prep': 'تحضير %1 د',
-    'cook': 'طهي %1 د',
+    'prep': 'التحضير %1 د',
+    'cook': 'الطهي %1 د',
     'easy': 'سهل',
     'medium': 'متوسط',
     'hard': 'يحتاج صبرًا',
@@ -267,6 +267,9 @@ class S {
     }
     return f('week_summary', ['$meals', '$people']);
   }
+
+  /// Every Arabic string, for the spelling guard in the tests.
+  static Map<String, String> get bank => _ar;
 
   String t(String key) => (code == 'ar' ? _ar : _en)[key] ?? _en[key] ?? key;
 
