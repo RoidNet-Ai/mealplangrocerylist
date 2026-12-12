@@ -86,6 +86,9 @@ void main() {
     await snap('meal-grocery-ar');
     await tester.pumpWidget(const SizedBox.shrink());
     await mount();
+    await snap("meal-timeline-home-ar");
+    expect(find.text("عشاء هذا الأسبوع"), findsOneWidget);
+    expect(find.text("اليوم"), findsOneWidget);
     await tester.tap(find.text('افتح آخر خطة'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('قائمة التسوق'));

@@ -208,7 +208,7 @@ class S {
     'privacy': 'سياسة الخصوصية',
     'terms': 'شروط الاستخدام',
     'contact': 'تواصل معنا',
-    'developed': 'تطوير RoidNet',
+    'developed': 'تطوير رويد نت',
     'press_back': 'اضغط رجوع مرة أخرى للخروج',
     'delete_plan': 'حذف',
     'week_of': 'أسبوع %1',

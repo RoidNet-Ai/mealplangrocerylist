@@ -14,8 +14,8 @@ class AppTheme {
   static ThemeData light({required bool arabic}) {
     final scheme = ColorScheme.fromSeed(
       seedColor: pomegranate,
-      primary: pomegranate,
-      secondary: olive,
+      primary: olive,
+      secondary: pomegranate,
       surface: cream,
       brightness: Brightness.light,
     );
@@ -25,8 +25,8 @@ class AppTheme {
   static ThemeData dark({required bool arabic}) {
     final scheme = ColorScheme.fromSeed(
       seedColor: pomegranate,
-      primary: const Color(0xFFE8A08F),
-      secondary: const Color(0xFFB6C48A),
+      primary: const Color(0xFFBACB9C),
+      secondary: const Color(0xFFF3A291),
       brightness: Brightness.dark,
     );
     return _base(

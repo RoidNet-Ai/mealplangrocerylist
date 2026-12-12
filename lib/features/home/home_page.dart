@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
 import '../../core/theme.dart';
-import '../../data/planner.dart';
 import '../pantry/pantry_page.dart';
 import '../plan/plan_page.dart';
 import '../plan/wizard_page.dart';
@@ -18,198 +17,201 @@ class HomePage extends StatelessWidget {
     final app = AppScope.of(context);
     final s = app.s;
     final plan = app.plan;
-
+    final theme = Theme.of(context);
+    final now = DateTime.now();
+    final start = (plan?.createdAt ?? now).toLocal();
+    final first = DateTime.utc(start.year, start.month, start.day);
+    final today = DateTime.utc(now.year, now.month, now.day);
+    final days = plan?.slots.length ?? 4;
+    const en = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const ar = [
+      'الاثنين',
+      'الثلاثاء',
+      'الأربعاء',
+      'الخميس',
+      'الجمعة',
+      'السبت',
+      'الأحد',
+    ];
+    String t(String en, String ar) => s.rtl ? ar : en;
+    String n(int value) => s.rtl
+        ? value
+              .toString()
+              .split('')
+              .map((d) => '٠١٢٣٤٥٦٧٨٩'[int.parse(d)])
+              .join()
+        : '$value';
+    void open(Widget page) =>
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
     return Scaffold(
       appBar: AppBar(
         title: Text(s.t('app_name')),
         actions: [
-          TextButton(
-            onPressed: () => app.setLanguage(s.code == 'ar' ? 'en' : 'ar'),
-            child: Text(
-              s.code == 'ar' ? 'EN' : 'عربي',
-              style: TextStyle(fontFamily: s.rtl ? 'Noto Sans' : 'Almarai'),
-            ),
+          IconButton(
+            tooltip: t('Change language', 'تغيير اللغة'),
+            icon: const Icon(Icons.language),
+            onPressed: () => app.setLanguage(s.rtl ? 'en' : 'ar'),
           ),
           IconButton(
             tooltip: s.t('settings'),
             icon: const Icon(Icons.settings_outlined),
-            onPressed: () => Navigator.of(context)
-                .push(MaterialPageRoute(builder: (_) => const SettingsPage())),
+            onPressed: () => open(const SettingsPage()),
           ),
         ],
       ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
           children: [
-            _HeroCard(
-              title: s.t('plan_my_week'),
-              subtitle: s.t('tagline'),
-              onTap: () => _startPlan(context),
-            ),
-            if (plan != null) ...[
-              const SizedBox(height: 12),
-              _LastPlanCard(plan: plan),
-            ],
-            const SizedBox(height: 24),
-            _NavTile(
-              icon: Icons.menu_book_outlined,
-              title: s.t('recipes'),
-              subtitle: '${app.repo.recipes.length}',
-              onTap: () => Navigator.of(context)
-                  .push(MaterialPageRoute(builder: (_) => const RecipesPage())),
-            ),
-            const SizedBox(height: 10),
-            _NavTile(
-              icon: Icons.kitchen_outlined,
-              title: s.t('pantry'),
-              subtitle: '${app.repo.substitutions.length}',
-              onTap: () => Navigator.of(context)
-                  .push(MaterialPageRoute(builder: (_) => const PantryPage())),
-            ),
-            const SizedBox(height: 10),
-            _NavTile(
-              icon: Icons.bookmark_border,
-              title: s.t('saved_plans'),
-              subtitle: '${app.savedPlans.length}',
-              onTap: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (_) => const SavedPlansPage())),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _startPlan(BuildContext context) {
-    Navigator.of(context)
-        .push(MaterialPageRoute(builder: (_) => const PlanWizardPage()));
-  }
-}
-
-class _HeroCard extends StatelessWidget {
-  const _HeroCard({
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-  });
-
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.all(22),
-      decoration: BoxDecoration(
-        color: AppTheme.pomegranate,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            subtitle,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: Colors.white.withValues(alpha: 0.86),
-            ),
-          ),
-          const SizedBox(height: 18),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-              backgroundColor: Colors.white,
-              foregroundColor: AppTheme.pomegranate,
-            ),
-            onPressed: onTap,
-            icon: const Icon(Icons.playlist_add_check_circle_outlined),
-            label: Text(title),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _LastPlanCard extends StatelessWidget {
-  const _LastPlanCard({required this.plan});
-
-  final Plan plan;
-
-  @override
-  Widget build(BuildContext context) {
-    final app = AppScope.of(context);
-    final s = app.s;
-    return Card(
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: () =>
-            Navigator.of(context)
-                .push(MaterialPageRoute(builder: (_) => PlanPage(plan: plan))),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              const Icon(Icons.event_note_outlined),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      s.t('open_last_plan'),
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      s.f('week_summary', [
-                        '${plan.dinners}',
-                        '${plan.people}',
-                      ]),
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                  ],
-                ),
+            Text(
+              t('THE FAMILY TABLE', 'مائدة العائلة'),
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.primary,
+                fontWeight: FontWeight.w700,
               ),
-              const Icon(Icons.chevron_right),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              t('Dinner this week', 'عشاء هذا الأسبوع'),
+              style: theme.textTheme.headlineLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                height: 1.12,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              plan == null
+                  ? t(
+                      'Choose your dinner nights and shop from one list.',
+                      'اختر ليالي العشاء وتسوّق من قائمة واحدة.',
+                    )
+                  : s.f('week_summary', [n(plan.dinners), n(plan.people)]),
+              style: theme.textTheme.bodyLarge,
+            ),
+            const SizedBox(height: 20),
+            for (var i = 0; i < days; i++) ...[
+              Builder(
+                builder: (context) {
+                  final date = first.add(Duration(days: i));
+                  final current = date == today;
+                  final meal = plan?.slots[i];
+                  final dot = current
+                      ? AppTheme.pomegranate
+                      : theme.colorScheme.primary;
+                  return IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SizedBox(
+                          width: 28,
+                          child: Column(
+                            children: [
+                              const SizedBox(height: 10),
+                              Icon(
+                                current
+                                    ? Icons.radio_button_checked
+                                    : Icons.circle,
+                                size: current ? 18 : 8,
+                                color: dot,
+                              ),
+                              if (i < days - 1)
+                                Expanded(
+                                  child: Container(
+                                    width: 1,
+                                    color: theme.colorScheme.outlineVariant,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 6, bottom: 14),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Wrap(
+                                  spacing: 8,
+                                  children: [
+                                    Text(
+                                      '${(s.rtl ? ar : en)[date.weekday - 1]} ${n(date.day)}',
+                                      style: theme.textTheme.labelLarge,
+                                    ),
+                                    if (current)
+                                      Text(
+                                        t('Today', 'اليوم'),
+                                        style: theme.textTheme.labelLarge
+                                            ?.copyWith(
+                                              color: dot,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                      ),
+                                  ],
+                                ),
+                                const SizedBox(height: 3),
+                                Text(
+                                  meal?.recipe.name(s.code) ??
+                                      t(
+                                        'Dinner not planned yet',
+                                        'لم يُخطّط العشاء بعد',
+                                      ),
+                                  style: theme.textTheme.titleMedium,
+                                ),
+                                if (meal?.isLeftover ?? false)
+                                  Text(
+                                    t(
+                                      'Leftovers from the previous dinner',
+                                      'بواقي عشاء الليلة السابقة',
+                                    ),
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _NavTile extends StatelessWidget {
-  const _NavTile({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: ListTile(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        leading: Icon(icon),
-        title: Text(title),
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
-            const Icon(Icons.chevron_right),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              onPressed: () => open(
+                plan == null ? const PlanWizardPage() : PlanPage(plan: plan),
+              ),
+              icon: const Icon(Icons.restaurant_outlined),
+              label: Text(
+                s.t(plan == null ? 'plan_my_week' : 'open_last_plan'),
+              ),
+            ),
+            if (plan != null)
+              TextButton(
+                onPressed: () => open(const PlanWizardPage()),
+                child: Text(s.t('plan_my_week')),
+              ),
+            const SizedBox(height: 8),
+            const Divider(),
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              children: [
+                TextButton(
+                  onPressed: () => open(const RecipesPage()),
+                  child: Text(s.t('recipes')),
+                ),
+                TextButton(
+                  onPressed: () => open(const PantryPage()),
+                  child: Text(s.t('pantry')),
+                ),
+                TextButton(
+                  onPressed: () => open(const SavedPlansPage()),
+                  child: Text(s.t('saved_plans')),
+                ),
+              ],
+            ),
           ],
         ),
-        onTap: onTap,
       ),
     );
   }
