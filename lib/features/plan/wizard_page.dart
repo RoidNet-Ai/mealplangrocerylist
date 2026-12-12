@@ -208,7 +208,7 @@ class _StepperQuestion extends StatelessWidget {
               onPressed: value > min ? () => onChanged(value - 1) : null,
             ),
             Text(
-              '$value',
+              AppScope.of(context).s.digits(value),
               style: theme.textTheme.displayMedium?.copyWith(
                 fontWeight: FontWeight.w700,
               ),

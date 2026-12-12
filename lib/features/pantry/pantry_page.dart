@@ -34,7 +34,9 @@ class PantryPage extends StatelessWidget {
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     subtitle: Text(
-                      '${pack.items.length} ${s.code == 'ar' ? 'عنصرًا' : 'items'}',
+                      s.rtl
+                          ? 'عدد المكوّنات: ${s.digits(pack.items.length)}'
+                          : '${pack.items.length} items',
                     ),
                     childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                     children: [

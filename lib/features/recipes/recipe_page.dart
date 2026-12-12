@@ -77,7 +77,7 @@ class _RecipePageState extends State<RecipePage> {
                     Expanded(
                       child: Text(
                         '${app.repo.ingredient(item.ingredientId).name(s.code)}'
-                        ' · ${Planner.formatQty(item.qty * factor, item.unit, arabic: s.rtl)}',
+                        ': ${s.digits(Planner.formatQty(item.qty * factor, item.unit, arabic: s.rtl))}',
                       ),
                     ),
                   ],
@@ -88,13 +88,13 @@ class _RecipePageState extends State<RecipePage> {
             if (_servings != recipe.baseServings)
               Text(
                 s.rtl
-                    ? 'المقادير أعلاه معدّلة. أي كميات مذكورة في الطريقة تخص الوصفة الأصلية (${recipe.baseServings} حصص). اضبط كميات المكونات والماء بنسبة الحصص، ولا تضاعف درجات الحرارة أو مدة الطهي.'
+                    ? 'المقادير أعلاه معدّلة. أي كميات مذكورة في الطريقة تخص الوصفة الأصلية (عدد الحصص: ${s.digits(recipe.baseServings)}). اضبط كميات المكونات والماء بنسبة الحصص، ولا تضاعف درجات الحرارة أو مدة الطهي.'
                     : 'The ingredient list above is scaled. Amounts in the method are for the original ${recipe.baseServings} servings. Adjust ingredient and water amounts in proportion, but do not multiply temperatures or cooking times.',
               ),
             if (recipe.cookSafety(s.code).isNotEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Text(recipe.cookSafety(s.code)),
+                child: Text(s.digits(recipe.cookSafety(s.code))),
               ),
             const SizedBox(height: 8),
             for (var i = 0; i < recipe.steps(s.code).length; i++)
@@ -106,11 +106,11 @@ class _RecipePageState extends State<RecipePage> {
                     SizedBox(
                       width: 26,
                       child: Text(
-                        '${i + 1}.',
+                        '${s.digits(i + 1)}.',
                         style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                     ),
-                    Expanded(child: Text(recipe.steps(s.code)[i])),
+                    Expanded(child: Text(s.digits(recipe.steps(s.code)[i]))),
                   ],
                 ),
               ),
@@ -183,7 +183,7 @@ class _ServingsStepper extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Text(
-            '$servings',
+            AppScope.of(context).s.digits(servings),
             style: Theme.of(context).textTheme.titleLarge,
           ),
         ),

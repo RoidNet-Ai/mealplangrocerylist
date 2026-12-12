@@ -112,39 +112,36 @@ class S {
     'app_name': 'خطة الوجبات',
     'tagline':
         'عشاء الأسبوع كله، سلة تسوق واحدة، وبلا تفكير عند السادسة مساءً.',
-    'plan_my_week': 'خطّط أسبوعي',
+    'plan_my_week': 'خطّط وجبات الأسبوع',
     'open_last_plan': 'افتح آخر خطة',
     'recipes': 'الوصفات',
     'pantry': 'مؤونة المطبخ',
     'saved_plans': 'خطط محفوظة',
-    'no_saved': 'لا خطط محفوظة بعد. ابنِ خطة وستبقى هنا.',
+    'no_saved': 'لم تحفظ أي خطة بعد. ستظهر خطتك هنا بعد إعدادها.',
     'settings': 'الإعدادات',
     'step_people': 'كم شخصًا؟',
     'step_people_hint': 'كل كمية في الخطة تتغير حسب هذا العدد.',
-    'step_dinners': 'كم عشاءً؟',
-    'step_dinners_hint': 'من ثلاث إلى سبع ليالٍ. ليالي البواقي تُحسب عشاءً.',
-    'step_kitchen': 'أي مطبخ؟',
-    'step_kitchen_hint':
-        'اختر المؤونة التي تطبخ منها فعلًا. هي فقط تحدد أي الوصفات تأتي أولًا.',
-    'step_diet': 'هل تستثني شيئًا؟',
-    'step_diet_hint':
-        'هذا يرشّح المكوّن الأساسي. كل خطة تبقى فيها تشكيلة مطابخ وخضار.',
+    'step_dinners': 'كم ليلة تريد أن تخطّط لها؟',
+    'step_dinners_hint': 'اختر من ثلاث إلى سبع ليالٍ. يشمل العدد الليالي التي ستقدّم فيها بواقي العشاء.',
+    'step_kitchen': 'أي مطبخ تفضّل؟',
+    'step_kitchen_hint': 'سنقترح أولًا وصفات من المطبخ الذي تختاره.',
+    'step_diet': 'ماذا تفضّل أن تأكل؟',
+    'step_diet_hint': 'اختر نوع الوجبات التي تريدها في خطتك.',
     'pack_levantine': 'شامي',
     'pack_gulf': 'خليجي',
-    'pack_none': 'مشكّل',
+    'pack_none': 'متنوّع',
     'diet_any': 'بلا تفضيل',
     'diet_vegetarian': 'نباتي',
     'diet_chicken': 'دجاج',
     'diet_fish': 'سمك',
     'leftovers': 'اطبخ مرة وكُل مرتين',
-    'leftovers_hint':
-        'القدر الكبير يغطي ليلتين. أطفئه إذا أردت عشاءً مختلفًا كل ليلة.',
+    'leftovers_hint': 'حضّر كمية تكفي ليلتين. أوقف هذا الخيار إذا أردت طبقًا مختلفًا كل ليلة.',
     'next': 'التالي',
     'back': 'رجوع',
-    'build': 'ابنِ أسبوعي',
+    'build': 'جهّز خطة الأسبوع',
     'step_counter': 'الخطوة %1 من %2',
     'your_week': 'أسبوعك',
-    'week_summary': '%1 عشاءً لـ %2 أشخاص',
+    'week_summary': 'الوجبات: %1، عدد الأشخاص: %2',
     'cook_night': 'اطبخ',
     'leftover_night': 'بواقي',
     'serves': 'يكفي %1',
@@ -155,14 +152,13 @@ class S {
     'plan_saved': 'حُفظت الخطة',
     'grocery_title': 'سلة واحدة',
     'grocery_sub': 'كل ما يحتاجه هذا الأسبوع، مرتبًا حسب القسم.',
-    'picked': '%1 من %2 مؤشَّر',
+    'picked': 'تم تجهيز %1 من أصل %2',
     'clear': 'امسح العلامات',
     'share': 'شارك القائمة',
     'copy': 'انسخ القائمة',
     'copied': 'نُسخت القائمة',
     'staple_title': 'افحص مؤونتك أولًا',
-    'staple_hint':
-        'مؤونة أساسية في مطبخك. أشّر ما لديك حتى لا تشتريه مرة أخرى.',
+    'staple_hint': 'ضع علامة على ما لديك في البيت حتى لا تشتريه مرة أخرى.',
     'aisle_produce': 'خضار وفواكه',
     'aisle_meat': 'لحوم وسمك',
     'aisle_dairy': 'ألبان وبيض',
@@ -189,11 +185,12 @@ class S {
     'easy': 'سهل',
     'medium': 'متوسط',
     'hard': 'يحتاج صبرًا',
-    'scaled': 'مقاس لـ %1',
+    'scaled': 'عدد الحصص: %1',
     'pantry_title': 'مؤونة المطبخ',
-    'pantry_sub': 'ما يحتفظ به مطبخ عامل، وما تستخدمه إذا نفد شيء.',
+    'pantry_sub':
+        'مكوّنات أساسية للمطبخ الشامي والخليجي، وبدائل لما لا يتوفّر منها.',
     'missing': 'إذا لم يتوفر %1',
-    'for_recipes': 'مستخدمة في %1 وصفة',
+    'for_recipes': 'عدد الوصفات التي تستخدمه: %1',
     'settings_title': 'الإعدادات',
     'language': 'اللغة',
     'disclaimer_title': 'قبل أن تطبخ',
@@ -214,13 +211,28 @@ class S {
     'week_of': 'أسبوع %1',
   };
 
+  String digits(Object value) => rtl
+      ? value.toString().replaceAllMapped(
+          RegExp(r'[0-9]'),
+          (m) => '٠١٢٣٤٥٦٧٨٩'[int.parse(m[0]!)],
+        )
+      : value.toString();
+
+  String weekSummary(int meals, int people) {
+    if (!rtl) return f('week_summary', ['$meals', '$people']);
+    if (meals >= 3 && meals <= 10 && people >= 3 && people <= 10) {
+      return '${digits(meals)} وجبات لـ ${digits(people)} أشخاص';
+    }
+    return f('week_summary', ['$meals', '$people']);
+  }
+
   String t(String key) => (code == 'ar' ? _ar : _en)[key] ?? _en[key] ?? key;
 
   /// Replaces %1, %2, %3 placeholders in order.
   String f(String key, List<String> values) {
     var text = t(key);
     for (var i = 0; i < values.length; i++) {
-      text = text.replaceAll('%${i + 1}', values[i]);
+      text = text.replaceAll('%${i + 1}', digits(values[i]));
     }
     return text;
   }

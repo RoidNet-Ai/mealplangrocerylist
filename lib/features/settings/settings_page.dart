@@ -28,16 +28,18 @@ class SettingsPage extends StatelessWidget {
                   RadioGroup<String>(
                     groupValue: app.lang,
                     onChanged: (value) => app.setLanguage(value!),
-                    child: const Column(
+                    child: Column(
                       children: [
                         RadioListTile<String>(
                           value: 'en',
                           title: Text(
-                            'English',
-                            style: TextStyle(fontFamily: 'Noto Sans'),
+                            s.rtl ? 'الإنجليزية' : 'English',
+                            style: TextStyle(
+                              fontFamily: s.rtl ? 'Almarai' : 'Noto Sans',
+                            ),
                           ),
                         ),
-                        RadioListTile<String>(
+                        const RadioListTile<String>(
                           value: 'ar',
                           title: Text(
                             'العربية',
@@ -133,7 +135,7 @@ class SettingsPage extends StatelessWidget {
                 return Column(
                   children: [
                     Text(
-                      '${s.t('version')} $version',
+                      '${s.t('version')} ${s.digits(version)}',
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                     const SizedBox(height: 4),

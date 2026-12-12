@@ -102,9 +102,9 @@ class _RecipesPageState extends State<RecipesPage> {
                             ),
                             title: Text(recipe.name(s.code)),
                             subtitle: Text(
-                              '${recipe.totalMin} '
-                              '${s.code == 'ar' ? 'دقيقة' : 'min'} · '
-                              '${s.t(recipe.difficulty)} · '
+                              '${s.digits(recipe.totalMin)} '
+                              '${s.code == 'ar' ? 'دقيقة' : 'min'}، '
+                              '${s.t(recipe.difficulty)}، '
                               '${s.t(recipe.cuisine == 'gulf' ? 'pack_gulf' : 'pack_levantine')}',
                             ),
                             trailing: Icon(

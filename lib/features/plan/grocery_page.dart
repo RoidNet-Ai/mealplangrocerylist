@@ -79,7 +79,9 @@ class GroceryPage extends StatelessWidget {
                     app.repo.ingredient(line.ingredientId).name(s.code),
                   ),
                   subtitle: Text(
-                    Planner.formatQty(line.qty, line.unit, arabic: s.rtl),
+                    s.digits(
+                      Planner.formatQty(line.qty, line.unit, arabic: s.rtl),
+                    ),
                   ),
                 ),
               const SizedBox(height: 12),
@@ -149,7 +151,7 @@ class GroceryPage extends StatelessWidget {
     final s = app.s;
     final buffer = StringBuffer()
       ..writeln(s.t('grocery_title'))
-      ..writeln(s.f('week_summary', ['${plan.dinners}', '${plan.people}']))
+      ..writeln(s.weekSummary(plan.dinners, plan.people))
       ..writeln();
     String? aisle;
     for (final line in lines) {
@@ -160,7 +162,7 @@ class GroceryPage extends StatelessWidget {
       }
       buffer.writeln(
         '- ${info.name(s.code)}: '
-        '${Planner.formatQty(line.qty, line.unit, arabic: s.rtl)}',
+        '${s.digits(Planner.formatQty(line.qty, line.unit, arabic: s.rtl))}',
       );
     }
     return buffer.toString();

@@ -62,14 +62,14 @@ void main() {
     }
 
     await mount();
-    await tester.tap(find.text('خطّط أسبوعي'));
+    await tester.tap(find.text('خطّط وجبات الأسبوع'));
     await tester.pumpAndSettle();
     await snap('meal-people-ar');
     for (var i = 0; i < 3; i++) {
       await tester.tap(find.text('التالي'));
       await tester.pumpAndSettle();
     }
-    await tester.tap(find.text('ابنِ أسبوعي'));
+    await tester.tap(find.text('جهّز خطة الأسبوع'));
     await tester.pumpAndSettle();
     expect(find.text('أسبوعك'), findsOneWidget);
     expect(
@@ -88,7 +88,8 @@ void main() {
     await mount();
     await snap("meal-timeline-home-ar");
     expect(find.text("عشاء هذا الأسبوع"), findsOneWidget);
-    expect(find.text("اليوم"), findsOneWidget);
+    expect(find.text('اليوم'), findsOneWidget);
+    expect(find.text('٤ وجبات لـ ٤ أشخاص'), findsOneWidget);
     await tester.tap(find.text('افتح آخر خطة'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('قائمة التسوق'));

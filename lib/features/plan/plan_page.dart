@@ -27,7 +27,7 @@ class PlanPage extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
                 children: [
                   Text(
-                    s.f('week_summary', ['${plan.dinners}', '${plan.people}']),
+                    s.weekSummary(plan.dinners, plan.people),
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 12),
@@ -137,7 +137,7 @@ class _PotCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       '${s.f('serves', ['${slot.servings}'])}, '
-                      '${recipe.totalMin} ${s.code == 'ar' ? 'دقيقة' : 'min'}',
+                      '${s.digits(recipe.totalMin)} ${s.code == 'ar' ? 'دقيقة' : 'min'}',
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                     if (slot.servings > slot.people) ...[
@@ -175,7 +175,7 @@ class _DayBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Text(
-        '$day',
+        AppScope.of(context).s.digits(day),
         style: Theme.of(context).textTheme.titleMedium
             ?.copyWith(color: AppTheme.ink),
       ),
@@ -199,7 +199,7 @@ class _LeftoverRow extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              '${slot.dinnerIndex}. ${s.t('leftover_night')}: ${slot.recipe.name(s.code)}',
+              '${s.digits(slot.dinnerIndex)}. ${s.t('leftover_night')}: ${slot.recipe.name(s.code)}',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),

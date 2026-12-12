@@ -34,13 +34,6 @@ class HomePage extends StatelessWidget {
       'الأحد',
     ];
     String t(String en, String ar) => s.rtl ? ar : en;
-    String n(int value) => s.rtl
-        ? value
-              .toString()
-              .split('')
-              .map((d) => '٠١٢٣٤٥٦٧٨٩'[int.parse(d)])
-              .join()
-        : '$value';
     void open(Widget page) =>
         Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
     return Scaffold(
@@ -85,7 +78,7 @@ class HomePage extends StatelessWidget {
                       'Choose your dinner nights and shop from one list.',
                       'اختر ليالي العشاء وتسوّق من قائمة واحدة.',
                     )
-                  : s.f('week_summary', [n(plan.dinners), n(plan.people)]),
+                  : s.weekSummary(plan.dinners, plan.people),
               style: theme.textTheme.bodyLarge,
             ),
             const SizedBox(height: 20),
@@ -135,7 +128,7 @@ class HomePage extends StatelessWidget {
                                   spacing: 8,
                                   children: [
                                     Text(
-                                      '${(s.rtl ? ar : en)[date.weekday - 1]} ${n(date.day)}',
+                                      '${(s.rtl ? ar : en)[date.weekday - 1]} ${s.digits(date.day)}',
                                       style: theme.textTheme.labelLarge,
                                     ),
                                     if (current)
@@ -177,12 +170,11 @@ class HomePage extends StatelessWidget {
               ),
             ],
             const SizedBox(height: 12),
-            FilledButton.icon(
+            FilledButton(
               onPressed: () => open(
                 plan == null ? const PlanWizardPage() : PlanPage(plan: plan),
               ),
-              icon: const Icon(Icons.restaurant_outlined),
-              label: Text(
+              child: Text(
                 s.t(plan == null ? 'plan_my_week' : 'open_last_plan'),
               ),
             ),

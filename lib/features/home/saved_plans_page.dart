@@ -39,16 +39,13 @@ class SavedPlansPage extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    title: Text(
-                      s.f('week_summary', [
-                        '${plan.dinners}',
-                        '${plan.people}',
-                      ]),
-                    ),
+                    title: Text(s.weekSummary(plan.dinners, plan.people)),
                     subtitle: Text(
-                      '${date.day.toString().padLeft(2, '0')}.'
-                      '${date.month.toString().padLeft(2, '0')}.'
-                      '${date.year}',
+                      s.digits(
+                        '${date.day.toString().padLeft(2, '0')}.'
+                        '${date.month.toString().padLeft(2, '0')}.'
+                        '${date.year}',
+                      ),
                     ),
                     trailing: IconButton(
                       tooltip: s.t('delete_plan'),
