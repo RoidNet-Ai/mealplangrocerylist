@@ -134,16 +134,30 @@ class _RecipePageState extends State<RecipePage> {
             const SizedBox(height: 8),
             for (final item in recipe.ingredients)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
+                padding: const EdgeInsets.symmetric(vertical: 5),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text('•  '),
                     Expanded(
                       child: Text(
-                        '${app.repo.ingredient(item.ingredientId).name(s.code)}'
-                        ': ${s.digits(Planner.formatQty(item.qty * factor, item.unit, arabic: s.rtl))}',
+                        app.repo.ingredient(item.ingredientId).name(s.code),
                       ),
+                    ),
+                    const SizedBox(width: 12),
+                    // Amounts in their own right-aligned column so the eye can
+                    // scan quantities down the list instead of hunting for them.
+                    Text(
+                      s.digits(
+                        Planner.formatQty(
+                          item.qty * factor,
+                          item.unit,
+                          arabic: s.rtl,
+                        ),
+                      ),
+                      textAlign: TextAlign.end,
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(fontWeight: FontWeight.w700),
                     ),
                   ],
                 ),
