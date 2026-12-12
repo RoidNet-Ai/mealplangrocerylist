@@ -1,0 +1,427 @@
+{
+ "packs": [
+  {
+   "id": "levantine",
+   "name": {
+    "en": "Levantine pantry",
+    "ar": "مؤونة المطبخ الشامي"
+   },
+   "intro": {
+    "en": "The twelve things a Syrian, Lebanese, Jordanian or Palestinian kitchen keeps without thinking. If you have these, most of the recipes in this app need only fresh vegetables, meat and bread.",
+    "ar": "اثنا عشر شيئًا يحتفظ بها كل مطبخ شامي دون تفكير. إذا توفرت هذه، فمعظم وصفات التطبيق لا تحتاج إلا خضارًا طازجة ولحمًا وخبزًا."
+   },
+   "items": [
+    {
+     "id": "olive_oil",
+     "note": {
+      "en": "For cooking, drizzling and frying onions. Buy the plain kind, not the expensive drizzle-only bottle.",
+      "ar": "للطهي والرشّ وتحمير البصل. اشترِ النوع العادي لا زيت التزيين الغالي."
+     }
+    },
+    {
+     "id": "tahini",
+     "note": {
+      "en": "Sesame paste for hummus, mutabbal, tarator sauce and halva. Stir the jar before every use.",
+      "ar": "طحينة السمسم للحمص والمتبل وصلصة الطراطور والحلاوة. حرّك البرطمان قبل كل استعمال."
+     }
+    },
+    {
+     "id": "sumac",
+     "note": {
+      "en": "Sour red spice. It gives musakhan, fattoush and grilled chicken their edge.",
+      "ar": "بهار أحمر حامض. يعطي المسخّن والفتوش والدجاج المشوي نكهته."
+     }
+    },
+    {
+     "id": "zaatar",
+     "note": {
+      "en": "Thyme-sesame mix. With olive oil it is breakfast, and with bread it is a meal.",
+      "ar": "خلطة زعتر وسمسم. مع زيت الزيتون تكون فطورًا، ومع الخبز تكون وجبة."
+     }
+    },
+    {
+     "id": "pomegranate_molasses",
+     "note": {
+      "en": "Thick sour-sweet syrup for stews, salad dressings and chicken marinades.",
+      "ar": "دبس حامض حلو غليظ للطبيخ وصلصات السلطة وتتبيل الدجاج."
+     }
+    },
+    {
+     "id": "seven_spice",
+     "note": {
+      "en": "Allspice, pepper, cinnamon, cloves and friends. The default spice for meat and chicken.",
+      "ar": "فلفل إبهار وقرفة وقرنفل وغيرها. البهار الافتراضي للحوم والدجاج."
+     }
+    },
+    {
+     "id": "dried_mint",
+     "note": {
+      "en": "Crushed over yogurt, lentils and stuffed vegetables. Fresh mint does not replace it.",
+      "ar": "تُرشّ على اللبن والعدس والمحاشي. النعنع الأخضر لا يعوّضها."
+     }
+    },
+    {
+     "id": "bulgur_fine",
+     "note": {
+      "en": "Fine bulgur for tabbouleh, kibbeh and salads. Soaks, never boils.",
+      "ar": "برغل ناعم للتبولة والكبة والسلطات. يُنقع ولا يُسلق."
+     }
+    },
+    {
+     "id": "lentils_brown",
+     "note": {
+      "en": "Brown lentils for mujadara and soups. Cheap protein in every pantry.",
+      "ar": "عدس بني للمجدرة والشوربة. بروتين رخيص في كل مؤونة."
+     }
+    },
+    {
+     "id": "chickpeas_dry",
+     "note": {
+      "en": "Dried chickpeas, soaked overnight. Canned works for speed.",
+      "ar": "حمص حب يُنقع ليلة كاملة. والمعلّب أسرع."
+     }
+    },
+    {
+     "id": "vermicelli",
+     "note": {
+      "en": "Toasted with rice for the everyday rice pilaf.",
+      "ar": "تُحمّر مع الأرز لأرز الشعرية اليومي."
+     }
+    },
+    {
+     "id": "ghee",
+     "note": {
+      "en": "For rice, stuffed vegetables and anything that should taste like a grandmother made it.",
+      "ar": "للأرز والمحاشي وكل ما يجب أن يطعم كطبخ الجدة."
+     }
+    }
+   ]
+  },
+  {
+   "id": "gulf",
+   "name": {
+    "en": "Gulf pantry",
+    "ar": "مؤونة المطبخ الخليجي"
+   },
+   "intro": {
+    "en": "The ten things a kitchen in Saudi Arabia, the Emirates, Kuwait or Qatar leans on. Rice, dried lime and cardamom do most of the work.",
+    "ar": "عشرة أشياء يعتمد عليها مطبخ في السعودية أو الإمارات أو الكويت أو قطر. الأرز واللومي والهيل يقومون بمعظم العمل."
+   },
+   "items": [
+    {
+     "id": "basmati_rice",
+     "note": {
+      "en": "Aged basmati, soaked twenty minutes before cooking so the grains stay separate.",
+      "ar": "أرز بسمتي معتّق يُنقع عشرين دقيقة قبل الطهي لتبقى الحبات منفصلة."
+     }
+    },
+    {
+     "id": "baharat",
+     "note": {
+      "en": "The Gulf spice blend: paprika, cumin, coriander, cinnamon, cardamom, pepper.",
+      "ar": "خلطة البهارات الخليجية: بابريكا وكمون وكزبرة وقرفة وهيل وفلفل."
+     }
+    },
+    {
+     "id": "cardamom",
+     "note": {
+      "en": "Green pods for rice, coffee and meat. Crush them just before use.",
+      "ar": "هيل أخضر للأرز والقهوة واللحم. يُطحن قبل الاستعمال مباشرة."
+     }
+    },
+    {
+     "id": "dried_lime",
+     "note": {
+      "en": "Loomi. Whole dried limes, pierced and dropped into stews and rice for a deep sour note.",
+      "ar": "لومي. ليمون مجفف كامل يُثقب ويوضع في الطبيخ والأرز لحموضة عميقة."
+     }
+    },
+    {
+     "id": "saffron",
+     "note": {
+      "en": "A pinch in warm water colours rice and chicken.",
+      "ar": "رشّة في ماء دافئ تعطي الأرز والدجاج لونًا."
+     }
+    },
+    {
+     "id": "turmeric",
+     "note": {
+      "en": "For rice, fish and chicken. Use little; it colours more than it flavours.",
+      "ar": "للأرز والسمك والدجاج. استخدم قليلًا؛ يلوّن أكثر مما يطعم."
+     }
+    },
+    {
+     "id": "ghee",
+     "note": {
+      "en": "Clarified butter for rice and roasting.",
+      "ar": "سمنة للأرز والتحمير."
+     }
+    },
+    {
+     "id": "date_syrup",
+     "note": {
+      "en": "Date molasses for porridge, dressings and sweetening stews.",
+      "ar": "دبس التمر للعصيدة والصلصات وتحلية الطبيخ."
+     }
+    },
+    {
+     "id": "tomato_paste",
+     "note": {
+      "en": "The base of salona, marak and most tomato stews.",
+      "ar": "أساس الصالونة والمرق ومعظم طبيخ الطماطم."
+     }
+    },
+    {
+     "id": "cloves",
+     "note": {
+      "en": "Two or three in rice and meat. More than that and it takes over.",
+      "ar": "اثنان أو ثلاثة في الأرز واللحم. أكثر من ذلك يسيطر على الطعم."
+     }
+    }
+   ]
+  }
+ ],
+ "substitutions": [
+  {
+   "missing": {
+    "en": "Tahini",
+    "ar": "طحينة"
+   },
+   "use": {
+    "en": "For 2 tbsp tahini: 2 tbsp smooth peanut butter plus 1 tsp sesame oil. Blend 3 tbsp sunflower seeds with 1 tbsp oil as a second option.",
+    "ar": "مقابل ملعقتين طحينة: ملعقتان زبدة فول سوداني ناعمة مع ملعقة صغيرة زيت سمسم. والخيار الثاني: اخلط ٣ ملاعق بذر عبّاد مع ملعقة زيت."
+   },
+   "for": [
+    "tahini"
+   ]
+  },
+  {
+   "missing": {
+    "en": "Sumac",
+    "ar": "سماق"
+   },
+   "use": {
+    "en": "Zest of one lemon plus a pinch of salt for each tablespoon of sumac. Add a few drops of lemon juice if the dish needs more sourness.",
+    "ar": "قشر ليمونة واحدة مع رشّة ملح مقابل كل ملعقة كبيرة سماق. أضف قطرات من عصير الليمون إذا احتاج الطبق حموضة أكثر."
+   },
+   "for": [
+    "sumac"
+   ]
+  },
+  {
+   "missing": {
+    "en": "Pomegranate molasses",
+    "ar": "دبس رمان"
+   },
+   "use": {
+    "en": "Two parts balsamic vinegar to one part honey, simmered until slightly thick. Or tamarind paste loosened with water and a little sugar.",
+    "ar": "جزءان خل بلسمي إلى جزء عسل، يُغلى حتى يثخن قليلًا. أو معجون تمر هندي مع ماء وقليل من السكر."
+   },
+   "for": [
+    "pomegranate_molasses"
+   ]
+  },
+  {
+   "missing": {
+    "en": "Za'atar",
+    "ar": "زعتر"
+   },
+   "use": {
+    "en": "Two tbsp dried oregano, one tbsp toasted sesame, half tsp salt, and a pinch of sumac if you have it.",
+    "ar": "ملعقتان كبيرتان أوريغانو ناشف، وملعقة سمسم محمّص، ونصف ملعقة صغيرة ملح، ورشّة سماق إن وُجد."
+   },
+   "for": [
+    "zaatar"
+   ]
+  },
+  {
+   "missing": {
+    "en": "Labneh",
+    "ar": "لبنة"
+   },
+   "use": {
+    "en": "Strain plain yogurt in a cloth-lined sieve over a bowl for 6 hours in the fridge, then stir in a pinch of salt.",
+    "ar": "صفِّ اللبن الزبادي في مصفاة مبطنة بقماش فوق وعاء ٦ ساعات في الثلاجة، ثم أضف رشّة ملح."
+   },
+   "for": [
+    "labneh"
+   ]
+  },
+  {
+   "missing": {
+    "en": "Seven spice",
+    "ar": "سبع بهارات"
+   },
+   "use": {
+    "en": "Equal parts ground allspice, black pepper and cinnamon, plus a pinch of ground cloves and nutmeg.",
+    "ar": "أجزاء متساوية من الفلفل الإبهار والفلفل الأسود والقرفة، مع رشّة قرنفل وجوزة الطيب مطحونة."
+   },
+   "for": [
+    "seven_spice"
+   ]
+  },
+  {
+   "missing": {
+    "en": "Baharat",
+    "ar": "بهارات عربية"
+   },
+   "use": {
+    "en": "Two parts paprika, two cumin, one coriander, one cinnamon, half cardamom, half black pepper.",
+    "ar": "جزءان بابريكا، وجزءان كمون، وجزء كزبرة، وجزء قرفة، ونصف هيل، ونصف فلفل أسود."
+   },
+   "for": [
+    "baharat"
+   ]
+  },
+  {
+   "missing": {
+    "en": "Dried limes",
+    "ar": "لومي"
+   },
+   "use": {
+    "en": "Zest of one lime plus a small pinch of sugar, added near the end of cooking. Or a squeeze of lemon juice and a pinch of zest.",
+    "ar": "قشر ليمون أخضر مع رشّة صغيرة سكر، تُضاف قرب نهاية الطهي. أو عصرة ليمون مع رشّة قشر."
+   },
+   "for": [
+    "dried_lime"
+   ]
+  },
+  {
+   "missing": {
+    "en": "Ghee",
+    "ar": "سمنة"
+   },
+   "use": {
+    "en": "Melt butter and skim the foam, or use half butter and half vegetable oil.",
+    "ar": "أذب الزبدة وازل الرغوة، أو استخدم نصف زبدة ونصف زيت نباتي."
+   },
+   "for": [
+    "ghee"
+   ]
+  },
+  {
+   "missing": {
+    "en": "Freekeh",
+    "ar": "فريكة"
+   },
+   "use": {
+    "en": "Coarse bulgur cooked the same way, plus a quarter tsp smoked paprika for the toasted flavour.",
+    "ar": "برغل خشن يُطهى بنفس الطريقة، مع ربع ملعقة صغيرة بابريكا مدخّنة لتعويض نكهة التحميص."
+   },
+   "for": [
+    "freekeh"
+   ]
+  },
+  {
+   "missing": {
+    "en": "Basmati rice",
+    "ar": "أرز بسمتي"
+   },
+   "use": {
+    "en": "Any long-grain rice, rinsed and soaked 20 minutes, with about 10% less water than the packet says.",
+    "ar": "أي أرز طويل الحبة، يُغسل ويُنقع ٢٠ دقيقة، بماء أقل بنحو ١٠٪ من المكتوب على العلبة."
+   },
+   "for": [
+    "basmati_rice"
+   ]
+  },
+  {
+   "missing": {
+    "en": "Bulgur",
+    "ar": "برغل"
+   },
+   "use": {
+    "en": "Quinoa cooked per its packet, or coarse cracked wheat soaked in hot water for 20 minutes.",
+    "ar": "كينوا تُطهى حسب العلبة، أو جريش قمح خشن يُنقع في ماء ساخن ٢٠ دقيقة."
+   },
+   "for": [
+    "bulgur_fine",
+    "bulgur_coarse"
+   ]
+  },
+  {
+   "missing": {
+    "en": "Akkawi cheese",
+    "ar": "جبنة عكاوي"
+   },
+   "use": {
+    "en": "Two parts low-moisture mozzarella to one part feta, soaked in water 30 minutes to pull out salt.",
+    "ar": "جزءان موزاريلا قليلة الرطوبة إلى جزء جبنة فيتا، تُنقع في ماء ٣٠ دقيقة لسحب الملح."
+   },
+   "for": [
+    "akkawi"
+   ]
+  },
+  {
+   "missing": {
+    "en": "Lamb",
+    "ar": "لحم غنم"
+   },
+   "use": {
+    "en": "Beef cubes or beef mince, same weight, with ten extra minutes of cooking and one extra dried lime or bay leaf.",
+    "ar": "لحم بقر مقطع أو مفروم بنفس الوزن، مع عشر دقائق طهي إضافية وورقة غار أو لومي إضافي."
+   },
+   "for": [
+    "lamb_shoulder",
+    "lamb_mince"
+   ]
+  },
+  {
+   "missing": {
+    "en": "Fresh tomatoes",
+    "ar": "بندورة طازجة"
+   },
+   "use": {
+    "en": "One 400 g can of chopped tomatoes replaces about 500 g fresh. Add half a tsp sugar if it tastes flat.",
+    "ar": "علبة طماطم معلبة ٤٠٠ غ تعوّض نحو ٥٠٠ غ طازجة. أضف نصف ملعقة صغيرة سكر إذا كان الطعم مسطحًا."
+   },
+   "for": [
+    "tomato",
+    "canned_tomatoes"
+   ]
+  },
+  {
+   "missing": {
+    "en": "Yogurt for cooking",
+    "ar": "لبن للطهي"
+   },
+   "use": {
+    "en": "One cup milk plus one tsp lemon juice, rested ten minutes. Add it off the heat and stir one direction so it does not split.",
+    "ar": "كوب حليب مع ملعقة صغيرة عصير ليمون، يُترك عشر دقائق. أضفه بعيدًا عن النار وحرّك باتجاه واحد حتى لا يتفكك."
+   },
+   "for": [
+    "yogurt"
+   ]
+  },
+  {
+   "missing": {
+    "en": "Meat, for a vegetarian version",
+    "ar": "اللحم لنسخة نباتية"
+   },
+   "use": {
+    "en": "Replace half the meat weight with cooked brown lentils or canned chickpeas, and add one extra tbsp olive oil and a pinch of seven spice.",
+    "ar": "استبدل نصف وزن اللحم بعدس بني مطهو أو حمص معلّب، وأضف ملعقة كبيرة زيت زيتون ورشّة سبع بهارات."
+   },
+   "for": [
+    "lamb_shoulder",
+    "beef_cubes",
+    "beef_mince",
+    "lamb_mince",
+    "chicken_thighs"
+   ]
+  },
+  {
+   "missing": {
+    "en": "Pine nuts",
+    "ar": "صنوبر"
+   },
+   "use": {
+    "en": "Toasted almonds or sunflower seeds, roughly chopped. Toast them dry in a pan for two minutes.",
+    "ar": "لوز محمّص أو بذر عبّاد مفروم خشنا. حمّصها في مقلاة جافة دقيقتين."
+   },
+   "for": [
+    "pine_nuts"
+   ]
+  }
+ ]
+}

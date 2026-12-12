@@ -1,0 +1,65 @@
+import 'dart:convert';
+
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Everything the app remembers on the device. No account, no network.
+class Storage {
+  Storage(this._prefs);
+
+  final SharedPreferences _prefs;
+
+  static const _langKey = 'lang';
+  static const _favKey = 'favourites';
+  static const _checkedKey = 'checked';
+  static const _planKey = 'plan';
+  static const _savedKey = 'saved_plans';
+  static const _maxSaved = 10;
+
+  static Future<Storage> load() async =>
+      Storage(await SharedPreferences.getInstance());
+
+  String get language => _prefs.getString(_langKey) ?? 'en';
+  Future<void> setLanguage(String code) => _prefs.setString(_langKey, code);
+
+  Set<String> get favourites => (_prefs.getStringList(_favKey) ?? []).toSet();
+  Future<void> setFavourites(Set<String> ids) =>
+      _prefs.setStringList(_favKey, ids.toList());
+
+  Set<String> get checked => (_prefs.getStringList(_checkedKey) ?? []).toSet();
+  Future<void> setChecked(Set<String> ids) =>
+      _prefs.setStringList(_checkedKey, ids.toList());
+
+  Map<String, dynamic>? get lastPlan {
+    final raw = _prefs.getString(_planKey);
+    if (raw == null) return null;
+    return jsonDecode(raw) as Map<String, dynamic>;
+  }
+
+  Future<void> setLastPlan(Map<String, dynamic>? plan) async {
+    if (plan == null) {
+      await _prefs.remove(_planKey);
+    } else {
+      await _prefs.setString(_planKey, jsonEncode(plan));
+    }
+  }
+
+  List<Map<String, dynamic>> get savedPlans {
+    final raw = _prefs.getString(_savedKey);
+    if (raw == null) return const [];
+    return (jsonDecode(raw) as List<dynamic>).cast<Map<String, dynamic>>();
+  }
+
+  Future<void> savePlan(Map<String, dynamic> plan) async {
+    final key = plan['createdAt'] as String;
+    final list = savedPlans.where((p) => p['createdAt'] != key).toList()
+      ..insert(0, plan);
+    final trimmed = list.take(_maxSaved).toList();
+    await _prefs.setString(_savedKey, jsonEncode(trimmed));
+  }
+
+  Future<void> deletePlan(String createdAt) async {
+    final list =
+        savedPlans.where((p) => p['createdAt'] != createdAt).toList();
+    await _prefs.setString(_savedKey, jsonEncode(list));
+  }
+}

@@ -1,0 +1,317 @@
+import 'dart:math' as math;
+
+import 'models.dart';
+import 'repository.dart';
+
+/// One dinner in a plan. A pot that covers two nights produces two slots: the
+/// cooking night and the leftover night.
+class MealSlot {
+  const MealSlot({
+    required this.recipe,
+    required this.people,
+    required this.servings,
+    required this.dinnerIndex,
+    required this.isLeftover,
+  });
+
+  final Recipe recipe;
+  final int people;
+
+  /// Portions to cook in this pot (people x nights the pot covers).
+  final int servings;
+
+  /// 1-based position of this dinner in the week.
+  final int dinnerIndex;
+  final bool isLeftover;
+}
+
+class Plan {
+  const Plan({
+    required this.people,
+    required this.dinners,
+    required this.packId,
+    required this.diet,
+    required this.allowLeftovers,
+    required this.seed,
+    required this.slots,
+    required this.createdAt,
+  });
+
+  final int people;
+  final int dinners;
+  final String packId;
+  final String diet;
+  final bool allowLeftovers;
+  final int seed;
+  final List<MealSlot> slots;
+  final DateTime createdAt;
+
+  /// Distinct pots to cook, in order.
+  List<MealSlot> get cookingSlots =>
+      slots.where((s) => !s.isLeftover).toList(growable: false);
+
+  Map<String, dynamic> toJson() => {
+        'people': people,
+        'dinners': dinners,
+        'packId': packId,
+        'diet': diet,
+        'allowLeftovers': allowLeftovers,
+        'seed': seed,
+        'createdAt': createdAt.toIso8601String(),
+        'slots': [
+          for (final s in slots)
+            {
+              'recipeId': s.recipe.id,
+              'servings': s.servings,
+              'dinnerIndex': s.dinnerIndex,
+              'isLeftover': s.isLeftover,
+            },
+        ],
+      };
+
+  static Plan fromJson(Map<String, dynamic> json, ContentRepository repo) {
+    final people = json['people'] as int;
+    return Plan(
+      people: people,
+      dinners: json['dinners'] as int,
+      packId: json['packId'] as String,
+      diet: json['diet'] as String,
+      allowLeftovers: json['allowLeftovers'] as bool,
+      seed: json['seed'] as int,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      slots: [
+        for (final raw in (json['slots'] as List<dynamic>))
+          if (repo.recipe((raw as Map<String, dynamic>)['recipeId'] as String)
+              case final recipe?)
+            MealSlot(
+              recipe: recipe,
+              people: people,
+              servings: raw['servings'] as int,
+              dinnerIndex: raw['dinnerIndex'] as int,
+              isLeftover: raw['isLeftover'] as bool,
+            ),
+      ],
+    );
+  }
+}
+
+/// One line of the shopping list: an ingredient, its total quantity, and the
+/// recipes that asked for it.
+class GroceryLine {
+  GroceryLine({
+    required this.ingredientId,
+    required this.qty,
+    required this.unit,
+    required this.recipeIds,
+  });
+
+  final String ingredientId;
+  final double qty;
+  final String unit;
+  final List<String> recipeIds;
+}
+
+class Planner {
+  Planner(this.repo);
+
+  final ContentRepository repo;
+
+  static const diets = ['any', 'vegetarian', 'chicken', 'fish'];
+
+  List<Recipe> _candidates(String diet) {
+    return switch (diet) {
+      'vegetarian' => repo.recipes.where((r) => r.hasTag('vegetarian')).toList(),
+      'chicken' => repo.recipes.where((r) => r.hasTag('chicken')).toList(),
+      'fish' => repo.recipes.where((r) => r.hasTag('fish')).toList(),
+      _ => repo.recipes.toList(),
+    };
+  }
+
+  /// Stable pseudo-random score so the same seed always rebuilds the same week.
+  int _score(String id, int seed) {
+    var hash = 2166136261 ^ seed;
+    for (final unit in id.codeUnits) {
+      hash = (hash ^ unit) * 16777619 & 0xFFFFFFFF;
+    }
+    return hash;
+  }
+
+  static const _proteinTags = ['chicken', 'beef', 'lamb', 'fish', 'vegetarian'];
+
+  String _protein(Recipe r) =>
+      _proteinTags.firstWhere(r.hasTag, orElse: () => 'other');
+
+  Plan buildPlan({
+    required int people,
+    required int dinners,
+    required String packId,
+    required String diet,
+    required bool allowLeftovers,
+    int? seed,
+  }) {
+    final planSeed = seed ?? DateTime.now().millisecondsSinceEpoch & 0x7FFFFFFF;
+    final candidates = _candidates(diet)
+      ..sort((a, b) {
+        final packA = a.cuisine == packId ? 0 : 1;
+        final packB = b.cuisine == packId ? 0 : 1;
+        if (packA != packB) return packA.compareTo(packB);
+        return _score(a.id, planSeed).compareTo(_score(b.id, planSeed));
+      });
+
+    final chosen = <Recipe>[];
+    final slots = <MealSlot>[];
+    var remaining = dinners;
+    String? lastProtein;
+
+    while (remaining > 0 && chosen.length < candidates.length) {
+      Recipe? pick;
+      for (final candidate in candidates) {
+        if (chosen.contains(candidate)) continue;
+        final covers = allowLeftovers ? candidate.covers : 1;
+        // Prefer pots that do not overshoot the remaining nights.
+        if (covers > remaining) continue;
+        // Prefer a different main protein from the previous dinner.
+        if (pick == null ||
+            (_protein(pick) == lastProtein &&
+                _protein(candidate) != lastProtein)) {
+          pick = candidate;
+          if (_protein(candidate) != lastProtein) break;
+        }
+      }
+      if (pick == null) {
+        // Every remaining pot is larger than the nights left: take the smallest.
+        final rest = candidates.where((c) => !chosen.contains(c)).toList()
+          ..sort((a, b) {
+            final ca = allowLeftovers ? a.covers : 1;
+            final cb = allowLeftovers ? b.covers : 1;
+            return ca.compareTo(cb);
+          });
+        if (rest.isEmpty) break;
+        pick = rest.first;
+      }
+
+      final covered = math.min(allowLeftovers ? pick.covers : 1, remaining);
+      final servings = people * covered;
+      for (var night = 0; night < covered; night++) {
+        slots.add(MealSlot(
+          recipe: pick,
+          people: people,
+          servings: servings,
+          dinnerIndex: dinners - remaining + night + 1,
+          isLeftover: night > 0,
+        ));
+      }
+      chosen.add(pick);
+      lastProtein = _protein(pick);
+      remaining -= covered;
+    }
+
+    return Plan(
+      people: people,
+      dinners: dinners,
+      packId: packId,
+      diet: diet,
+      allowLeftovers: allowLeftovers,
+      seed: planSeed,
+      slots: slots,
+      createdAt: DateTime.now(),
+    );
+  }
+
+  /// Totals the ingredients of every cooked pot, scaled to its servings.
+  List<GroceryLine> groceryList(Plan plan) {
+    final merged = <String, GroceryLine>{};
+    for (final slot in plan.cookingSlots) {
+      final factor = slot.servings / slot.recipe.baseServings;
+      for (final item in slot.recipe.ingredients) {
+        final normalised = _normalise(item.unit, item.qty * factor);
+        final key = '${item.ingredientId}|${normalised.unit}';
+        final existing = merged[key];
+        if (existing == null) {
+          merged[key] = GroceryLine(
+            ingredientId: item.ingredientId,
+            qty: normalised.qty,
+            unit: normalised.unit,
+            recipeIds: [slot.recipe.id],
+          );
+        } else {
+          merged[key] = GroceryLine(
+            ingredientId: existing.ingredientId,
+            qty: existing.qty + normalised.qty,
+            unit: existing.unit,
+            recipeIds: [...existing.recipeIds, slot.recipe.id],
+          );
+        }
+      }
+    }
+    final lines = merged.values.toList()
+      ..sort((a, b) {
+        final aisleA = repo.ingredient(a.ingredientId).aisle;
+        final aisleB = repo.ingredient(b.ingredientId).aisle;
+        final byAisle = aisleA.compareTo(aisleB);
+        if (byAisle != 0) return byAisle;
+        return a.ingredientId.compareTo(b.ingredientId);
+      });
+    return lines;
+  }
+
+  /// Grams and millilitres merge with their kilo and litre forms; everything
+  /// else stays in its own unit.
+  ({double qty, String unit}) _normalise(String unit, double qty) {
+    switch (unit) {
+      case 'kg':
+        return (qty: qty * 1000, unit: 'g');
+      case 'l':
+        return (qty: qty * 1000, unit: 'ml');
+      default:
+        return (qty: qty, unit: unit);
+    }
+  }
+
+  /// Rounds a shopping quantity to something a person can buy or measure.
+  static String formatQty(double qty, String unit, {bool arabic = false}) {
+    switch (unit) {
+      case 'g':
+        if (qty >= 1000) {
+          final kg = qty / 1000;
+          return '${_trim(kg)} ${arabic ? 'كغ' : 'kg'}';
+        }
+        return '${_round(qty, 5)} ${arabic ? 'غ' : 'g'}';
+      case 'ml':
+        if (qty >= 1000) {
+          final l = qty / 1000;
+          return '${_trim(l)} ${arabic ? 'لتر' : 'L'}';
+        }
+        return '${_round(qty, 10)} ${arabic ? 'مل' : 'ml'}';
+      case 'piece':
+        return '${qty.ceil()} ${arabic ? 'حبة' : qty.ceil() == 1 ? 'piece' : 'pieces'}';
+      case 'clove':
+        return '${qty.ceil()} ${arabic ? 'فص' : qty.ceil() == 1 ? 'clove' : 'cloves'}';
+      case 'bunch':
+        return '${qty.ceil()} ${arabic ? 'حزمة' : qty.ceil() == 1 ? 'bunch' : 'bunches'}';
+      case 'can':
+        return '${qty.ceil()} ${arabic ? 'علبة' : qty.ceil() == 1 ? 'can' : 'cans'}';
+      case 'slice':
+        return '${qty.ceil()} ${arabic ? 'شريحة' : 'slices'}';
+      case 'tbsp':
+        return '${_trim(_roundTo(qty, 0.5))} ${arabic ? 'ملعقة كبيرة' : 'tbsp'}';
+      case 'tsp':
+        return '${_trim(_roundTo(qty, 0.5))} ${arabic ? 'ملعقة صغيرة' : 'tsp'}';
+      case 'pinch':
+        return arabic ? 'رشّة' : 'a pinch';
+      default:
+        return '${_trim(qty)} $unit';
+    }
+  }
+
+  static double _round(double value, int step) =>
+      (value / step).ceil() * step.toDouble();
+
+  static double _roundTo(double value, double step) =>
+      (value / step).ceil() * step;
+
+  static String _trim(double value) {
+    if (value == value.roundToDouble()) return value.toStringAsFixed(0);
+    return value.toStringAsFixed(1);
+  }
+}

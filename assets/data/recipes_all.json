@@ -1,0 +1,4173 @@
+[
+ {
+  "id": "maqluba",
+  "name": {
+   "en": "Chicken maqluba",
+   "ar": "مقلوبة دجاج"
+  },
+  "desc": {
+   "en": "The upside-down rice pot: chicken, roasted eggplant and spiced rice, flipped onto a platter. One pot feeds four people twice.",
+   "ar": "قدر الأرز المقلوب: دجاج وباذنجان مشوي وأرز مبهّر، يُقلب على صحن. قدر واحد يكفي أربعة أشخاص مرتين."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "chicken",
+   "rice",
+   "one-pot",
+   "batch"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 30,
+  "cookMin": 45,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "id": "chicken_thighs",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "id": "eggplant",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "basmati_rice",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "garlic",
+    "qty": 4,
+    "unit": "clove"
+   },
+   {
+    "id": "seven_spice",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "turmeric",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "cinnamon",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "black_pepper",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "salt",
+    "qty": 3,
+    "unit": "tsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 4,
+    "unit": "tbsp"
+   },
+   {
+    "id": "pine_nuts",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "id": "yogurt",
+    "qty": 300,
+    "unit": "g"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Soak the rice in warm water for 20 minutes, then drain it well.",
+    "Slice the eggplant into 1 cm rounds, sprinkle with 1 tsp salt and leave 15 minutes. Pat dry, brush with 3 tbsp olive oil and roast at 220°C for 20 minutes until golden.",
+    "Brown the chicken in a wide pot with 1 tbsp oil, about 5 minutes a side. Take it out and keep the pot.",
+    "Fry the sliced onions in the same pot for 6 minutes, add the crushed garlic and all the spices, and stir for 1 minute.",
+    "Put the chicken back in the pot in one layer, lay the roasted eggplant on top, then spread the drained rice over everything. Pour 700 ml hot water with 2 tsp salt; the water should sit about 1 cm above the rice.",
+    "Cover and cook on the lowest heat for 25 minutes. Do not stir. Turn off the heat and leave it covered for 10 minutes.",
+    "Put a large platter over the pot, hold both together and flip in one movement. Lift the pot slowly.",
+    "Toast the pine nuts in a dry pan for 2 minutes and scatter on top. Serve with cold yogurt."
+   ],
+   "ar": [
+    "انقع الأرز في ماء دافئ ٢٠ دقيقة ثم صفّه جيدًا.",
+    "قطّع الباذنجان حلقات بسماكة ١ سم، رشّ عليه ملعقة صغيرة ملح واتركه ١٥ دقيقة. جففه، ادهنه بثلاث ملاعق زيت زيتون واشوه على ٢٢٠° لمدة ٢٠ دقيقة حتى يذهب لونه.",
+    "حمّر الدجاج في قدر واسع بملعقة زيت، نحو ٥ دقائق لكل جهة. أخرجه واترك القدر.",
+    "اقلِ البصل المقطع في نفس القدر ٦ دقائق، أضف الثوم المدقوق وكل البهارات وحرّك دقيقة.",
+    "أعد الدجاج إلى القدر بطبقة واحدة، ضع الباذنجان المشوي فوقه، ثم وزّع الأرز المصفى فوق الكل. اسكب ٧٠٠ مل ماء ساخن مع ملعقتين صغيرتين ملح؛ يجب أن يكون الماء أعلى من الأرز نحو ١ سم.",
+    "غطِّ القدر واطهُ على أقل نار ٢٥ دقيقة. لا تحرّك. أطفئ النار واتركه مغطى ١٠ دقائق.",
+    "ضع صحنًا كبيرًا فوق القدر، أمسك الاثنين معًا واقلب بحركة واحدة. ارفع القدر بهدوء.",
+    "حمّص الصنوبر في مقلاة جافة دقيقتين ورشّه على الوجه. قدّمه مع لبن بارد."
+   ]
+  },
+  "tips": {
+   "en": "If flipping worries you, spoon it out instead: rice first, then the chicken. The taste is the same and nothing lands on the floor.",
+   "ar": "إذا كان القلب يقلقك، قدّمه بالملعقة: الأرز أولًا ثم الدجاج. الطعم نفسه ولا شيء يقع على الأرض."
+  },
+  "leftover": {
+   "en": "This pot is cooked for eight. Tomorrow, reheat portions covered with a splash of water for 8 minutes, and add a fresh tomato and cucumber salad.",
+   "ar": "هذا القدر مطبوخ لثمانية. غدًا سخّن الحصص مغطاة مع رشّة ماء ٨ دقائق، وقدّم معها سلطة بندورة وخيار طازجة."
+  },
+  "allergens": [
+   "nuts",
+   "dairy"
+  ]
+ },
+ {
+  "id": "musakhan",
+  "name": {
+   "en": "Musakhan chicken with sumac onions",
+   "ar": "مسخّن دجاج وبصل بالسماق"
+  },
+  "desc": {
+   "en": "Palestinian roast chicken over bread soaked in sumac onions. The bread is the best part, so use good taboon.",
+   "ar": "دجاج مشوي فلسطيني على خبز متشرب ببصل السماق. الخبز ألذّ ما فيه، فاستخدم طابونًا جيدًا."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "chicken",
+   "bread",
+   "batch",
+   "tray"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 15,
+  "cookMin": 50,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "chicken_whole",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "onion",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "id": "sumac",
+    "qty": 4,
+    "unit": "tbsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 6,
+    "unit": "tbsp"
+   },
+   {
+    "id": "taboon_bread",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "seven_spice",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "black_pepper",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "pine_nuts",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "id": "lemon",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Cut the chicken into eight pieces and rub with 1 tsp salt, the seven spice and pepper.",
+    "Put it skin side up in a tray with 2 tbsp olive oil and roast at 200°C for 40 minutes.",
+    "While it roasts, slice the onions thin. Cook them in a wide pan with 4 tbsp olive oil on medium-low heat for 20 minutes until soft and sweet.",
+    "Add 3 tbsp sumac and 1 tsp salt to the onions and cook 2 more minutes. Taste: it should be clearly sour.",
+    "Warm the bread, tear it into pieces and lay it on a platter. Spoon half the onions and all the pan juices over it.",
+    "Put the chicken on the bread, cover with the rest of the onions and the remaining sumac.",
+    "Toast the pine nuts in a dry pan and scatter over the top. Serve with lemon wedges."
+   ],
+   "ar": [
+    "قطّع الدجاجة إلى ثماني قطع وافركها بملعقة صغيرة ملح وسبع البهارات والفلفل.",
+    "ضعها في صينية والجلد للأعلى مع ملعقتين زيت زيتون واشوِها على ٢٠٠° لمدة ٤٠ دقيقة.",
+    "أثناء الشوي، قطّع البصل شرائح رفيعة. اطهُه في مقلاة واسعة بأربع ملاعق زيت زيتون على نار متوسطة هادئة ٢٠ دقيقة حتى يذبل ويحلو.",
+    "أضف ثلاث ملاعق سماق وملعقة صغيرة ملح إلى البصل واطهُ دقيقتين. تذوّق: يجب أن تكون الحموضة واضحة.",
+    "سخّن الخبز، قطّعه قطعًا وافرشه على صحن. اسكب نصف البصل وكل عصارة الصينية فوقه.",
+    "ضع الدجاج على الخبز، وغطّه ببقية البصل والسماق المتبقي.",
+    "حمّص الصنوبر في مقلاة جافة ورشّه على الوجه. قدّم مع شرائح ليمون."
+   ]
+  },
+  "tips": {
+   "en": "Four onions sounds like too much. It is not: they cook down to a sweet layer that holds the whole dish together.",
+   "ar": "أربع بصلات تبدو كثيرة. ليست كذلك: تذبل وتصبح طبقة حلوة تحمل الطبق كله."
+  },
+  "leftover": {
+   "en": "Cold musakhan the next day is a real meal, not a leftover. Warm the bread layer separately so it does not go soggy.",
+   "ar": "المسخّن البارد في اليوم التالي وجبة حقيقية لا بقايا. سخّن طبقة الخبز وحدها حتى لا تطرى."
+  },
+  "allergens": [
+   "nuts",
+   "gluten"
+  ]
+ },
+ {
+  "id": "kafta_saniyeh",
+  "name": {
+   "en": "Baked kafta with potato and tomato",
+   "ar": "كفتة بالصينية مع بطاطا وبندورة"
+  },
+  "desc": {
+   "en": "A tray of spiced mince patties under potato rounds and tomato. Twenty minutes of work, then the oven does the rest.",
+   "ar": "صينية أقراص كفتة مبهّرة تحت حلقات البطاطا والبندورة. عشرون دقيقة عمل ثم تقوم الفرن بالباقي."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "beef",
+   "tray",
+   "batch",
+   "potato"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 20,
+  "cookMin": 45,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "beef_mince",
+    "qty": 700,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "parsley",
+    "qty": 1,
+    "unit": "bunch"
+   },
+   {
+    "id": "seven_spice",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "cinnamon",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "black_pepper",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "potato",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato_paste",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "pita_bread",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Grate the onion and chop the parsley finely. Mix both into the mince with the spices, 1 tsp salt and pepper. Knead for 2 minutes until it holds together.",
+    "Flatten the meat into the bottom of an oiled tray, about 2 cm thick. Score it into squares with a knife.",
+    "Slice the potatoes into thin rounds and the tomatoes into rounds.",
+    "Arrange potato and tomato over the meat in overlapping rows. Brush with olive oil and sprinkle 1 tsp salt.",
+    "Stir the tomato paste with 150 ml hot water and pour it around the edges, not on top.",
+    "Bake at 200°C for 45 minutes, until the potato edges are brown and the liquid has reduced.",
+    "Rest 10 minutes, then cut along the scored lines and serve with bread."
+   ],
+   "ar": [
+    "ابشر البصل وافرم البقدونس فرمًا ناعمًا. اخلطهما مع اللحم المفروم والبهارات وملعقة صغيرة ملح وفلفل. اعجن دقيقتين حتى يتماسك.",
+    "افرد اللحم في قاع صينية مدهونة، بسماكة ٢ سم. قطّعه بالسكين إلى مربعات.",
+    "قطّع البطاطا حلقات رفيعة والبندورة حلقات.",
+    "رتّب البطاطا والبندورة فوق اللحم بصفوف متراكبة. ادهنها بزيت الزيتون ورشّ ملعقة صغيرة ملح.",
+    "أذب معجون الطماطم في ١٥٠ مل ماء ساخن واسكبه حول الأطراف لا فوق الوجه.",
+    "اخبز على ٢٠٠° لمدة ٤٥ دقيقة، حتى تتحمر أطراف البطاطا وتقل السوائل.",
+    "اتركها ١٠ دقائق ثم اقطع على الخطوط وقدّم مع الخبز."
+   ]
+  },
+  "tips": {
+   "en": "Squeeze the grated onion in your hand over the sink before mixing. The water it gives off makes the mince loose.",
+   "ar": "اعصر البصل المبشور بيدك فوق المغسلة قبل الخلط. الماء الذي يطلقه يجعل اللحم مفككًا."
+  },
+  "leftover": {
+   "en": "Cuts into squares and reheats well. Tomorrow, warm it covered at 180°C for 12 minutes and add a green salad.",
+   "ar": "تُقطع مربعات وتُسخن جيدًا. غدًا سخّنها مغطاة على ١٨٠° لمدة ١٢ دقيقة وقدّم معها سلطة خضراء."
+  },
+  "allergens": [
+   "gluten"
+  ]
+ },
+ {
+  "id": "daoud_basha",
+  "name": {
+   "en": "Daoud basha meatballs in tomato",
+   "ar": "داود باشا كرات لحم بالبندورة"
+  },
+  "desc": {
+   "en": "Small meatballs simmered in a tomato and pomegranate sauce with toasted pine nuts. Sweet, sour and quick enough for a weeknight.",
+   "ar": "كرات لحم صغيرة تُطهى في صلصة بندورة ودبس رمان مع صنوبر محمّص. حلوة وحامضة وسريعة لليلة أسبوع."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "beef",
+   "stew",
+   "quick"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 20,
+  "cookMin": 30,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "beef_mince",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "flour",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "seven_spice",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "black_pepper",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "tomato",
+    "qty": 5,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato_paste",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "pomegranate_molasses",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "pine_nuts",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "id": "short_rice",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "id": "parsley",
+    "qty": 1,
+    "unit": "bunch"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Grate the onion, mix with the mince, flour, seven spice, 1 tsp salt and pepper. Roll into 24 small balls.",
+    "Brown the balls in a wide pan with olive oil, 5 minutes, turning once. They do not need to cook through yet. Take them out.",
+    "Grate the tomatoes into the same pan. Add the tomato paste, pomegranate molasses, 1 tsp salt and 200 ml water.",
+    "Simmer the sauce 10 minutes, then put the meatballs back in and cook 15 minutes on low.",
+    "While that cooks, boil the rice with a pinch of salt.",
+    "Toast the pine nuts in a dry pan and chop the parsley.",
+    "Spoon the meatballs and sauce over the rice, then scatter pine nuts and parsley."
+   ],
+   "ar": [
+    "ابشر البصل واخلطه مع اللحم المفروم والطحين وسبع البهارات وملعقة صغيرة ملح وفلفل. شكّل ٢٤ كرة صغيرة.",
+    "حمّر الكرات في مقلاة واسعة بزيت الزيتون ٥ دقائق مع التقليب مرة. لا تحتاج أن تنضج تمامًا الآن. أخرجها.",
+    "ابشر البندورة في نفس المقلاة. أضف معجون الطماطم ودبس الرمان وملعقة صغيرة ملح و٢٠٠ مل ماء.",
+    "اطهُ الصلصة ١٠ دقائق، ثم أعد كرات اللحم واطهُ ١٥ دقيقة على نار هادئة.",
+    "أثناء ذلك، اسلق الأرز مع رشّة ملح.",
+    "حمّص الصنوبر في مقلاة جافة وافرم البقدونس.",
+    "اسكب كرات اللحم والصلصة على الأرز، ثم رشّ الصنوبر والبقدونس."
+   ]
+  },
+  "tips": {
+   "en": "Wet your hands before rolling the balls; the mince will not stick and they come out round.",
+   "ar": "بلّل يديك قبل تشكيل الكرات؛ لا يلتصق اللحم وتخرج مستديرة."
+  },
+  "leftover": {
+   "en": "The sauce thickens overnight and tastes better. Reheat with 3 tbsp water so it loosens again.",
+   "ar": "تثخن الصلصة في الليل ويصبح الطعم أفضل. سخّنها مع ٣ ملاعق ماء لتعود سائلة."
+  },
+  "allergens": [
+   "nuts",
+   "gluten"
+  ]
+ },
+ {
+  "id": "fasolia",
+  "name": {
+   "en": "White bean and beef stew",
+   "ar": "فاصولياء بيضاء باللحم"
+  },
+  "desc": {
+   "en": "The everyday stew: white beans, beef cubes and tomato, cooked until the beans give up and the sauce thickens.",
+   "ar": "طبيخ كل يوم: فاصولياء بيضاء ولحم بقر وبندورة، تُطهى حتى تلين الفاصولياء وتثخن الصلصة."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "beef",
+   "stew",
+   "batch",
+   "beans"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 15,
+  "cookMin": 75,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "white_beans_dry",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "id": "beef_cubes",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "garlic",
+    "qty": 4,
+    "unit": "clove"
+   },
+   {
+    "id": "tomato_paste",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "tomato",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "seven_spice",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "cinnamon",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "black_pepper",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "short_rice",
+    "qty": 300,
+    "unit": "g"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Soak the beans overnight in plenty of water, or use canned beans and skip this step.",
+    "Boil the soaked beans in fresh water for 30 minutes, then drain.",
+    "Brown the beef in a pot with the oil for 8 minutes. Add the chopped onion and cook 6 minutes, then the garlic and spices for 1 minute.",
+    "Stir in the tomato paste and cook 2 minutes, then add the grated tomatoes, 1 litre hot water and 2 tsp salt.",
+    "Add the beans, cover and simmer 45 minutes on low, until the beans are soft and the sauce coats a spoon.",
+    "Taste and add salt if the beans still taste flat. Cook the rice while the stew rests.",
+    "Serve in bowls over rice, with the sauce spooned on top."
+   ],
+   "ar": [
+    "انقع الفاصولياء ليلة كاملة في ماء كثير، أو استخدم فاصولياء معلبة وتخطَّ هذه الخطوة.",
+    "اسلق الفاصولياء المنقوعة في ماء جديد ٣٠ دقيقة ثم صفّها.",
+    "حمّر اللحم في قدر مع الزيت ٨ دقائق. أضف البصل المفروم واطهُ ٦ دقائق، ثم الثوم والبهارات دقيقة.",
+    "أضف معجون الطماطم واطهُ دقيقتين، ثم البندورة المبشورة ولتر ماء ساخن وملعقتين صغيرتين ملح.",
+    "أضف الفاصولياء، غطِّ القدر واطهُ ٤٥ دقيقة على نار هادئة حتى تلين الفاصولياء وتلتصق الصلصة بالملعقة.",
+    "تذوّق وأضف ملحًا إذا كانت الفاصولياء ما زالت مسطحة. اطهُ الأرز أثناء راحة الطبيخ.",
+    "قدّمه في أطباق فوق الأرز مع سكب الصلصة."
+   ]
+  },
+  "tips": {
+   "en": "Salt the beans only after they soften. Early salt keeps the skins tough.",
+   "ar": "لا تملّح الفاصولياء قبل أن تلين. الملح المبكر يبقي القشرة قاسية."
+  },
+  "leftover": {
+   "en": "Better on day two. Keeps three days in the fridge and freezes well in portions.",
+   "ar": "أطيب في اليوم الثاني. يبقى ثلاثة أيام في الثلاجة ويُجمد جيدًا بحصص."
+  },
+  "allergens": []
+ },
+ {
+  "id": "bamia",
+  "name": {
+   "en": "Okra and lamb stew",
+   "ar": "بامية باللحم"
+  },
+  "desc": {
+   "en": "Okra cooked with lamb in a coriander tomato sauce, the way it is made at home when okra is small and fresh.",
+   "ar": "بامية مطهوة مع لحم الغنم في صلصة بندورة وكزبرة، كما تُطبخ في البيت حين تكون البامية صغيرة وطازجة."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "lamb",
+   "stew",
+   "batch"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 15,
+  "cookMin": 60,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "id": "okra",
+    "qty": 700,
+    "unit": "g"
+   },
+   {
+    "id": "lamb_shoulder",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "garlic",
+    "qty": 6,
+    "unit": "clove"
+   },
+   {
+    "id": "cilantro",
+    "qty": 1,
+    "unit": "bunch"
+   },
+   {
+    "id": "tomato",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato_paste",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "coriander_ground",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "black_pepper",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "pita_bread",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Trim the okra stems without cutting into the pods, and wash them carefully.",
+    "Brown the lamb in a pot with the oil for 8 minutes. Add the chopped onion and cook 5 minutes.",
+    "Add the crushed garlic, ground coriander, pepper and 2 tsp salt, stir 1 minute.",
+    "Add the tomato paste, grated tomatoes and 800 ml hot water. Simmer covered for 30 minutes.",
+    "Add the okra and cook 20 minutes more without stirring, just shaking the pot, so the okra stays whole.",
+    "Chop the fresh coriander and stir it in at the end.",
+    "Serve with bread for dipping, or over rice if you prefer."
+   ],
+   "ar": [
+    "قصّ أعناق البامية دون قطع القرنات، واغسلها بحذر.",
+    "حمّر لحم الغنم في قدر مع الزيت ٨ دقائق. أضف البصل المفروم واطهُ ٥ دقائق.",
+    "أضف الثوم المدقوق والكزبرة الناشفة والفلفل وملعقتين صغيرتين ملح وحرّك دقيقة.",
+    "أضف معجون الطماطم والبندورة المبشورة و٨٠٠ مل ماء ساخن. اطهُ مغطى ٣٠ دقيقة.",
+    "أضف البامية واطهُ ٢٠ دقيقة إضافية دون تحريك، فقط رجّ القدر، لتبقى البامية كاملة.",
+    "افرم الكزبرة الخضراء وحرّكها في النهاية.",
+    "قدّمه مع خبز للغمس، أو فوق الأرز إن أحببت."
+   ]
+  },
+  "tips": {
+   "en": "Do not stir okra with a spoon once it is in. Shake the pot by its handles instead.",
+   "ar": "لا تحرّك البامية بالملعقة بعد إضافتها. رجّ القدر من مقبضيه بدلًا من ذلك."
+  },
+  "leftover": {
+   "en": "Keeps three days and tastes deeper the next day. Reheat gently, not on high heat, or the okra breaks.",
+   "ar": "يبقى ثلاثة أيام ويكون أعمق طعمًا في اليوم التالي. سخّنه بهدوء لا على نار عالية حتى لا تتفتت البامية."
+  },
+  "allergens": [
+   "gluten"
+  ]
+ },
+ {
+  "id": "mujadara",
+  "name": {
+   "en": "Mujadara with crisp onions",
+   "ar": "مجدرة بالبصل المحمّر"
+  },
+  "desc": {
+   "en": "Lentils and rice under a pile of dark crisp onions. The cheapest dinner in this app and one of the best.",
+   "ar": "عدس وأرز تحت كومة بصل محمّر غامق. أرخص عشاء في التطبيق وأحد أطيبها."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "vegetarian",
+   "rice",
+   "lentils",
+   "batch",
+   "budget"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 15,
+  "cookMin": 45,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "lentils_brown",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "id": "short_rice",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "id": "vegetable_oil",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "id": "cumin",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "black_pepper",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "yogurt",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "id": "cucumber",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato",
+    "qty": 2,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Rinse the lentils and boil them in 1 litre water for 20 minutes, until soft but not falling apart. Keep the water.",
+    "Slice the onions thin. Fry them in the oil on medium heat for 15 minutes, stirring, until deep brown and crisp. Lift half onto paper to drain.",
+    "Wash the rice until the water runs clear and drain it.",
+    "Add the rice, cumin, pepper and 1 tsp salt to the pot with the lentils and their water. Add hot water so the liquid sits 1 cm above the rice.",
+    "Cook covered on low for 18 minutes. Rest 10 minutes off the heat.",
+    "Stir half the onions into the rice and press the rest on top.",
+    "Serve with yogurt and a quick cucumber and tomato salad with salt."
+   ],
+   "ar": [
+    "اغسل العدس واسلقه في لتر ماء ٢٠ دقيقة حتى يلين دون أن يتفتت. احتفظ بالماء.",
+    "قطّع البصل شرائح رفيعة. اقله في الزيت على نار متوسطة ١٥ دقيقة مع التحريك حتى يصبح غامقًا ومقرمشًا. ارفع نصفه على ورق ليتصفى.",
+    "اغسل الأرز حتى يصبح الماء صافيًا وصفّه.",
+    "أضف الأرز والكمون والفلفل وملعقة صغيرة ملح إلى قدر العدس ومائه. أضف ماء ساخنًا ليكون السائل أعلى من الأرز ١ سم.",
+    "اطهُ مغطى على نار هادئة ١٨ دقيقة. اتركه ١٠ دقائق بعيدًا عن النار.",
+    "حرّك نصف البصل في الأرز واضغط الباقي على الوجه.",
+    "قدّمه مع اللبن وسلطة خيار وبندورة سريعة بالملح."
+   ]
+  },
+  "tips": {
+   "en": "The onions must go darker than feels right. Light gold onions taste sweet but soft, not crisp.",
+   "ar": "يجب أن يصبح البصل أغمق مما يبدو صحيحًا. البصل الذهبي الفاتح حلو لكنه طري لا مقرمش."
+  },
+  "leftover": {
+   "en": "Reheats in a pan with a little oil, which brings the onion layer back to life. Add fresh yogurt each time.",
+   "ar": "يُسخن في مقلاة بقليل من الزيت، فيعود البصل للحياة. أضف لبنًا طازجًا كل مرة."
+  },
+  "allergens": [
+   "dairy"
+  ]
+ },
+ {
+  "id": "shish_tawook",
+  "name": {
+   "en": "Shish tawook with garlic sauce",
+   "ar": "شيش طاووق مع صلصة الثوم"
+  },
+  "desc": {
+   "en": "Yogurt-marinated chicken skewers with the sharp white garlic sauce. Grill or oven, both work.",
+   "ar": "أسياخ دجاج متبّلة باللبن مع صلصة الثوم البيضاء الحادة. على الشواية أو في الفرن، كلاهما ينفع."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "chicken",
+   "grill",
+   "quick"
+  ],
+  "baseServings": 4,
+  "covers": 1,
+  "prepMin": 20,
+  "cookMin": 20,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "chicken_breast",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "id": "yogurt",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "id": "lemon",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "garlic",
+    "qty": 8,
+    "unit": "clove"
+   },
+   {
+    "id": "tomato_paste",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "seven_spice",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "paprika",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "pita_bread",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "lettuce",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "potato",
+    "qty": 3,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Cut the chicken into 3 cm cubes. Mix 200 g yogurt, the juice of 1 lemon, 2 crushed garlic cloves, tomato paste, paprika, seven spice and 1 tsp salt.",
+    "Add the chicken, stir, and leave it 30 minutes at room temperature or overnight in the fridge.",
+    "Thread the chicken on skewers, or spread it on a tray if you have no skewers.",
+    "Grill or roast at 220°C for 18 minutes, turning once, until the edges char.",
+    "For the sauce, crush 6 garlic cloves with 1 tsp salt, then whisk in 200 g yogurt, the juice of half a lemon and 2 tbsp olive oil.",
+    "Cut the potatoes into wedges, toss with oil and salt, and roast 30 minutes alongside.",
+    "Serve the chicken with bread, lettuce, tomato and the garlic sauce, and the potatoes on the side."
+   ],
+   "ar": [
+    "قطّع الدجاج مكعبات ٣ سم. اخلط ٢٠٠ غ لبن وعصير ليمونة وثومتين مدقوقتين ومعجون طماطم وبابريكا وسبع بهارات وملعقة صغيرة ملح.",
+    "أضف الدجاج وحرّك واتركه ٣٠ دقيقة في حرارة الغرفة أو ليلة كاملة في الثلاجة.",
+    "ادخل الدجاج في الأسياخ، أو افرده في صينية إن لم تكن لديك أسياخ.",
+    "اشوِه أو اخبزه على ٢٢٠° لمدة ١٨ دقيقة مع التقليب مرة، حتى تتحمر الأطراف.",
+    "للصلصة: ادق ٦ فصوص ثوم مع ملعقة صغيرة ملح، ثم اخفق معها ٢٠٠ غ لبن وعصير نصف ليمونة وملعقتين زيت زيتون.",
+    "قطّع البطاطا أصابع، اخلطها بالزيت والملح واخبزها ٣٠ دقيقة بجانب الدجاج.",
+    "قدّم الدجاج مع الخبز والخس والبندورة وصلصة الثوم، والبطاطا جانبًا."
+   ]
+  },
+  "tips": {
+   "en": "Chicken breast dries fast. Pull it out at 18 minutes even if it looks pale, and let it rest 5 minutes.",
+   "ar": "صدر الدجاج يجف بسرعة. أخرجه بعد ١٨ دقيقة حتى لو بدا فاتحًا، واتركه يرتاح ٥ دقائق."
+  },
+  "leftover": {
+   "en": "Cold chicken is better sliced into a sandwich tomorrow than reheated. The garlic sauce keeps two days.",
+   "ar": "الدجاج البارد أفضل مقطعًا في ساندويتش غدًا من إعادة تسخينه. صلصة الثوم تبقى يومين."
+  },
+  "allergens": [
+   "dairy",
+   "gluten"
+  ]
+ },
+ {
+  "id": "shawarma_tray",
+  "name": {
+   "en": "Chicken shawarma tray with potatoes",
+   "ar": "صينية شاورما دجاج مع بطاطا"
+  },
+  "desc": {
+   "en": "All the shawarma spices, none of the spit. Chicken and potato roast together on one tray and soak up the same juices.",
+   "ar": "كل بهارات الشاورما بدون الفحمة. الدجاج والبطاطا يُشويان في صينية واحدة ويتشربان نفس العصارة."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "chicken",
+   "tray",
+   "batch",
+   "potato"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 15,
+  "cookMin": 40,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "chicken_thighs",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "id": "potato",
+    "qty": 5,
+    "unit": "piece"
+   },
+   {
+    "id": "onion",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "garlic",
+    "qty": 5,
+    "unit": "clove"
+   },
+   {
+    "id": "seven_spice",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "paprika",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "cumin",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "cinnamon",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "black_pepper",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 5,
+    "unit": "tbsp"
+   },
+   {
+    "id": "lemon",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "pita_bread",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "tahini",
+    "qty": 3,
+    "unit": "tbsp"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Cut the chicken into strips and the potatoes into thin wedges. Slice the onions.",
+    "Mix the crushed garlic, all the spices, 2 tsp salt, olive oil and the juice of the lemon in a bowl.",
+    "Toss chicken, potato and onion with that mixture in the tray. Spread everything in one layer.",
+    "Roast at 210°C for 35 to 40 minutes, turning the potatoes once halfway.",
+    "Mix the tahini with 4 tbsp water and a pinch of salt until it turns pale and pourable.",
+    "Warm the bread and cut it into squares.",
+    "Serve the tray with bread, tahini sauce and pickles, and let people build their own wraps."
+   ],
+   "ar": [
+    "قطّع الدجاج شرائح والبطاطا أصابع رفيعة. قطّع البصل شرائح.",
+    "اخلط الثوم المدقوق وكل البهارات وملعقتين صغيرتين ملح وزيت الزيتون وعصير الليمون في وعاء.",
+    "اخلط الدجاج والبطاطا والبصل مع الخلطة في الصينية. افرد كل شيء بطبقة واحدة.",
+    "اخبز على ٢١٠° لمدة ٣٥ إلى ٤٠ دقيقة، مع تقليب البطاطا مرة في المنتصف.",
+    "اخلط الطحينة مع ٤ ملاعق ماء ورشّة ملح حتى تفتح ويصبح قوامها سائلًا.",
+    "سخّن الخبز وقطّعه مربعات.",
+    "قدّم الصينية مع الخبز وصلصة الطحينة والمخلل، وليصنع كل واحد لفافته."
+   ]
+  },
+  "tips": {
+   "en": "One layer, not a pile. If the tray is crowded, use two trays or the potatoes steam instead of crisping.",
+   "ar": "طبقة واحدة لا كومة. إذا امتلأت الصينية استخدم صينيتين وإلا تنطبخ البطاطا بالبخار ولا تقرمش."
+  },
+  "leftover": {
+   "en": "The tray reheats well at 200°C for 10 minutes. Wrap leftovers in bread with tahini for lunch.",
+   "ar": "تُسخن الصينية جيدًا على ٢٠٠° لمدة ١٠ دقائق. لفّ البواقي في خبز مع طحينة للغداء."
+  },
+  "allergens": [
+   "sesame",
+   "gluten"
+  ]
+ },
+ {
+  "id": "freekeh_chicken",
+  "name": {
+   "en": "Freekeh with chicken",
+   "ar": "فريكة بالدجاج"
+  },
+  "desc": {
+   "en": "Smoked green wheat cooked in chicken broth with butter and pine nuts. Nutty, chewy, and unlike any rice dish.",
+   "ar": "قمح أخضر مدخّن يُطهى في مرق الدجاج مع زبدة وصنوبر. بطعم الجوز ومضغ مميز، ولا يشبه أي طبق أرز."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "chicken",
+   "grain",
+   "batch"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 15,
+  "cookMin": 60,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "id": "freekeh",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "id": "chicken_thighs",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "ghee",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "seven_spice",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "cinnamon",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "black_pepper",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "pine_nuts",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "id": "yogurt",
+    "qty": 300,
+    "unit": "g"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Wash the freekeh in cold water three times and pick out any dark husks.",
+    "Put the chicken in a pot with the halved onion, 1.5 litres water and 1 tsp salt. Boil 25 minutes, then lift the chicken out and keep the broth.",
+    "Brown the chicken in a pan with 1 tbsp ghee, 4 minutes a side. Set aside.",
+    "Melt the remaining ghee in a pot, add the freekeh and stir 2 minutes so every grain gets coated.",
+    "Pour in 800 ml of the hot broth, add the spices and 1 tsp salt. Cover and cook on low 30 minutes, until the freekeh is chewy but tender.",
+    "Add more hot broth if it dries before it is soft. Put the chicken on top, cover and steam 5 minutes.",
+    "Toast the pine nuts in a dry pan and scatter over. Serve with yogurt."
+   ],
+   "ar": [
+    "اغسل الفريكة بماء بارد ثلاث مرات وأزل أي قشور غامقة.",
+    "ضع الدجاج في قدر مع البصلة المقطعة نصفين و١.٥ لتر ماء وملعقة صغيرة ملح. اسلقه ٢٥ دقيقة، ثم أخرج الدجاج واحتفظ بالمرق.",
+    "حمّر الدجاج في مقلاة بملعقة سمنة، ٤ دقائق لكل جهة. اتركه جانبًا.",
+    "أذب بقية السمنة في قدر، أضف الفريكة وحرّك دقيقتين لتتغلف كل حبة.",
+    "اسكب ٨٠٠ مل من المرق الساخن، أضف البهارات وملعقة صغيرة ملح. غطِّ واطهُ على نار هادئة ٣٠ دقيقة حتى تصبح الفريكة مطاطة قليلًا وطرية.",
+    "أضف مرقًا ساخنًا إذا جفّت قبل أن تلين. ضع الدجاج فوقها، غطِّ واتركها على البخار ٥ دقائق.",
+    "حمّص الصنوبر في مقلاة جافة ورشّه على الوجه. قدّم مع اللبن."
+   ]
+  },
+  "tips": {
+   "en": "Freekeh drinks broth. Keep a jug of hot water next to the pot and add a ladle whenever it looks dry.",
+   "ar": "الفريكة تشرب المرق. أبقِ إبريق ماء ساخن جانب القدر وأضف مغرفة كلما جفّت."
+  },
+  "leftover": {
+   "en": "Reheats with a splash of water or broth, covered, for 8 minutes. Do not microwave it dry or it turns rubbery.",
+   "ar": "تُسخن مع رشّة ماء أو مرق، مغطاة، ٨ دقائق. لا تسخّنها في الميكروويف جافة وإلا تصبح مطاطية."
+  },
+  "allergens": [
+   "nuts",
+   "dairy"
+  ]
+ },
+ {
+  "id": "mloukhiyeh",
+  "name": {
+   "en": "Chicken mloukhiyeh",
+   "ar": "ملوخية بالدجاج"
+  },
+  "desc": {
+   "en": "The green stew everyone argues about: jute leaves, garlic, coriander and chicken, eaten over rice with lemon on the side.",
+   "ar": "الطبيخ الأخضر الذي يتجادل عليه الجميع: ملوخية وثوم وكزبرة ودجاج، تُؤكل فوق الأرز مع ليمون جانبًا."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "chicken",
+   "stew",
+   "batch",
+   "green"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 15,
+  "cookMin": 45,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "id": "mloukhiyeh",
+    "qty": 700,
+    "unit": "g"
+   },
+   {
+    "id": "chicken_whole",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "garlic",
+    "qty": 10,
+    "unit": "clove"
+   },
+   {
+    "id": "cilantro",
+    "qty": 2,
+    "unit": "bunch"
+   },
+   {
+    "id": "coriander_ground",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "ghee",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "black_pepper",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "lemon",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "short_rice",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "id": "pita_bread",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Boil the chicken in 1.5 litres water with 1 tsp salt for 35 minutes. Lift it out, keep the broth and pull the meat off the bones.",
+    "If you are using frozen mloukhiyeh leaves, thaw 700 g. Fresh leaves need washing and chopping fine.",
+    "Crush the garlic with 1 tsp salt. Chop the coriander fine and mix it with the garlic.",
+    "Fry the garlic and coriander in the ghee for 2 minutes, until it smells strong but has not browned.",
+    "Add the leaves to the hot broth, then the garlic mixture, coriander powder and pepper. Simmer 20 minutes on low, uncovered.",
+    "Put the chicken back in for the last 5 minutes.",
+    "Cook the rice, and serve the stew over it with lemon wedges and bread."
+   ],
+   "ar": [
+    "اسلق الدجاجة في ١.٥ لتر ماء مع ملعقة صغيرة ملح لمدة ٣٥ دقيقة. أخرجها واحتفظ بالمرق وافصل اللحم عن العظم.",
+    "إذا استخدمت ورق ملوخية مجمدًا، أذب ٧٠٠ غ. الورق الطازج يحتاج غسلًا وتقطيعًا ناعمًا.",
+    "ادق الثوم مع ملعقة صغيرة ملح. افرم الكزبرة ناعمًا واخلطها مع الثوم.",
+    "اقله الثوم والكزبرة في السمنة دقيقتين، حتى تفوح الرائحة دون أن يتحمر.",
+    "أضف الورق إلى المرق الساخن، ثم خلطة الثوم والكزبرة الناشفة والفلفل. اطهُ ٢٠ دقيقة على نار هادئة دون تغطية.",
+    "أعد الدجاج في آخر ٥ دقائق.",
+    "اطهُ الأرز وقدّم الملوخية فوقه مع شرائح ليمون وخبز."
+   ]
+  },
+  "tips": {
+   "en": "Never boil mloukhiyeh hard. A hard boil turns the green dark and bitter; a gentle simmer keeps it bright.",
+   "ar": "لا تغلِ الملوخية بقوة أبدًا. الغليان القوي يجعل الأخضر غامقًا ومرًّا؛ الطهي الهادئ يحفظ لونه."
+  },
+  "leftover": {
+   "en": "Tastes better the next day and freezes well. Reheat gently and add a squeeze of lemon at the end.",
+   "ar": "أطيب في اليوم التالي ويُجمد جيدًا. سخّنه بهدوء وأضف عصرة ليمون في النهاية."
+  },
+  "allergens": [
+   "gluten"
+  ]
+ },
+ {
+  "id": "sayadieh",
+  "name": {
+   "en": "Sayadieh fish and cumin rice",
+   "ar": "صيادية سمك وأرز بالكمون"
+  },
+  "desc": {
+   "en": "Coastal dinner: fish fillets over rice cooked in spiced broth, with fried onion and toasted nuts on top.",
+   "ar": "عشاء ساحلي: فيليه سمك فوق أرز مطهو بمرق مبهّر، مع بصل محمّر ومكسرات محمّصة على الوجه."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "fish",
+   "rice",
+   "batch"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 20,
+  "cookMin": 45,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "id": "white_fish",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "id": "short_rice",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "id": "cumin",
+    "qty": 3,
+    "unit": "tsp"
+   },
+   {
+    "id": "coriander_ground",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "turmeric",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "cinnamon",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "black_pepper",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 4,
+    "unit": "tbsp"
+   },
+   {
+    "id": "almonds",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "id": "lemon",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "tahini",
+    "qty": 3,
+    "unit": "tbsp"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Slice the onions and fry them in 3 tbsp oil for 12 minutes until dark brown. Lift half out for the top.",
+    "Rub the fish with 1 tsp salt, 1 tsp cumin and the pepper. Sear it in a pan, 3 minutes a side, and set aside.",
+    "Add the rice to the onion pot with the rest of the cumin, coriander, turmeric and cinnamon, and stir 1 minute.",
+    "Pour in 700 ml hot water with 1 tsp salt, cover and cook on low 15 minutes.",
+    "Lay the fish on top of the rice, cover and steam 8 minutes on the lowest heat.",
+    "Toast the almonds in a dry pan. Mix the tahini with 4 tbsp water and the juice of 1 lemon.",
+    "Serve the rice and fish with the reserved onions, almonds, tahini sauce and lemon wedges."
+   ],
+   "ar": [
+    "قطّع البصل واقله في ٣ ملاعق زيت ١٢ دقيقة حتى يصبح غامقًا. ارفع نصفه للوجه.",
+    "افرك السمك بملعقة صغيرة ملح وملعقة كمون والفلفل. حمّره في مقلاة ٣ دقائق لكل جهة ثم اتركه جانبًا.",
+    "أضف الأرز إلى قدر البصل مع بقية الكمون والكزبرة والكركم والقرفة وحرّك دقيقة.",
+    "اسكب ٧٠٠ مل ماء ساخن مع ملعقة صغيرة ملح، غطِّ واطهُ على نار هادئة ١٥ دقيقة.",
+    "ضع السمك فوق الأرز، غطِّ واتركه على البخار ٨ دقائق على أقل نار.",
+    "حمّص اللوز في مقلاة جافة. اخلط الطحينة مع ٤ ملاعق ماء وعصير ليمونة.",
+    "قدّم الأرز والسمك مع البصل المحفوظ واللوز وصلصة الطحينة وشرائح الليمون."
+   ]
+  },
+  "tips": {
+   "en": "Use any firm white fish: hake, cod, sea bass, hamour. Thin fillets need 5 minutes on the rice, not 8.",
+   "ar": "استخدم أي سمك أبيض متماسك: هامور، قاروص، نازلي. الفيليه الرقيق يحتاج ٥ دقائق على الأرز لا ٨."
+  },
+  "leftover": {
+   "en": "The rice keeps and improves. Fish is best eaten the day it is cooked, so reheat rice and pan-warm the fish 2 minutes.",
+   "ar": "الأرز يبقى ويتحسن. السمك أفضل في يوم طهيه، فسخّن الأرز ودفّئ السمك في المقلاة دقيقتين."
+  },
+  "allergens": [
+   "nuts",
+   "sesame"
+  ]
+ },
+ {
+  "id": "chicken_kabsa",
+  "name": {
+   "en": "Chicken kabsa",
+   "ar": "كبسة دجاج"
+  },
+  "desc": {
+   "en": "Saudi spiced rice with chicken, dried lime and tomato. The rice should smell of cardamom before you even taste it.",
+   "ar": "أرز سعودي مبهّر مع دجاج ولومي وبندورة. يجب أن تفوح رائحة الهيل من الأرز قبل أن تتذوقه."
+  },
+  "cuisine": "gulf",
+  "tags": [
+   "chicken",
+   "rice",
+   "batch",
+   "one-pot"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 20,
+  "cookMin": 55,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "id": "chicken_thighs",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "id": "basmati_rice",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "garlic",
+    "qty": 5,
+    "unit": "clove"
+   },
+   {
+    "id": "tomato",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato_paste",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "baharat",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "cardamom",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "id": "cloves",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "id": "dried_lime",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "cinnamon",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "turmeric",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "ghee",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "almonds",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "id": "sultanas",
+    "qty": 40,
+    "unit": "g"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Soak the rice in warm water for 20 minutes and drain.",
+    "Brown the chicken in ghee in a wide pot, 5 minutes a side. Take it out.",
+    "Cook the chopped onion 6 minutes, then add garlic, baharat, turmeric and the whole spices. Stir 1 minute.",
+    "Add the grated tomato and tomato paste and cook 3 minutes, then return the chicken with 1 litre hot water, the pierced dried limes and 2 tsp salt. Simmer 25 minutes.",
+    "Lift the chicken out and grill it 8 minutes to crisp the skin. Measure the broth: you need 750 ml.",
+    "Add the drained rice to the broth, cover and cook on the lowest heat 18 minutes.",
+    "Put the chicken on the rice, scatter toasted almonds and sultanas, and rest 10 minutes before serving."
+   ],
+   "ar": [
+    "انقع الأرز في ماء دافئ ٢٠ دقيقة ثم صفّه.",
+    "حمّر الدجاج في السمنة في قدر واسع، ٥ دقائق لكل جهة. أخرجه.",
+    "اطهُ البصل المفروم ٦ دقائق، ثم أضف الثوم والبهارات والكركم والبهارات الصحيحة. حرّك دقيقة.",
+    "أضف البندورة المبشورة ومعجون الطماطم واطهُ ٣ دقائق، ثم أعد الدجاج مع لتر ماء ساخن واللومي المثقوب وملعقتين صغيرتين ملح. اطهُ ٢٥ دقيقة.",
+    "أخرج الدجاج واشوه ٨ دقائق ليحمّر الجلد. قِس المرق: تحتاج ٧٥٠ مل.",
+    "أضف الأرز المصفى إلى المرق، غطِّ واطهُ على أقل نار ١٨ دقيقة.",
+    "ضع الدجاج على الأرز، رشّ اللوز المحمّص والزبيب، واتركه ١٠ دقائق قبل التقديم."
+   ]
+  },
+  "tips": {
+   "en": "Pierce the dried limes with a knife before they go in, or they stay hard and give no flavour.",
+   "ar": "اثقب اللومي بالسكين قبل إضافته، وإلا بقي صلبًا ولم يعطِ نكهة."
+  },
+  "leftover": {
+   "en": "Kabsa reheats beautifully with 2 tbsp water in a covered pan. Add fresh almonds so it does not taste like yesterday.",
+   "ar": "الكبسة تُسخن بشكل ممتاز مع ملعقتين ماء في قدر مغطى. أضف لوزًا طازجًا حتى لا تطعم كالأمس."
+  },
+  "allergens": [
+   "nuts",
+   "dairy"
+  ]
+ },
+ {
+  "id": "lamb_machboos",
+  "name": {
+   "en": "Lamb machboos",
+   "ar": "مجبوس لحم"
+  },
+  "desc": {
+   "en": "The Gulf's slow rice pot with lamb, loomi and a lot of cardamom. Cook it long and leave it alone.",
+   "ar": "قدر الأرز الخليجي البطيء مع لحم الغنم واللومي والكثير من الهيل. اطهُه طويلًا واتركه في حاله."
+  },
+  "cuisine": "gulf",
+  "tags": [
+   "lamb",
+   "rice",
+   "batch",
+   "one-pot"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 20,
+  "cookMin": 90,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "id": "lamb_shoulder",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "id": "basmati_rice",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato_paste",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "baharat",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "cardamom",
+    "qty": 6,
+    "unit": "piece"
+   },
+   {
+    "id": "cloves",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "id": "dried_lime",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "cinnamon",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "bay_leaf",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "ghee",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "cilantro",
+    "qty": 1,
+    "unit": "bunch"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Soak the rice 20 minutes and drain.",
+    "Brown the lamb in ghee for 8 minutes in a heavy pot. Take it out.",
+    "Cook the onions 6 minutes, add baharat and tomato paste, then the grated tomato, and cook 3 minutes.",
+    "Return the lamb with 1.2 litres hot water, the whole spices, pierced loomi, bay leaf and 2 tsp salt. Cover and simmer 50 minutes, until the lamb is tender.",
+    "Lift the lamb out. You should have about 750 ml broth; top up with hot water if not.",
+    "Add the rice, cover and cook on the lowest heat 18 minutes.",
+    "Put the lamb back on top, scatter chopped coriander, cover and rest 10 minutes."
+   ],
+   "ar": [
+    "انقع الأرز ٢٠ دقيقة وصفّه.",
+    "حمّر اللحم في السمنة ٨ دقائق في قدر ثقيل. أخرجه.",
+    "اطهُ البصل ٦ دقائق، أضف البهارات ومعجون الطماطم ثم البندورة المبشورة واطهُ ٣ دقائق.",
+    "أعد اللحم مع ١.٢ لتر ماء ساخن والبهارات الصحيحة واللومي المثقوب وورق الغار وملعقتين صغيرتين ملح. غطِّ واطهُ ٥٠ دقيقة حتى يلين اللحم.",
+    "أخرج اللحم. يجب أن يبقى نحو ٧٥٠ مل مرق؛ أضف ماءً ساخنًا إن نقص.",
+    "أضف الأرز، غطِّ واطهُ على أقل نار ١٨ دقيقة.",
+    "أعد اللحم فوقه، رشّ الكزبرة المفرومة، غطِّ واتركه ١٠ دقائق."
+   ]
+  },
+  "tips": {
+   "en": "Lamb shoulder needs time, not heat. If it is still tough at 50 minutes, give it 15 more rather than turning up the flame.",
+   "ar": "كتف الغنم يحتاج وقتًا لا حرارة عالية. إذا كان قاسيًا بعد ٥٠ دقيقة، أعطه ١٥ دقيقة إضافية بدل رفع النار."
+  },
+  "leftover": {
+   "en": "The rice absorbs the fat overnight and gets better. Reheat covered with 3 tbsp water for 10 minutes.",
+   "ar": "يتشرب الأرز الدهن في الليل ويصبح أطيب. سخّنه مغطى مع ٣ ملاعق ماء ١٠ دقائق."
+  },
+  "allergens": [
+   "dairy"
+  ]
+ },
+ {
+  "id": "shrimp_biryani",
+  "name": {
+   "en": "Shrimp biryani",
+   "ar": "برياني روبيان"
+  },
+  "desc": {
+   "en": "Rice layered with spiced shrimp, saffron and fried onion. Faster than meat biryani because shrimp cook in minutes.",
+   "ar": "أرز بطبقات الروبيان المبهّر والزعفران والبصل المحمّر. أسرع من برياني اللحم لأن الروبيان ينضج بدقائق."
+  },
+  "cuisine": "gulf",
+  "tags": [
+   "fish",
+   "rice",
+   "quick"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 20,
+  "cookMin": 30,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "id": "shrimp",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "id": "basmati_rice",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "id": "yogurt",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "id": "garlic",
+    "qty": 4,
+    "unit": "clove"
+   },
+   {
+    "id": "ginger",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "biryani_masala",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "turmeric",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "saffron",
+    "qty": 1,
+    "unit": "pinch"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "ghee",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "lemon",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "cilantro",
+    "qty": 1,
+    "unit": "bunch"
+   },
+   {
+    "id": "mint_fresh",
+    "qty": 1,
+    "unit": "bunch"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Soak the rice 20 minutes. Boil it in salted water for 6 minutes only, then drain: it should still be firm in the middle.",
+    "Fry the sliced onions in ghee 12 minutes until dark. Keep half.",
+    "Mix the shrimp with yogurt, crushed garlic, ginger, biryani masala, turmeric and 1 tsp salt. Leave 10 minutes.",
+    "Cook the shrimp in a pan 3 minutes a side, until just pink. Do not overcook.",
+    "Steep the saffron in 3 tbsp warm water.",
+    "Layer in a pot: half the rice, all the shrimp, the fried onion, chopped herbs, then the rest of the rice. Spoon the saffron water over and dot with ghee.",
+    "Cover tightly and steam on the lowest heat 12 minutes. Squeeze lemon over before serving."
+   ],
+   "ar": [
+    "انقع الأرز ٢٠ دقيقة. اسلقه في ماء مملح ٦ دقائق فقط ثم صفّه: يجب أن يبقى متماسكًا من الداخل.",
+    "اقله البصل المقطع في السمنة ١٢ دقيقة حتى يغمق. احتفظ بنصفه.",
+    "اخلط الروبيان مع اللبن والثوم المدقوق والزنجبيل وبهارات البرياني والكركم وملعقة صغيرة ملح. اتركه ١٠ دقائق.",
+    "اطهُ الروبيان في مقلاة ٣ دقائق لكل جهة حتى يوردّ قليلًا. لا تبالغ في طهيه.",
+    "انقع الزعفران في ٣ ملاعق ماء دافئ.",
+    "رتّب في قدر: نصف الأرز، كل الروبيان، البصل المحمّر، الأعشاب المفرومة، ثم بقية الأرز. اسكب ماء الزعفران ووزّع نقاط سمنة.",
+    "غطِّ بإحكام واتركه على البخار على أقل نار ١٢ دقيقة. اعصر الليمون قبل التقديم."
+   ]
+  },
+  "tips": {
+   "en": "Shrimp turn rubbery the moment they are overcooked. They are done when they curl into a C, not an O.",
+   "ar": "الروبيان يصبح مطاطيًا لحظة زيادة الطهي. ينضج عندما يتقوس على شكل حرف C لا O."
+  },
+  "leftover": {
+   "en": "Reheating shrimp makes them tough, so eat this the day it is made. The rice alone reheats fine.",
+   "ar": "إعادة تسخين الروبيان تجعله قاسيًا، فكله في يومه. الأرز وحده يُسخن جيدًا."
+  },
+  "allergens": [
+   "dairy",
+   "shellfish"
+  ]
+ },
+ {
+  "id": "harees",
+  "name": {
+   "en": "Harees with chicken",
+   "ar": "هريس بالدجاج"
+  },
+  "desc": {
+   "en": "Wheat and chicken cooked down to a soft porridge, finished with ghee and cinnamon. Ramadan food that works all year.",
+   "ar": "قمح ودجاج يُطهوان حتى يصبحا عصيدة ناعمة، تُزيّن بالسمنة والقرفة. طعام رمضان الذي ينفع كل السنة."
+  },
+  "cuisine": "gulf",
+  "tags": [
+   "chicken",
+   "porridge",
+   "batch",
+   "comfort"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 15,
+  "cookMin": 90,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "harees_grain",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "id": "chicken_thighs",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "cinnamon",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "cardamom",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "black_pepper",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "ghee",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "lemon",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Soak the harees grain in water for 4 hours, or overnight.",
+    "Put the grain, chicken, halved onion, cardamom and 2 litres water in a heavy pot. Bring to a boil, then simmer 75 minutes.",
+    "Stir every 15 minutes so the bottom does not catch.",
+    "When the wheat has burst and the chicken falls apart, pull the chicken out, shred it and return it.",
+    "Beat the mixture with a wooden spoon for 3 minutes until it is smooth and thick like porridge.",
+    "Season with 2 tsp salt and the pepper. Melt the ghee and pour it over the top, then dust with cinnamon.",
+    "Serve hot with lemon wedges on the side."
+   ],
+   "ar": [
+    "انقع حب الهريس في الماء ٤ ساعات أو ليلة كاملة.",
+    "ضع الحب والدجاج والبصلة المقطعة نصفين والهيل و٢ لتر ماء في قدر ثقيل. اغلِه ثم اطهُ على نار هادئة ٧٥ دقيقة.",
+    "حرّك كل ١٥ دقيقة حتى لا يلتصق القاع.",
+    "عندما يتفتح القمح ويتفكك الدجاج، أخرج الدجاج وافرمه وأعده.",
+    "اخفق الخليط بملعقة خشبية ٣ دقائق حتى يصبح ناعمًا وغليظًا كالعصيدة.",
+    "تبّله بملعقتين صغيرتين ملح والفلفل. أذب السمنة واسكبها على الوجه ورشّ القرفة.",
+    "قدّمه ساخنًا مع شرائح ليمون."
+   ]
+  },
+  "tips": {
+   "en": "A heavy pot and a low flame. If it catches, do not scrape the burnt layer back in; pour the top into a clean pot.",
+   "ar": "قدر ثقيل ونار هادئة. إذا التصق القاع لا تكشط الطبقة المحروقة إلى الخليط؛ اسكب الأعلى في قدر نظيف."
+  },
+  "leftover": {
+   "en": "Thickens to a solid block in the fridge. Loosen with hot water or broth and stir over low heat.",
+   "ar": "يثخن في الثلاجة ويصبح قطعة صلبة. خففه بماء ساخن أو مرق وحرّك على نار هادئة."
+  },
+  "allergens": [
+   "dairy",
+   "gluten"
+  ]
+ },
+ {
+  "id": "thareed",
+  "name": {
+   "en": "Thareed lamb with bread",
+   "ar": "ثريد لحم بالخبز"
+  },
+  "desc": {
+   "en": "A lamb and vegetable stew poured over torn bread so the bread drinks the sauce. A bowl, a spoon, no side dish needed.",
+   "ar": "طبيخ لحم وخضار يُسكب على خبز مقطّع ليشرب الخبز الصلصة. طبق وملعقة، ولا حاجة لطبق جانبي."
+  },
+  "cuisine": "gulf",
+  "tags": [
+   "lamb",
+   "stew",
+   "batch",
+   "bread"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 20,
+  "cookMin": 70,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "lamb_shoulder",
+    "qty": 700,
+    "unit": "g"
+   },
+   {
+    "id": "potato",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "id": "carrot",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "zucchini",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "onion",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato_paste",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "baharat",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "dried_lime",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "pita_bread",
+    "qty": 3,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Brown the lamb in oil for 8 minutes. Add the chopped onion and cook 5 minutes.",
+    "Add baharat and tomato paste, stir 1 minute, then the grated tomato, pierced dried lime, 2 tsp salt and 1 litre hot water.",
+    "Simmer covered 40 minutes.",
+    "Add the potato and carrot chunks and cook 15 minutes, then the zucchini for the last 8 minutes.",
+    "Taste the sauce. It should be strong enough to flavour plain bread; add salt if it is not.",
+    "Tear the bread into a deep serving dish and ladle the stew over it.",
+    "Serve immediately, while the bread still has some bite."
+   ],
+   "ar": [
+    "حمّر اللحم في الزيت ٨ دقائق. أضف البصل المفروم واطهُ ٥ دقائق.",
+    "أضف البهارات ومعجون الطماطم وحرّك دقيقة، ثم البندورة المبشورة واللومي المثقوب وملعقتين صغيرتين ملح ولتر ماء ساخن.",
+    "اطهُ مغطى ٤٠ دقيقة.",
+    "أضف مكعبات البطاطا والجزر واطهُ ١٥ دقيقة، ثم الكوسا في آخر ٨ دقائق.",
+    "تذوّق الصلصة. يجب أن تكون قوية بما يكفي لتنكه خبزًا سادة؛ أضف ملحًا إن لم تكن.",
+    "قطّع الخبز في طبق عميق واسكب الطبيخ فوقه.",
+    "قدّمه فورًا والخبز ما زال متماسكًا."
+   ]
+  },
+  "tips": {
+   "en": "Bread choice matters. Thick taboon or day-old pita holds up; fresh thin bread turns to paste.",
+   "ar": "نوع الخبز مهم. الطابون السميك أو الخبز العربي البائت يتحمل؛ الخبز الرقيق الطازج يصبح عجينة."
+  },
+  "leftover": {
+   "en": "The stew alone keeps three days; add fresh bread when you reheat it, never before.",
+   "ar": "الطبيخ وحده يبقى ثلاثة أيام؛ أضف خبزًا طازجًا عند التسخين لا قبله."
+  },
+  "allergens": [
+   "gluten"
+  ]
+ },
+ {
+  "id": "salona_chicken",
+  "name": {
+   "en": "Chicken salona",
+   "ar": "صالونة دجاج"
+  },
+  "desc": {
+   "en": "Tomato and chicken stew with potato and green pepper, the Gulf's weeknight default. Serve it over rice or with bread.",
+   "ar": "طبيخ بندورة ودجاج مع بطاطا وفليفلة خضراء، طبق أيام الأسبوع الخليجي. قدّمه فوق الأرز أو مع الخبز."
+  },
+  "cuisine": "gulf",
+  "tags": [
+   "chicken",
+   "stew",
+   "quick",
+   "batch"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 15,
+  "cookMin": 40,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "chicken_thighs",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "id": "potato",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "id": "bell_pepper",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "onion",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "garlic",
+    "qty": 4,
+    "unit": "clove"
+   },
+   {
+    "id": "tomato",
+    "qty": 5,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato_paste",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "baharat",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "turmeric",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "dried_lime",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "basmati_rice",
+    "qty": 300,
+    "unit": "g"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Brown the chicken in oil 6 minutes. Add the chopped onion and cook 5 minutes, then the garlic.",
+    "Add baharat and turmeric, stir 30 seconds, then the tomato paste and grated tomatoes.",
+    "Add the pierced dried lime, 2 tsp salt and 300 ml hot water. Simmer 15 minutes.",
+    "Add the potato chunks and the sliced pepper and cook 15 minutes more, until the potato is tender and the sauce has thickened.",
+    "Taste for salt and sourness. If it is flat, add a squeeze of lemon.",
+    "Cook the rice while the stew finishes.",
+    "Serve the salona over rice, with the sauce spooned over the top."
+   ],
+   "ar": [
+    "حمّر الدجاج في الزيت ٦ دقائق. أضف البصل المفروم واطهُ ٥ دقائق ثم الثوم.",
+    "أضف البهارات والكركم وحرّك ٣٠ ثانية، ثم معجون الطماطم والبندورة المبشورة.",
+    "أضف اللومي المثقوب وملعقتين صغيرتين ملح و٣٠٠ مل ماء ساخن. اطهُ ١٥ دقيقة.",
+    "أضف مكعبات البطاطا والفليفلة المقطعة واطهُ ١٥ دقيقة إضافية حتى تلين البطاطا وتثخن الصلصة.",
+    "تذوّق الملح والحموضة. إذا كان مسطحًا أضف عصرة ليمون.",
+    "اطهُ الأرز بينما ينتهي الطبيخ.",
+    "قدّم الصالونة فوق الأرز مع سكب الصلصة."
+   ]
+  },
+  "tips": {
+   "en": "Keep the potato in big chunks so it does not dissolve and turn the sauce into mash.",
+   "ar": "اترك البطاطا قطعًا كبيرة حتى لا تذوب وتحوّل الصلصة إلى هريس."
+  },
+  "leftover": {
+   "en": "Better the next day, and the potato soaks up the sauce. Add a little water when reheating.",
+   "ar": "أطيب في اليوم التالي، والبطاطا تتشرب الصلصة. أضف قليلًا من الماء عند التسخين."
+  },
+  "allergens": []
+ },
+ {
+  "id": "grilled_fish_rice",
+  "name": {
+   "en": "Grilled fish with spiced rice",
+   "ar": "سمك مشوي مع أرز مبهّر"
+  },
+  "desc": {
+   "en": "Whole fish or fillets rubbed with loomi and garlic, grilled hard, and served on rice cooked with the same spices.",
+   "ar": "سمك كامل أو فيليه مفرود باللومي والثوم، مشوي على حرارة عالية، فوق أرز مطهو بنفس البهارات."
+  },
+  "cuisine": "gulf",
+  "tags": [
+   "fish",
+   "rice",
+   "batch"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 20,
+  "cookMin": 40,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "white_fish",
+    "qty": 900,
+    "unit": "g"
+   },
+   {
+    "id": "basmati_rice",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "garlic",
+    "qty": 6,
+    "unit": "clove"
+   },
+   {
+    "id": "dried_lime",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "baharat",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "turmeric",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "cumin",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 4,
+    "unit": "tbsp"
+   },
+   {
+    "id": "lemon",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "cilantro",
+    "qty": 1,
+    "unit": "bunch"
+   },
+   {
+    "id": "tomato",
+    "qty": 2,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Soak the rice 20 minutes and drain.",
+    "Pound 4 garlic cloves with 1 tsp salt, the zest of one lemon and half the baharat. Rub it into the fish and leave 20 minutes.",
+    "Cook the chopped onion in 2 tbsp oil, add the rice, turmeric, cumin and the rest of the baharat, and stir 1 minute.",
+    "Add 650 ml hot water, the crumbled dried lime and 1 tsp salt. Cover and cook 15 minutes on low.",
+    "Brush the fish with oil and grill or roast at 240°C for 12 minutes, until the skin blisters.",
+    "Warm the remaining garlic in 2 tbsp oil with the chopped coriander for 1 minute and spoon it over the fish.",
+    "Serve the fish on the rice with lemon halves and sliced tomato."
+   ],
+   "ar": [
+    "انقع الأرز ٢٠ دقيقة وصفّه.",
+    "ادق ٤ فصوص ثوم مع ملعقة صغيرة ملح وقشر ليمونة ونصف البهارات. افرك السمك بها واتركه ٢٠ دقيقة.",
+    "اطهُ البصل المفروم في ملعقتين زيت، أضف الأرز والكركم والكمون وبقية البهارات وحرّك دقيقة.",
+    "أضف ٦٥٠ مل ماء ساخن واللومي المفتّت وملعقة صغيرة ملح. غطِّ واطهُ ١٥ دقيقة على نار هادئة.",
+    "ادهن السمك بالزيت واشوه أو اخبزه على ٢٤٠° لمدة ١٢ دقيقة حتى يتقشر الجلد.",
+    "دفّئ بقية الثوم في ملعقتين زيت مع الكزبرة المفرومة دقيقة واسكبه على السمك.",
+    "قدّم السمك على الأرز مع نصف ليمون وشرائح بندورة."
+   ]
+  },
+  "tips": {
+   "en": "Dry the fish skin with paper before it goes on the heat. Wet skin sticks and tears.",
+   "ar": "جفف جلد السمك بالورق قبل وضعه على النار. الجلد المبلل يلتصق ويتمزق."
+  },
+  "leftover": {
+   "en": "Flake leftover fish into the rice with a squeeze of lemon; it makes a good cold lunch the next day.",
+   "ar": "فتّت السمك الباقي في الأرز مع عصرة ليمون؛ يصبح غداءً باردًا جيدًا في اليوم التالي."
+  },
+  "allergens": []
+ },
+ {
+  "id": "chickpea_marak",
+  "name": {
+   "en": "Chickpea marak",
+   "ar": "مرق حمص"
+  },
+  "desc": {
+   "en": "A tomato and chickpea stew with potato, cheap and filling. The pot you make when the fridge is nearly empty.",
+   "ar": "طبيخ حمص وبندورة مع بطاطا، رخيص ومشبع. القدر الذي تطبخه حين تفرغ الثلاجة تقريبًا."
+  },
+  "cuisine": "gulf",
+  "tags": [
+   "vegetarian",
+   "stew",
+   "budget",
+   "batch"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 10,
+  "cookMin": 30,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "chickpeas_can",
+    "qty": 2,
+    "unit": "can"
+   },
+   {
+    "id": "potato",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "id": "onion",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "garlic",
+    "qty": 4,
+    "unit": "clove"
+   },
+   {
+    "id": "tomato_paste",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "baharat",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "dried_lime",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "salt",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "cilantro",
+    "qty": 1,
+    "unit": "bunch"
+   },
+   {
+    "id": "basmati_rice",
+    "qty": 300,
+    "unit": "g"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Cook the chopped onion in oil for 5 minutes, add the garlic and baharat and stir 1 minute.",
+    "Add the tomato paste, then the grated tomatoes, the pierced dried lime and 500 ml hot water.",
+    "Add the potato chunks and simmer 15 minutes.",
+    "Drain and rinse the chickpeas, add them with 1 tsp salt, and cook 10 minutes more.",
+    "Taste: it should be a little sour from the loomi. Add lemon juice if it is not.",
+    "Stir in the chopped coriander.",
+    "Serve over rice, or with bread if you prefer it thicker."
+   ],
+   "ar": [
+    "اطهُ البصل المفروم في الزيت ٥ دقائق، أضف الثوم والبهارات وحرّك دقيقة.",
+    "أضف معجون الطماطم ثم البندورة المبشورة واللومي المثقوب و٥٠٠ مل ماء ساخن.",
+    "أضف مكعبات البطاطا واطهُ ١٥ دقيقة.",
+    "صفّ الحمص واغسله، أضفه مع ملعقة صغيرة ملح واطهُ ١٠ دقائق إضافية.",
+    "تذوّق: يجب أن يكون حامضًا قليلًا من اللومي. أضف عصير ليمون إن لم يكن.",
+    "حرّك الكزبرة المفرومة.",
+    "قدّمه فوق الأرز، أو مع الخبز إذا أحببته أثخن."
+   ]
+  },
+  "tips": {
+   "en": "Rinse canned chickpeas well; the liquid in the can tastes of tin and thickens the sauce badly.",
+   "ar": "اغسل الحمص المعلب جيدًا؛ سائل العلبة يطعم بالمعدن ويثخن الصلصة بشكل سيئ."
+  },
+  "leftover": {
+   "en": "Keeps three days and freezes. The potato goes soft, so add fresh potato when you reheat if you care.",
+   "ar": "يبقى ثلاثة أيام ويُجمد. البطاطا تلين، فأضف بطاطا طازجة عند التسخين إن أردت."
+  },
+  "allergens": []
+ },
+ {
+  "id": "lentil_soup",
+  "name": {
+   "en": "Red lentil soup",
+   "ar": "شوربة عدس"
+  },
+  "desc": {
+   "en": "Smooth red lentil soup with cumin and lemon. Fifteen minutes of work, and it freezes in portions for weeks.",
+   "ar": "شوربة عدس أحمر ناعمة بالكمون والليمون. ربع ساعة عمل، وتُجمد بحصص لأسابيع."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "vegetarian",
+   "soup",
+   "budget",
+   "batch",
+   "quick"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 10,
+  "cookMin": 25,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "lentils_red",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "carrot",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "potato",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "garlic",
+    "qty": 3,
+    "unit": "clove"
+   },
+   {
+    "id": "cumin",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "stock_cube",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "salt",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "lemon",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "pita_bread",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Rinse the lentils until the water runs clear.",
+    "Cook the chopped onion in oil for 5 minutes, add the garlic and cumin and stir 30 seconds.",
+    "Add the lentils, chopped carrot and potato, the stock cube and 1.5 litres water.",
+    "Simmer 20 minutes, until everything falls apart.",
+    "Blend until smooth, or mash with a potato masher for a rougher soup.",
+    "Add 1 tsp salt and the juice of half a lemon. Taste and adjust: it usually needs more lemon than you think.",
+    "Serve with toasted bread squares and lemon wedges."
+   ],
+   "ar": [
+    "اغسل العدس حتى يصبح الماء صافيًا.",
+    "اطهُ البصل المفروم في الزيت ٥ دقائق، أضف الثوم والكمون وحرّك ٣٠ ثانية.",
+    "أضف العدس والجزر والبطاطا المقطعة ومكعب المرق و١.٥ لتر ماء.",
+    "اطهُ ٢٠ دقيقة حتى يتفكك كل شيء.",
+    "اخلطها حتى تنعم، أو اهرسها بهراسة البطاطا لشوربة أخشن.",
+    "أضف ملعقة صغيرة ملح وعصير نصف ليمونة. تذوّق وعدّل: عادة تحتاج ليمونًا أكثر مما تتوقع.",
+    "قدّمها مع مربعات خبز محمّصة وشرائح ليمون."
+   ]
+  },
+  "tips": {
+   "en": "Add the lemon off the heat. Boiled lemon turns bitter.",
+   "ar": "أضف الليمون بعيدًا عن النار. الليمون المسلوق يصبح مرًّا."
+  },
+  "leftover": {
+   "en": "Freezes perfectly in single portions. Thin with water when reheating, it thickens in the fridge.",
+   "ar": "تُجمد بشكل ممتاز بحصص فردية. خففها بالماء عند التسخين، فهي تثخن في الثلاجة."
+  },
+  "allergens": [
+   "gluten"
+  ]
+ },
+ {
+  "id": "shakshuka",
+  "name": {
+   "en": "Shakshuka",
+   "ar": "شكشوكة"
+  },
+  "desc": {
+   "en": "Eggs poached in a pepper and tomato sauce, eaten straight from the pan with bread. Dinner when you cannot face cooking.",
+   "ar": "بيض مطهو في صلصة فليفلة وبندورة، يُؤكل من المقلاة مع الخبز. عشاء حين لا تقوى على الطبخ."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "vegetarian",
+   "eggs",
+   "quick"
+  ],
+  "baseServings": 4,
+  "covers": 1,
+  "prepMin": 10,
+  "cookMin": 25,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "eggs",
+    "qty": 6,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato",
+    "qty": 6,
+    "unit": "piece"
+   },
+   {
+    "id": "bell_pepper",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "onion",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "garlic",
+    "qty": 3,
+    "unit": "clove"
+   },
+   {
+    "id": "cumin",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "paprika",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "chili_flakes",
+    "qty": 1,
+    "unit": "pinch"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "salt",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "parsley",
+    "qty": 1,
+    "unit": "bunch"
+   },
+   {
+    "id": "pita_bread",
+    "qty": 2,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Cook the sliced onion and pepper in a wide pan with oil for 10 minutes, until soft and sweet.",
+    "Add the garlic, cumin, paprika and chili flakes and stir 1 minute.",
+    "Add the grated tomatoes and 1 tsp salt. Simmer 10 minutes until thick enough to hold a spoon track.",
+    "Make six wells in the sauce with the back of a spoon and crack an egg into each.",
+    "Cover and cook on low 6 to 8 minutes: whites set, yolks still soft.",
+    "Scatter chopped parsley over the top.",
+    "Put the pan on the table with bread and eat from it."
+   ],
+   "ar": [
+    "اطهُ البصل والفليفلة المقطعة في مقلاة واسعة بالزيت ١٠ دقائق حتى يلينا ويحلوا.",
+    "أضف الثوم والكمون والبابريكا والشطة وحرّك دقيقة.",
+    "أضف البندورة المبشورة وملعقة صغيرة ملح. اطهُ ١٠ دقائق حتى تثخن بما يكفي لتبقى فيها أثر الملعقة.",
+    "اعمل ست حفر في الصلصة بظهر الملعقة واكسر بيضة في كل حفرة.",
+    "غطِّ واطهُ على نار هادئة ٦ إلى ٨ دقائق: البياض ينضج والصفار يبقى طريًا.",
+    "رشّ البقدونس المفروم على الوجه.",
+    "ضع المقلاة على الطاولة مع الخبز وكل منها."
+   ]
+  },
+  "tips": {
+   "en": "Use a pan with a lid that fits. Without the lid the tops of the eggs stay raw.",
+   "ar": "استخدم مقلاة لها غطاء مناسب. بدون الغطاء يبقى أعلى البيض نيئًا."
+  },
+  "leftover": {
+   "en": "Does not keep well. If you have sauce left, keep the sauce and poach fresh eggs in it tomorrow.",
+   "ar": "لا تُحفظ جيدًا. إن بقي صلصة، احفظ الصلصة واطهُ فيها بيضًا طازجًا غدًا."
+  },
+  "allergens": [
+   "eggs",
+   "gluten"
+  ]
+ },
+ {
+  "id": "falafel_baked",
+  "name": {
+   "en": "Baked falafel with tahini",
+   "ar": "فلافل مخبوزة بالطحينة"
+  },
+  "desc": {
+   "en": "Falafel from the oven instead of the fryer: crisp outside, green inside, and no vat of oil to deal with.",
+   "ar": "فلافل من الفرن بدل القلي: مقرمشة من الخارج وخضراء من الداخل، دون كمية زيت للتخلص منها."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "vegetarian",
+   "legumes",
+   "batch"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 25,
+  "cookMin": 25,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "id": "chickpeas_dry",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "garlic",
+    "qty": 4,
+    "unit": "clove"
+   },
+   {
+    "id": "parsley",
+    "qty": 1,
+    "unit": "bunch"
+   },
+   {
+    "id": "cilantro",
+    "qty": 1,
+    "unit": "bunch"
+   },
+   {
+    "id": "cumin",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "coriander_ground",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "baking_soda",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "flour",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "salt",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 4,
+    "unit": "tbsp"
+   },
+   {
+    "id": "tahini",
+    "qty": 4,
+    "unit": "tbsp"
+   },
+   {
+    "id": "lemon",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "pita_bread",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "lettuce",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Soak the dried chickpeas overnight in plenty of water. Do not use canned chickpeas here; the mix will fall apart.",
+    "Drain and dry them well, then blend with the onion, garlic, herbs, cumin, coriander and salt to a coarse paste. Pulse, do not purée.",
+    "Stir in the baking soda and flour. Rest the mixture 30 minutes in the fridge.",
+    "Shape 20 small patties with wet hands and put them on an oiled tray. Brush the tops with oil.",
+    "Bake at 220°C for 20 to 25 minutes, turning once, until deep brown.",
+    "Mix the tahini with 6 tbsp water, the juice of half a lemon and a pinch of salt until pale and pourable.",
+    "Serve in warm bread with lettuce, tomato and tahini sauce."
+   ],
+   "ar": [
+    "انقع الحمص اليابس ليلة كاملة في ماء كثير. لا تستخدم الحمص المعلب هنا؛ الخليط سيتفتت.",
+    "صفّه وجففه جيدًا، ثم اخلطه مع البصل والثوم والأعشاب والكمون والكزبرة والملح حتى يصبح معجونًا خشنًا. اخلط نبضات لا تنعيمًا كاملًا.",
+    "حرّك معه بيكربونات الصودا والطحين. اترك الخليط ٣٠ دقيقة في الثلاجة.",
+    "شكّل ٢٠ قرصًا صغيرًا بيدين مبللتين وضعها في صينية مدهونة. ادهن الوجوه بالزيت.",
+    "اخبز على ٢٢٠° لمدة ٢٠ إلى ٢٥ دقيقة مع التقليب مرة حتى تتحمر.",
+    "اخلط الطحينة مع ٦ ملاعق ماء وعصير نصف ليمونة ورشّة ملح حتى تفتح وتصبح سائلة.",
+    "قدّمها في خبز دافئ مع الخس والبندورة وصلصة الطحينة."
+   ]
+  },
+  "tips": {
+   "en": "The mixture must be coarse. If it turns to paste, the falafel come out dense and heavy.",
+   "ar": "يجب أن يكون الخليط خشنًا. إذا أصبح معجونًا ناعمًا تخرج الفلافل ثقيلة."
+  },
+  "leftover": {
+   "en": "Keeps 3 days in the fridge and reheats in a hot oven for 6 minutes. Cold falafel in a sandwich is also good.",
+   "ar": "تبقى ٣ أيام في الثلاجة وتُسخن في فرن ساخن ٦ دقائق. الفلافل الباردة في ساندويتش لذيذة أيضًا."
+  },
+  "allergens": [
+   "sesame",
+   "gluten"
+  ]
+ },
+ {
+  "id": "fattet_hummus",
+  "name": {
+   "en": "Fattet hummus",
+   "ar": "فتة حمص"
+  },
+  "desc": {
+   "en": "Layers of toasted bread, warm chickpeas, yogurt and tahini, topped with pine nuts in ghee. A full dinner in a bowl.",
+   "ar": "طبقات خبز محمّص وحمص دافئ ولبن وطحينة، تُزيّن بالصنوبر بالسمنة. عشاء كامل في طبق."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "vegetarian",
+   "yogurt",
+   "bowl"
+  ],
+  "baseServings": 4,
+  "covers": 1,
+  "prepMin": 15,
+  "cookMin": 20,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "chickpeas_can",
+    "qty": 2,
+    "unit": "can"
+   },
+   {
+    "id": "yogurt",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "id": "tahini",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "garlic",
+    "qty": 2,
+    "unit": "clove"
+   },
+   {
+    "id": "lemon",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "pita_bread",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "ghee",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "pine_nuts",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "id": "cumin",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "chili_flakes",
+    "qty": 1,
+    "unit": "pinch"
+   },
+   {
+    "id": "salt",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Tear the bread into pieces and toast it in a dry oven or pan until crisp.",
+    "Warm the drained chickpeas in a pan with a little water and the cumin, 5 minutes.",
+    "Crush the garlic with 1 tsp salt, then whisk into the yogurt with the tahini and the juice of half a lemon. Add 3 tbsp water to make it pourable.",
+    "Put the bread in a deep dish and spoon a little of the yogurt sauce over it so it softens but keeps some bite.",
+    "Spoon the hot chickpeas on top, then the rest of the yogurt sauce.",
+    "Melt the ghee and fry the pine nuts in it for 1 minute, then pour both over the dish.",
+    "Dust with chili flakes and serve immediately."
+   ],
+   "ar": [
+    "قطّع الخبز قطعًا وحمّصه في فرن أو مقلاة جافة حتى يقرمش.",
+    "دفّئ الحمص المصفى في مقلاة مع قليل من الماء والكمون ٥ دقائق.",
+    "ادق الثوم مع ملعقة صغيرة ملح، ثم اخفقه في اللبن مع الطحينة وعصير نصف ليمونة. أضف ٣ ملاعق ماء ليصبح سائلًا.",
+    "ضع الخبز في طبق عميق واسكب قليلًا من صلصة اللبن عليه ليلين مع بقاء بعض القوام.",
+    "اسكب الحمص الساخن فوقه، ثم بقية صلصة اللبن.",
+    "أذب السمنة واقله فيها الصنوبر دقيقة، ثم اسكب الاثنين على الطبق.",
+    "رشّ الشطة وقدّمه فورًا."
+   ]
+  },
+  "tips": {
+   "en": "Warm the bowl before you build it. A cold bowl makes the yogurt seize and the bread go soggy.",
+   "ar": "دفّئ الطبق قبل التقديم. الطبق البارد يجعل اللبن يتفكك والخبز يطرى."
+  },
+  "leftover": {
+   "en": "Assemble per serving, not in advance. The components keep separately for two days.",
+   "ar": "جمّع عند التقديم لا مسبقًا. المكونات تُحفظ منفصلة يومين."
+  },
+  "allergens": [
+   "dairy",
+   "nuts",
+   "sesame",
+   "gluten"
+  ]
+ },
+ {
+  "id": "sheet_pan_chicken_veg",
+  "name": {
+   "en": "Sheet pan chicken and vegetables",
+   "ar": "صينية دجاج وخضار"
+  },
+  "desc": {
+   "en": "Chicken thighs roasted on one tray with potato, carrot and zucchini. Ten minutes of work and one tray to wash.",
+   "ar": "أفخاذ دجاج مشوية في صينية واحدة مع بطاطا وجزر وكوسا. عشر دقائق عمل وصينية واحدة للغسل."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "chicken",
+   "tray",
+   "batch",
+   "quick"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 15,
+  "cookMin": 45,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "chicken_thighs",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "id": "potato",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "id": "carrot",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "zucchini",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "bell_pepper",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "onion",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "garlic",
+    "qty": 5,
+    "unit": "clove"
+   },
+   {
+    "id": "seven_spice",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "paprika",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 5,
+    "unit": "tbsp"
+   },
+   {
+    "id": "lemon",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Cut potato, carrot and zucchini into similar-sized chunks, about 3 cm. Quarter the onion and slice the pepper.",
+    "Put everything on a large tray. Add the crushed garlic, spices, salt, olive oil and the juice of the lemon. Mix with your hands.",
+    "Nestle the chicken among the vegetables, skin side up.",
+    "Roast at 210°C for 40 to 45 minutes, until the chicken is browned and the potato is soft.",
+    "Spoon the tray juices over everything before serving, so nothing is dry.",
+    "Rest 5 minutes, then serve straight from the tray."
+   ],
+   "ar": [
+    "قطّع البطاطا والجزر والكوسا إلى قطع متقاربة الحجم، نحو ٣ سم. قطّع البصل أرباعًا والفليفلة شرائح.",
+    "ضع كل شيء في صينية كبيرة. أضف الثوم المدقوق والبهارات والملح وزيت الزيتون وعصير الليمون. اخلط بيديك.",
+    "ضع الدجاج بين الخضار والجلد للأعلى.",
+    "اخبز على ٢١٠° لمدة ٤٠ إلى ٤٥ دقيقة حتى يتحمر الدجاج وتلين البطاطا.",
+    "اسكب عصارة الصينية على كل شيء قبل التقديم حتى لا يجف شيء.",
+    "اتركها ٥ دقائق ثم قدّمها من الصينية مباشرة."
+   ]
+  },
+  "tips": {
+   "en": "Cut the vegetables the same size as each other, not the same size as the chicken. Even pieces cook evenly.",
+   "ar": "اجعل الخضار متساوية الحجم بينها، لا بحجم الدجاج. القطع المتساوية تنضج بالتساوي."
+  },
+  "leftover": {
+   "en": "Reheats well covered at 180°C for 12 minutes. Or shred the chicken cold into a salad.",
+   "ar": "تُسخن جيدًا مغطاة على ١٨٠° لمدة ١٢ دقيقة. أو فتّت الدجاج باردًا في سلطة."
+  },
+  "allergens": []
+ },
+ {
+  "id": "kousa_mahshi",
+  "name": {
+   "en": "Stuffed zucchini",
+   "ar": "كوسا محشي"
+  },
+  "desc": {
+   "en": "Zucchini hollowed and filled with rice and mince, simmered in tomato broth. Fiddly the first time, fast the second.",
+   "ar": "كوسا محفورة ومحشوة بالأرز واللحم، تُطهى في مرق بندورة. متعبة أول مرة، سريعة في الثانية."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "lamb",
+   "rice",
+   "batch",
+   "stuffed"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 45,
+  "cookMin": 50,
+  "difficulty": "hard",
+  "ingredients": [
+   {
+    "id": "zucchini",
+    "qty": 8,
+    "unit": "piece"
+   },
+   {
+    "id": "lamb_mince",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "id": "short_rice",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "id": "tomato",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato_paste",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "onion",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "seven_spice",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "cinnamon",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "ghee",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "dried_mint",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "yogurt",
+    "qty": 300,
+    "unit": "g"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Wash the zucchini and hollow each one with a corer, leaving a 5 mm wall. Keep the scooped flesh for another dish.",
+    "Rinse the rice and mix it raw with the mince, grated onion, seven spice, cinnamon, 1 tsp salt and the ghee.",
+    "Fill each zucchini two thirds full; the rice needs room to swell. Do not pack it tight.",
+    "Stand them in a pot, packed close so they do not fall over.",
+    "Mix the tomato paste and grated tomatoes with 600 ml hot water and 1 tsp salt, and pour over the zucchini. They should be almost covered.",
+    "Lay a plate on top to keep them under the liquid, bring to a boil, then simmer covered 45 minutes on low.",
+    "Serve hot with yogurt and a dusting of dried mint."
+   ],
+   "ar": [
+    "اغسل الكوسا واحفر كل واحدة بمنقّح مع ترك جدار ٥ مم. احتفظ باللب لطبق آخر.",
+    "اغسل الأرز واخلطه نيئًا مع اللحم والبصل المبشور وسبع البهارات والقرفة وملعقة صغيرة ملح والسمنة.",
+    "املأ كل كوساية لثلثيها فقط؛ الأرز يحتاج مساحة لينتفخ. لا تضغطه.",
+    "صفّها في قدر متلاصقة حتى لا تقع.",
+    "اخلط معجون الطماطم والبندورة المبشورة مع ٦٠٠ مل ماء ساخن وملعقة صغيرة ملح، واسكبه على الكوسا. يجب أن تغطيه تقريبًا.",
+    "ضع صحنًا فوقها لتبقى تحت السائل، اغلِ ثم اطهُ مغطى ٤٥ دقيقة على نار هادئة.",
+    "قدّمها ساخنة مع اللبن ورشّة نعنع ناشف."
+   ]
+  },
+  "tips": {
+   "en": "Hollow, do not pierce. If the corer goes through the side, the filling leaks out and the pot turns cloudy.",
+   "ar": "احفر ولا تثقب. إذا خرج المنقّح من الجانب تسرب الحشو وأصبح المرق عكرًا."
+  },
+  "leftover": {
+   "en": "Reheats better than it cooks the first time: warm in the same broth, covered, 15 minutes.",
+   "ar": "تُسخن أفضل من طبخها الأول: دفّئها في نفس المرق مغطاة ١٥ دقيقة."
+  },
+  "allergens": [
+   "dairy"
+  ]
+ },
+ {
+  "id": "musabaha",
+  "name": {
+   "en": "Musabaha",
+   "ar": "مسبحة"
+  },
+  "desc": {
+   "en": "Warm whole chickpeas under a lemony tahini sauce, with bread and raw onion. Breakfast in the Levant, dinner anywhere.",
+   "ar": "حمص حب دافئ تحت صلصة طحينة بالليمون، مع خبز وبصل. فطور في الشام وعشاء في أي مكان."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "vegetarian",
+   "legumes",
+   "quick",
+   "bowl"
+  ],
+  "baseServings": 4,
+  "covers": 1,
+  "prepMin": 10,
+  "cookMin": 15,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "chickpeas_can",
+    "qty": 2,
+    "unit": "can"
+   },
+   {
+    "id": "tahini",
+    "qty": 5,
+    "unit": "tbsp"
+   },
+   {
+    "id": "yogurt",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "id": "garlic",
+    "qty": 2,
+    "unit": "clove"
+   },
+   {
+    "id": "lemon",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "cumin",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "salt",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "pita_bread",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "cucumber",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Warm the drained chickpeas in a pan with a splash of water and the cumin for 5 minutes. Keep them whole.",
+    "Crush the garlic with 1 tsp salt, then whisk in the tahini, yogurt and the juice of one lemon.",
+    "Add cold water a spoon at a time until the sauce is pale, smooth and pourable.",
+    "Taste: it should be sharply lemony and a little salty.",
+    "Spoon the warm chickpeas into a shallow bowl, pour the sauce over, and drizzle with olive oil.",
+    "Serve with warm bread, sliced tomato, cucumber and raw onion."
+   ],
+   "ar": [
+    "دفّئ الحمص المصفى في مقلاة مع رشّة ماء والكمون ٥ دقائق. اتركه حبًا كاملًا.",
+    "ادق الثوم مع ملعقة صغيرة ملح، ثم اخفق معه الطحينة واللبن وعصير ليمونة.",
+    "أضف ماءً باردًا ملعقة ملعقة حتى تصبح الصلصة فاتحة وناعمة وسائلة.",
+    "تذوّق: يجب أن تكون حامضة بوضوح ومالحة قليلًا.",
+    "اسكب الحمص الدافئ في طبق مسطح، اسكب الصلصة فوقه ورشّ زيت الزيتون.",
+    "قدّمه مع خبز دافئ وشرائح بندورة وخيار وبصل."
+   ]
+  },
+  "tips": {
+   "en": "Ice-cold water is what makes tahini sauce turn white and fluffy. Warm water makes it seize.",
+   "ar": "الماء المثلج هو ما يجعل صلصة الطحينة تبيض وتصبح هشة. الماء الدافئ يجعلها تتكتل."
+  },
+  "leftover": {
+   "en": "The sauce keeps two days; the chickpeas are best warm. Assemble only what you are eating.",
+   "ar": "الصلصة تبقى يومين؛ والحمص أفضل دافئًا. جمّع فقط ما ستأكله."
+  },
+  "allergens": [
+   "dairy",
+   "sesame",
+   "gluten"
+  ]
+ },
+ {
+  "id": "baked_kibbeh",
+  "name": {
+   "en": "Baked kibbeh tray",
+   "ar": "كبة بالصينية"
+  },
+  "desc": {
+   "en": "A tray of bulgur and mince crust over a pine nut filling, cut into diamonds. The oven version of a dish usually fried.",
+   "ar": "صينية قشرة برغل ولحم مفروم فوق حشوة صنوبر، تُقطع معينات. النسخة الفرنية من طبق يُقلى عادة."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "beef",
+   "baked",
+   "batch",
+   "grain"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 30,
+  "cookMin": 45,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "id": "bulgur_fine",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "id": "beef_mince",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "seven_spice",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "cinnamon",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "black_pepper",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "pine_nuts",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "id": "ghee",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "yogurt",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "id": "cucumber",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato",
+    "qty": 2,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Cover the bulgur with cold water and leave 20 minutes, then squeeze it dry in your hands.",
+    "Keep 150 g of the mince for the filling. Blend the rest with one onion, the spices and 1.5 tsp salt, then knead the bulgur into it for 4 minutes. It should feel like a soft dough.",
+    "Fry the remaining mince with the second chopped onion for 8 minutes, then stir in the pine nuts and 0.5 tsp salt.",
+    "Press half the kibbeh mixture into an oiled tray, spread the filling over it, then cover with the rest and smooth the top.",
+    "Cut diamonds through the top layer with a knife and dot with ghee.",
+    "Bake at 200°C for 40 to 45 minutes, until the top is dark brown.",
+    "Serve with yogurt and a cucumber and tomato salad."
+   ],
+   "ar": [
+    "غطِّ البرغل بماء بارد واتركه ٢٠ دقيقة، ثم اعصره بيديك حتى يجف.",
+    "احتفظ بـ١٥٠ غ من اللحم المفروم للحشوة. اخلط الباقي مع بصلة والبهارات و١.٥ ملعقة صغيرة ملح، ثم اعجن البرغل معه ٤ دقائق. يجب أن يصبح كعجينة طرية.",
+    "اقله اللحم المتبقي مع البصلة الثانية المفرومة ٨ دقائق، ثم حرّك معه الصنوبر ونصف ملعقة صغيرة ملح.",
+    "اضغط نصف خليط الكبة في صينية مدهونة، افرد الحشوة فوقه، ثم غطِّ بالباقي وسوِّ الوجه.",
+    "اقطع معينات في الطبقة العليا بالسكين ووزّع نقاط سمنة.",
+    "اخبز على ٢٠٠° لمدة ٤٠ إلى ٤٥ دقيقة حتى يصبح الوجه غامقًا.",
+    "قدّمها مع اللبن وسلطة خيار وبندورة."
+   ]
+  },
+  "tips": {
+   "en": "Knead the bulgur and meat longer than feels necessary. Under-kneaded kibbeh crumbles when you cut it.",
+   "ar": "اعجن البرغل واللحم أكثر مما يبدو ضروريًا. الكبة غير المعجونة جيدًا تتفتت عند القطع."
+  },
+  "leftover": {
+   "en": "Cuts into squares and reheats at 180°C for 12 minutes. Also good cold in bread with tahini.",
+   "ar": "تُقطع مربعات وتُسخن على ١٨٠° لمدة ١٢ دقيقة. لذيذة باردة في خبز مع طحينة."
+  },
+  "allergens": [
+   "nuts",
+   "dairy"
+  ]
+ },
+ {
+  "id": "batata_harra_eggs",
+  "name": {
+   "en": "Spicy potatoes with eggs",
+   "ar": "بطاطا حارة مع بيض"
+  },
+  "desc": {
+   "en": "Crisp potato cubes with garlic, chili and coriander, with fried eggs on top. Twenty-five minutes, pantry only.",
+   "ar": "مكعبات بطاطا مقرمشة بالثوم والشطة والكزبرة، مع بيض مقلي فوقها. ٢٥ دقيقة ومن المؤونة فقط."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "vegetarian",
+   "eggs",
+   "quick",
+   "budget"
+  ],
+  "baseServings": 4,
+  "covers": 1,
+  "prepMin": 10,
+  "cookMin": 20,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "potato",
+    "qty": 5,
+    "unit": "piece"
+   },
+   {
+    "id": "garlic",
+    "qty": 5,
+    "unit": "clove"
+   },
+   {
+    "id": "cilantro",
+    "qty": 1,
+    "unit": "bunch"
+   },
+   {
+    "id": "chili_flakes",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 5,
+    "unit": "tbsp"
+   },
+   {
+    "id": "salt",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "lemon",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "eggs",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "id": "pita_bread",
+    "qty": 2,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Cut the potatoes into 2 cm cubes. Boil them in salted water for 8 minutes, then drain and let them steam dry.",
+    "Heat the oil in a wide pan and fry the potatoes 10 minutes, turning, until crisp and golden.",
+    "Add the crushed garlic, chili flakes and 1 tsp salt, and stir 1 minute.",
+    "Take the potatoes out, then fry the eggs in the same pan.",
+    "Return the potatoes, add the chopped coriander and a squeeze of lemon, and toss.",
+    "Serve in the pan with bread, with the eggs on top."
+   ],
+   "ar": [
+    "قطّع البطاطا مكعبات ٢ سم. اسلقها في ماء مملح ٨ دقائق، ثم صفّها واتركها تجف بالبخار.",
+    "سخّن الزيت في مقلاة واسعة واقله البطاطا ١٠ دقائق مع التقليب حتى تقرمش وتذهب لونها.",
+    "أضف الثوم المدقوق والشطة وملعقة صغيرة ملح وحرّك دقيقة.",
+    "أخرج البطاطا ثم اقله البيض في نفس المقلاة.",
+    "أعد البطاطا، أضف الكزبرة المفرومة وعصرة ليمون وقلّب.",
+    "قدّمها في المقلاة مع الخبز والبيض فوقها."
+   ]
+  },
+  "tips": {
+   "en": "Boiling first is the trick. Raw cubes need 25 minutes in the pan and still stay hard in the middle.",
+   "ar": "السلق أولًا هو الحيلة. المكعبات النيئة تحتاج ٢٥ دقيقة في المقلاة وتبقى قاسية من الداخل."
+  },
+  "leftover": {
+   "en": "Best eaten straight away. Reheat in a pan, not a microwave, or the potatoes go soft.",
+   "ar": "الأفضل أن تؤكل فورًا. سخّنها في مقلاة لا في الميكروويف وإلا تلين البطاطا."
+  },
+  "allergens": [
+   "eggs",
+   "gluten"
+  ]
+ },
+ {
+  "id": "tuna_bulgur_salad",
+  "name": {
+   "en": "Tuna and bulgur bowl",
+   "ar": "طبق تونة وبرغل"
+  },
+  "desc": {
+   "en": "Fine bulgur soaked in lemon and tomato juice, mixed with tuna, herbs and cucumber. No cooking at all.",
+   "ar": "برغل ناعم يُنقع في عصير ليمون وبندورة، مع تونة وأعشاب وخيار. بلا طهي إطلاقًا."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "fish",
+   "quick",
+   "no-cook",
+   "budget"
+  ],
+  "baseServings": 4,
+  "covers": 1,
+  "prepMin": 15,
+  "cookMin": 0,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "bulgur_fine",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "id": "tuna_can",
+    "qty": 2,
+    "unit": "can"
+   },
+   {
+    "id": "tomato",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "id": "cucumber",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "parsley",
+    "qty": 1,
+    "unit": "bunch"
+   },
+   {
+    "id": "mint_fresh",
+    "qty": 1,
+    "unit": "bunch"
+   },
+   {
+    "id": "lemon",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 4,
+    "unit": "tbsp"
+   },
+   {
+    "id": "salt",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "black_pepper",
+    "qty": 1,
+    "unit": "pinch"
+   },
+   {
+    "id": "pita_bread",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Put the bulgur in a bowl. Grate two tomatoes over it and add the juice of one lemon and 1 tsp salt.",
+    "Add 150 ml cold water, stir, and leave 20 minutes until the bulgur has absorbed everything and is tender.",
+    "Fluff it with a fork. If it is still hard, add 2 tbsp water and wait 5 minutes.",
+    "Drain the tuna and fork it through the bulgur in large flakes.",
+    "Chop the herbs, cucumber and remaining tomato and fold them in with the olive oil and pepper.",
+    "Taste and add the second lemon if it needs it.",
+    "Serve with bread, or spoon it into lettuce leaves."
+   ],
+   "ar": [
+    "ضع البرغل في وعاء. ابشر بندورتين فوقه وأضف عصير ليمونة وملعقة صغيرة ملح.",
+    "أضف ١٥٠ مل ماء بارد وحرّك واتركه ٢٠ دقيقة حتى يتشرب البرغل كل شيء ويلين.",
+    "افركه بشوكة. إذا بقي قاسيًا أضف ملعقتين ماء وانتظر ٥ دقائق.",
+    "صفّ التونة وفتّتها بالشوكة في البرغل بقطع كبيرة.",
+    "افرم الأعشاب والخيار وبقية البندورة وقلّبها مع زيت الزيتون والفلفل.",
+    "تذوّق وأضف الليمونة الثانية إن احتاج.",
+    "قدّمه مع الخبز، أو اسكبه في أوراق خس."
+   ]
+  },
+  "tips": {
+   "en": "Buy tuna in olive oil, not brine, for this. It makes the difference between a good bowl and a sad one.",
+   "ar": "اشترِ تونة بزيت الزيتون لا بالماء لهذا الطبق. هذا يفرق بين طبق جيد وطبق باهت."
+  },
+  "leftover": {
+   "en": "Keeps a day in the fridge and improves in the first hour. After a day the herbs wilt.",
+   "ar": "يبقى يومًا في الثلاجة ويتحسن في الساعة الأولى. بعد يوم تذبل الأعشاب."
+  },
+  "allergens": [
+   "fish",
+   "gluten"
+  ]
+ },
+ {
+  "id": "chicken_mandi",
+  "name": {
+   "en": "Chicken mandi",
+   "ar": "مندي دجاج"
+  },
+  "desc": {
+   "en": "Chicken roasted over rice with cardamom, loomi and saffron, cooked in one sealed pot so the rice takes the smoke and fat.",
+   "ar": "دجاج مشوي فوق أرز بالهيل واللومي والزعفران، يُطهى في قدر محكم ليأخذ الأرز الدخان والدهن."
+  },
+  "cuisine": "gulf",
+  "tags": [
+   "chicken",
+   "rice",
+   "batch",
+   "one-pot"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 20,
+  "cookMin": 70,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "id": "chicken_whole",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "basmati_rice",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "baharat",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "cardamom",
+    "qty": 6,
+    "unit": "piece"
+   },
+   {
+    "id": "cloves",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "id": "dried_lime",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "saffron",
+    "qty": 1,
+    "unit": "pinch"
+   },
+   {
+    "id": "ghee",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "black_pepper",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "tomato",
+    "qty": 2,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Soak the rice 20 minutes and drain.",
+    "Rub the chicken with 1 tsp salt, the baharat and pepper. Brown it in ghee in a heavy pot for 5 minutes a side, then take it out.",
+    "Cook the sliced onion in the same pot 6 minutes, then add the rice, whole spices and the crumbled dried limes, and stir 2 minutes.",
+    "Add 700 ml hot water and 1 tsp salt. Put the chicken on top, skin up, and lay the halved tomatoes around it.",
+    "Cover with a tight lid or foil, then cook on the lowest heat 45 minutes without opening.",
+    "Steep the saffron in 2 tbsp hot water and drizzle it over the rice at the end.",
+    "Rest 10 minutes, then serve the chicken on the rice with the pot juices."
+   ],
+   "ar": [
+    "انقع الأرز ٢٠ دقيقة وصفّه.",
+    "افرك الدجاجة بملعقة صغيرة ملح والبهارات والفلفل. حمّرها في السمنة في قدر ثقيل ٥ دقائق لكل جهة ثم أخرجها.",
+    "اطهُ البصل المقطع في نفس القدر ٦ دقائق، أضف الأرز والبهارات الصحيحة واللومي المفتّت وحرّك دقيقتين.",
+    "أضف ٧٠٠ مل ماء ساخن وملعقة صغيرة ملح. ضع الدجاجة فوقه والجلد للأعلى، ووزّع نصف البندورة حولها.",
+    "غطِّ بإحكام بغطاء أو ورق قصدير، واطهُ على أقل نار ٤٥ دقيقة دون فتح.",
+    "انقع الزعفران في ملعقتين ماء ساخن ورشّه على الأرز في النهاية.",
+    "اتركه ١٠ دقائق ثم قدّم الدجاج على الأرز مع عصارة القدر."
+   ]
+  },
+  "tips": {
+   "en": "Resist opening the lid. Every peek lets the steam out and the rice stops cooking evenly.",
+   "ar": "قاوم فتح الغطاء. كل نظرة تخرج البخار ويتوقف الأرز عن النضج بالتساوي."
+  },
+  "leftover": {
+   "en": "The rice is even better reheated with a splash of water. Pull the chicken off the bone and mix it through.",
+   "ar": "الأرز أفضل عند التسخين مع رشّة ماء. افصل الدجاج عن العظم واخلطه."
+  },
+  "allergens": [
+   "dairy"
+  ]
+ },
+ {
+  "id": "veg_machboos",
+  "name": {
+   "en": "Vegetable machboos",
+   "ar": "مجبوس خضار"
+  },
+  "desc": {
+   "en": "Gulf spiced rice with carrot, potato, zucchini and chickpeas. All the flavour of machboos without the meat.",
+   "ar": "أرز خليجي مبهّر مع جزر وبطاطا وكوسا وحمص. كل نكهة المجبوس دون لحم."
+  },
+  "cuisine": "gulf",
+  "tags": [
+   "vegetarian",
+   "rice",
+   "batch",
+   "one-pot"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 20,
+  "cookMin": 35,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "basmati_rice",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "id": "carrot",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "potato",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "zucchini",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "chickpeas_can",
+    "qty": 1,
+    "unit": "can"
+   },
+   {
+    "id": "onion",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "tomato",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "baharat",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "cardamom",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "id": "dried_lime",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "ghee",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "salt",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "cilantro",
+    "qty": 1,
+    "unit": "bunch"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Soak the rice 20 minutes and drain. Cut the vegetables into 2 cm chunks.",
+    "Cook the chopped onion in ghee 5 minutes, add the baharat and whole cardamom and stir 1 minute.",
+    "Add the grated tomato and the pierced dried lime, then the carrot and potato. Stir 2 minutes.",
+    "Add 600 ml hot water and 1 tsp salt, and simmer 10 minutes.",
+    "Add the drained rice and chickpeas, cover, and cook on low 15 minutes.",
+    "Put the zucchini on top, cover again and cook 7 minutes more.",
+    "Rest 10 minutes, then fold gently with chopped coriander and serve."
+   ],
+   "ar": [
+    "انقع الأرز ٢٠ دقيقة وصفّه. قطّع الخضار قطعًا ٢ سم.",
+    "اطهُ البصل المفروم في السمنة ٥ دقائق، أضف البهارات والهيل الصحيح وحرّك دقيقة.",
+    "أضف البندورة المبشورة واللومي المثقوب، ثم الجزر والبطاطا. حرّك دقيقتين.",
+    "أضف ٦٠٠ مل ماء ساخن وملعقة صغيرة ملح واطهُ ١٠ دقائق.",
+    "أضف الأرز المصفى والحمص، غطِّ واطهُ على نار هادئة ١٥ دقيقة.",
+    "ضع الكوسا فوقه، غطِّ واطهُ ٧ دقائق إضافية.",
+    "اتركه ١٠ دقائق ثم قلّبه بلطف مع الكزبرة المفرومة وقدّمه."
+   ]
+  },
+  "tips": {
+   "en": "Zucchini goes in last and on top. Cooked from the start it dissolves into the rice.",
+   "ar": "الكوسا تُضاف أخيرًا وفوق الكل. إذا طُهيت من البداية تذوب في الأرز."
+  },
+  "leftover": {
+   "en": "Keeps two days. Reheat covered with 2 tbsp water; the vegetables soften but the spice holds.",
+   "ar": "يبقى يومين. سخّنه مغطى مع ملعقتين ماء؛ تلين الخضار وتبقى البهارات."
+  },
+  "allergens": [
+   "dairy"
+  ]
+ },
+ {
+  "id": "kibbeh_adas",
+  "name": {
+   "en": "Lentil kibbeh",
+   "ar": "كبة عدس"
+  },
+  "desc": {
+   "en": "Red lentil and bulgur shells baked with a sumac onion filling. The vegetarian kibbeh that tastes like the real thing.",
+   "ar": "أقراص عدس أحمر وبرغل مخبوزة بحشوة بصل وسماق. الكبة النباتية التي تطعم كالأصلية."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "vegetarian",
+   "legumes",
+   "baked",
+   "batch"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 30,
+  "cookMin": 35,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "id": "lentils_red",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "id": "bulgur_fine",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "id": "onion",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "id": "flour",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "cumin",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "sumac",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 5,
+    "unit": "tbsp"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "pine_nuts",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "id": "yogurt",
+    "qty": 300,
+    "unit": "g"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Boil the lentils in 700 ml water for 20 minutes until completely soft, then drain and mash smooth.",
+    "Stir the bulgur into the hot lentils with the cumin, 1 tsp salt and the flour. Rest 15 minutes, then knead 2 minutes.",
+    "For the filling, slice three onions and cook them in 3 tbsp oil for 15 minutes until soft and sweet. Add the sumac and 1 tsp salt.",
+    "Shape the lentil dough into 16 oval shells, fill each with a spoon of onion, and close them into pointed ovals.",
+    "Put them on an oiled tray, brush with oil, and bake at 200°C for 30 minutes, turning once.",
+    "Toast the pine nuts and scatter over.",
+    "Serve warm with yogurt."
+   ],
+   "ar": [
+    "اسلق العدس في ٧٠٠ مل ماء ٢٠ دقيقة حتى يلين تمامًا، ثم صفّه واهرسه ناعمًا.",
+    "حرّك البرغل في العدس الساخن مع الكمون وملعقة صغيرة ملح والطحين. اتركه ١٥ دقيقة ثم اعجنه دقيقتين.",
+    "للحشوة، قطّع ثلاث بصلات واطهُها في ٣ ملاعق زيت ١٥ دقيقة حتى تلين وتحلو. أضف السماق وملعقة صغيرة ملح.",
+    "شكّل عجينة العدس ١٦ قشرة بيضاوية، املأ كل واحدة بملعقة بصل، وأغلقها بشكل بيضاوي مدبب.",
+    "ضعها في صينية مدهونة، ادهنها بالزيت واخبزها على ٢٠٠° لمدة ٣٠ دقيقة مع التقليب مرة.",
+    "حمّص الصنوبر ورشّه فوقها.",
+    "قدّمها دافئة مع اللبن."
+   ]
+  },
+  "tips": {
+   "en": "The lentil dough must cool before you shape it. Hot dough sticks to everything and will not close.",
+   "ar": "يجب أن تبرد عجينة العدس قبل التشكيل. العجين الساخن يلتصق بكل شيء ولا يُغلق."
+  },
+  "leftover": {
+   "en": "Reheats in the oven at 180°C for 10 minutes and stays firm. Freezes well before baking.",
+   "ar": "تُسخن في الفرن على ١٨٠° لمدة ١٠ دقائق وتبقى متماسكة. تُجمد جيدًا قبل الخبز."
+  },
+  "allergens": [
+   "nuts",
+   "dairy",
+   "gluten"
+  ]
+ },
+ {
+  "id": "chicken_veg_soup",
+  "name": {
+   "en": "Chicken and vegetable soup",
+   "ar": "شوربة دجاج وخضار"
+  },
+  "desc": {
+   "en": "Clear chicken soup with carrot, potato and vermicelli. The one to make when someone in the house is ill.",
+   "ar": "شوربة دجاج صافية بالجزر والبطاطا والشعرية. الشوربة التي تُصنع حين يمرض أحد في البيت."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "chicken",
+   "soup",
+   "quick",
+   "comfort"
+  ],
+  "baseServings": 4,
+  "covers": 2,
+  "prepMin": 15,
+  "cookMin": 40,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "chicken_thighs",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "id": "carrot",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "potato",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "celery",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "onion",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "vermicelli",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "id": "salt",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "id": "black_pepper",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "lemon",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "parsley",
+    "qty": 1,
+    "unit": "bunch"
+   },
+   {
+    "id": "cinnamon",
+    "qty": 1,
+    "unit": "pinch"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Put the chicken, halved onion, celery and 2 litres water in a pot. Bring to a boil and skim the foam.",
+    "Simmer 25 minutes, then lift the chicken out and shred it.",
+    "Add the diced carrot and potato to the broth and cook 12 minutes.",
+    "Add the vermicelli and cook 4 minutes, until just tender.",
+    "Return the chicken, season with 2 tsp salt, pepper and a pinch of cinnamon.",
+    "Squeeze in the lemon off the heat and stir in chopped parsley.",
+    "Serve in deep bowls with extra lemon on the table."
+   ],
+   "ar": [
+    "ضع الدجاج والبصلة المقطعة نصفين والكرفس و٢ لتر ماء في قدر. اغلِ وازل الرغوة.",
+    "اطهُ ٢٥ دقيقة، ثم أخرج الدجاج وفتّته.",
+    "أضف الجزر والبطاطا المكعبة إلى المرق واطهُ ١٢ دقيقة.",
+    "أضف الشعرية واطهُ ٤ دقائق حتى تلين قليلًا.",
+    "أعد الدجاج، تبّل بملعقتين صغيرتين ملح والفلفل ورشّة قرفة.",
+    "اعصر الليمون بعيدًا عن النار وحرّك البقدونس المفروم.",
+    "قدّمها في أطباق عميقة مع ليمون إضافي على الطاولة."
+   ]
+  },
+  "tips": {
+   "en": "Skim the grey foam in the first five minutes and the broth stays clear instead of cloudy.",
+   "ar": "ازل الرغوة الرمادية في أول خمس دقائق يبقى المرق صافيًا لا عكرًا."
+  },
+  "leftover": {
+   "en": "Keeps three days and freezes. Cook the vermicelli fresh if you can; it swells and goes soft overnight.",
+   "ar": "تبقى ثلاثة أيام وتُجمد. اطبخ الشعرية طازجة إن أمكن؛ تنتفخ وتلين في الليل."
+  },
+  "allergens": [
+   "gluten"
+  ]
+ },
+ {
+  "id": "zaatar_manakish",
+  "name": {
+   "en": "Za'atar manakish",
+   "ar": "مناقيش زعتر"
+  },
+  "desc": {
+   "en": "Flatbread spread with za'atar and olive oil, baked until the edges puff. Dinner with tomato and olives, breakfast with tea.",
+   "ar": "خبز مسطح مدهون بالزعتر وزيت الزيتون، يُخبز حتى تنتفخ الأطراف. عشاء مع بندورة وزيتون، وفطور مع الشاي."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "vegetarian",
+   "bread",
+   "quick",
+   "budget"
+  ],
+  "baseServings": 4,
+  "covers": 1,
+  "prepMin": 90,
+  "cookMin": 12,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "id": "flour",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "id": "yeast",
+    "qty": 7,
+    "unit": "g"
+   },
+   {
+    "id": "sugar",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "salt",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 8,
+    "unit": "tbsp"
+   },
+   {
+    "id": "zaatar",
+    "qty": 6,
+    "unit": "tbsp"
+   },
+   {
+    "id": "sesame",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "id": "tomato",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "cucumber",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "mint_fresh",
+    "qty": 1,
+    "unit": "bunch"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Mix the yeast and sugar into 300 ml warm water and leave 10 minutes until it foams.",
+    "Add the flour, salt and 2 tbsp olive oil, and knead 8 minutes into a soft dough.",
+    "Cover and leave in a warm place 1 hour, until doubled.",
+    "Mix the za'atar with the sesame and 6 tbsp olive oil. It should be a loose paste, not dry crumbs.",
+    "Divide the dough into 6 balls and flatten each into a 20 cm round on an oiled tray.",
+    "Spread the za'atar mix over the tops, leaving a small border.",
+    "Bake at 240°C for 10 to 12 minutes, until the edges are golden. Serve with tomato, cucumber and mint."
+   ],
+   "ar": [
+    "أذب الخميرة والسكر في ٣٠٠ مل ماء دافئ واتركها ١٠ دقائق حتى ترغي.",
+    "أضف الطحين والملح وملعقتين زيت زيتون، واعجن ٨ دقائق حتى يصبح عجينًا طريًا.",
+    "غطِّ واتركه في مكان دافئ ساعة حتى يتضاعف.",
+    "اخلط الزعتر مع السمسم و٦ ملاعق زيت زيتون. يجب أن يصبح معجونًا سائلًا لا فتاتًا جافًا.",
+    "اقسم العجين ٦ كرات وافرد كل واحدة دائرة ٢٠ سم في صينية مدهونة.",
+    "افرد خلطة الزعتر على الوجوه مع ترك حافة صغيرة.",
+    "اخبز على ٢٤٠° لمدة ١٠ إلى ١٢ دقيقة حتى تذهب الأطراف. قدّم مع بندورة وخيار ونعنع."
+   ]
+  },
+  "tips": {
+   "en": "If the za'atar mix looks dry, add oil. Dry za'atar burns before the bread is cooked.",
+   "ar": "إذا بدت خلطة الزعتر جافة أضف زيتًا. الزعتر الجاف يحترق قبل نضج الخبز."
+  },
+  "leftover": {
+   "en": "Warm for 3 minutes in a hot oven; a microwave makes them leathery.",
+   "ar": "سخّنها ٣ دقائق في فرن ساخن؛ الميكروويف يجعلها جلدية."
+  },
+  "allergens": [
+   "gluten",
+   "sesame"
+  ]
+ },
+ {
+  "id": "arayes",
+  "name": {
+   "en": "Arayes",
+   "ar": "عرايس"
+  },
+  "desc": {
+   "en": "Spiced mince pressed into pita and grilled until the bread is crisp and the meat juicy. Ten minutes of work.",
+   "ar": "لحم مفروم مبهّر يُحشى في خبز ويُشوى حتى يقرمش الخبز ويطرى اللحم. عشر دقائق عمل."
+  },
+  "cuisine": "levantine",
+  "tags": [
+   "beef",
+   "quick",
+   "grill",
+   "bread"
+  ],
+  "baseServings": 4,
+  "covers": 1,
+  "prepMin": 15,
+  "cookMin": 15,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "id": "beef_mince",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "id": "pita_bread",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "id": "onion",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "id": "parsley",
+    "qty": 1,
+    "unit": "bunch"
+   },
+   {
+    "id": "seven_spice",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "cinnamon",
+    "qty": 1,
+    "unit": "pinch"
+   },
+   {
+    "id": "salt",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "black_pepper",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "id": "olive_oil",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "tomato",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "id": "tahini",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "id": "lemon",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "steps": {
+   "en": [
+    "Grate the onion and chop the parsley. Mix with the mince, spices, 1 tsp salt and pepper.",
+    "Open each pita into two rounds and spread a thin layer of mince over one half, right to the edges.",
+    "Close with the other half and press down firmly. Brush both sides with oil.",
+    "Grill or bake at 230°C for 6 minutes a side, pressing with a spatula once.",
+    "Mix the tahini with 4 tbsp water and the juice of half a lemon.",
+    "Cut into wedges and serve with the tahini sauce, tomato and lemon."
+   ],
+   "ar": [
+    "ابشر البصل وافرم البقدونس. اخلطهما مع اللحم والبهارات وملعقة صغيرة ملح والفلفل.",
+    "افتح كل خبزة إلى دائرتين وافرد طبقة رقيقة من اللحم على نصفها حتى الأطراف.",
+    "أغلقها بالنصف الآخر واضغط بقوة. ادهن الوجهين بالزيت.",
+    "اشوِ أو اخبز على ٢٣٠° لمدة ٦ دقائق لكل جهة مع الضغط بملعقة مسطحة مرة.",
+    "اخلط الطحينة مع ٤ ملاعق ماء وعصير نصف ليمونة.",
+    "قطّعها مثلثات وقدّمها مع صلصة الطحينة والبندورة والليمون."
+   ]
+  },
+  "tips": {
+   "en": "Spread the meat thin. A thick layer stays raw in the middle while the bread burns.",
+   "ar": "افرد اللحم رقيقًا. الطبقة السميكة تبقى نيئة في الوسط بينما يحترق الخبز."
+  },
+  "leftover": {
+   "en": "Reheat in a dry pan for 3 minutes. Do not microwave: the bread turns to rubber.",
+   "ar": "سخّنها في مقلاة جافة ٣ دقائق. لا تستخدم الميكروويف: يصبح الخبز مطاطيًا."
+  },
+  "allergens": [
+   "sesame",
+   "gluten"
+  ]
+ }
+]

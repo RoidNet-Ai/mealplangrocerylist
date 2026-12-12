@@ -1,0 +1,512 @@
+{
+ "akkawi": {
+  "aisle": "dairy",
+  "ar": "جبنة عكاوي",
+  "en": "akkawi cheese"
+ },
+ "almonds": {
+  "aisle": "pantry",
+  "ar": "لوز",
+  "en": "almonds"
+ },
+ "baharat": {
+  "aisle": "spices",
+  "ar": "بهارات عربية",
+  "en": "baharat"
+ },
+ "baking_soda": {
+  "aisle": "pantry",
+  "ar": "بيكربونات صودا",
+  "en": "baking soda"
+ },
+ "basmati_rice": {
+  "aisle": "pantry",
+  "ar": "أرز بسمتي",
+  "en": "basmati rice"
+ },
+ "bay_leaf": {
+  "aisle": "spices",
+  "ar": "ورق غار",
+  "en": "bay leaf"
+ },
+ "beef_cubes": {
+  "aisle": "meat",
+  "ar": "لحم بقر مقطع",
+  "en": "beef, cubed"
+ },
+ "beef_mince": {
+  "aisle": "meat",
+  "ar": "لحم بقر مفروم",
+  "en": "beef mince"
+ },
+ "bell_pepper": {
+  "aisle": "produce",
+  "ar": "فليفلة",
+  "en": "bell pepper"
+ },
+ "biryani_masala": {
+  "aisle": "spices",
+  "ar": "بهارات برياني",
+  "en": "biryani masala"
+ },
+ "black_pepper": {
+  "aisle": "spices",
+  "ar": "فلفل أسود",
+  "en": "black pepper"
+ },
+ "bulgur_coarse": {
+  "aisle": "pantry",
+  "ar": "برغل خشن",
+  "en": "coarse bulgur"
+ },
+ "bulgur_fine": {
+  "aisle": "pantry",
+  "ar": "برغل ناعم",
+  "en": "fine bulgur"
+ },
+ "butter": {
+  "aisle": "dairy",
+  "ar": "زبدة",
+  "en": "butter"
+ },
+ "cabbage": {
+  "aisle": "produce",
+  "ar": "ملفوف",
+  "en": "cabbage"
+ },
+ "canned_tomatoes": {
+  "aisle": "pantry",
+  "ar": "طماطم معلبة",
+  "en": "canned chopped tomatoes"
+ },
+ "cardamom": {
+  "aisle": "spices",
+  "ar": "هيل",
+  "en": "cardamom"
+ },
+ "carrot": {
+  "aisle": "produce",
+  "ar": "جزر",
+  "en": "carrots"
+ },
+ "cauliflower": {
+  "aisle": "produce",
+  "ar": "قرنبيط",
+  "en": "cauliflower"
+ },
+ "celery": {
+  "aisle": "produce",
+  "ar": "كرفس",
+  "en": "celery"
+ },
+ "chicken_breast": {
+  "aisle": "meat",
+  "ar": "صدور دجاج",
+  "en": "chicken breast"
+ },
+ "chicken_thighs": {
+  "aisle": "meat",
+  "ar": "أفخاذ دجاج منزوعة العظم",
+  "en": "boneless chicken thighs"
+ },
+ "chicken_whole": {
+  "aisle": "meat",
+  "ar": "دجاجة كاملة",
+  "en": "whole chicken"
+ },
+ "chickpeas_can": {
+  "aisle": "pantry",
+  "ar": "حمص معلب",
+  "en": "canned chickpeas"
+ },
+ "chickpeas_dry": {
+  "aisle": "pantry",
+  "ar": "حمص حب",
+  "en": "dried chickpeas"
+ },
+ "chili": {
+  "aisle": "produce",
+  "ar": "فلفل حار أخضر",
+  "en": "hot green chili"
+ },
+ "chili_flakes": {
+  "aisle": "spices",
+  "ar": "شطة مجروشة",
+  "en": "chili flakes"
+ },
+ "cilantro": {
+  "aisle": "produce",
+  "ar": "كزبرة خضراء",
+  "en": "fresh coriander"
+ },
+ "cinnamon": {
+  "aisle": "spices",
+  "ar": "قرفة",
+  "en": "cinnamon"
+ },
+ "cloves": {
+  "aisle": "spices",
+  "ar": "قرنفل",
+  "en": "cloves"
+ },
+ "coriander_ground": {
+  "aisle": "spices",
+  "ar": "كزبرة ناشفة",
+  "en": "ground coriander"
+ },
+ "cream": {
+  "aisle": "dairy",
+  "ar": "كريمة طبخ",
+  "en": "cooking cream"
+ },
+ "cucumber": {
+  "aisle": "produce",
+  "ar": "خيار",
+  "en": "cucumber"
+ },
+ "cumin": {
+  "aisle": "spices",
+  "ar": "كمون",
+  "en": "ground cumin"
+ },
+ "date_syrup": {
+  "aisle": "pantry",
+  "ar": "دبس تمر",
+  "en": "date syrup"
+ },
+ "dill": {
+  "aisle": "produce",
+  "ar": "شبت",
+  "en": "fresh dill"
+ },
+ "dried_lime": {
+  "aisle": "spices",
+  "ar": "لومي",
+  "en": "dried limes"
+ },
+ "dried_mint": {
+  "aisle": "spices",
+  "ar": "نعنع ناشف",
+  "en": "dried mint"
+ },
+ "eggplant": {
+  "aisle": "produce",
+  "ar": "باذنجان",
+  "en": "eggplant"
+ },
+ "eggs": {
+  "aisle": "dairy",
+  "ar": "بيض",
+  "en": "eggs"
+ },
+ "flour": {
+  "aisle": "pantry",
+  "ar": "طحين",
+  "en": "plain flour"
+ },
+ "freekeh": {
+  "aisle": "pantry",
+  "ar": "فريكة",
+  "en": "freekeh"
+ },
+ "frozen_peas": {
+  "aisle": "frozen",
+  "ar": "بازيلاء مجمدة",
+  "en": "frozen peas"
+ },
+ "frozen_spinach": {
+  "aisle": "frozen",
+  "ar": "سبانخ مجمدة",
+  "en": "frozen spinach"
+ },
+ "garlic": {
+  "aisle": "produce",
+  "ar": "فصوص ثوم",
+  "en": "garlic cloves"
+ },
+ "ghee": {
+  "aisle": "dairy",
+  "ar": "سمنة",
+  "en": "ghee"
+ },
+ "ginger": {
+  "aisle": "spices",
+  "ar": "زنجبيل",
+  "en": "ginger"
+ },
+ "green_beans": {
+  "aisle": "produce",
+  "ar": "فاصولياء خضراء",
+  "en": "green beans"
+ },
+ "harees_grain": {
+  "aisle": "pantry",
+  "ar": "حب الهريس",
+  "en": "harees wheat grain"
+ },
+ "honey": {
+  "aisle": "pantry",
+  "ar": "عسل",
+  "en": "honey"
+ },
+ "labneh": {
+  "aisle": "dairy",
+  "ar": "لبنة",
+  "en": "labneh"
+ },
+ "lamb_mince": {
+  "aisle": "meat",
+  "ar": "لحم غنم مفروم",
+  "en": "lamb mince"
+ },
+ "lamb_shoulder": {
+  "aisle": "meat",
+  "ar": "لحم غنم مقطع",
+  "en": "lamb shoulder, cubed"
+ },
+ "lemon": {
+  "aisle": "produce",
+  "ar": "ليمون",
+  "en": "lemon"
+ },
+ "lentils_brown": {
+  "aisle": "pantry",
+  "ar": "عدس بني",
+  "en": "brown lentils"
+ },
+ "lentils_red": {
+  "aisle": "pantry",
+  "ar": "عدس أحمر",
+  "en": "red lentils"
+ },
+ "lettuce": {
+  "aisle": "produce",
+  "ar": "خس",
+  "en": "lettuce"
+ },
+ "lime": {
+  "aisle": "produce",
+  "ar": "ليمون أخضر",
+  "en": "lime"
+ },
+ "milk": {
+  "aisle": "dairy",
+  "ar": "حليب",
+  "en": "milk"
+ },
+ "mint_fresh": {
+  "aisle": "produce",
+  "ar": "نعنع أخضر",
+  "en": "fresh mint"
+ },
+ "mloukhiyeh": {
+  "aisle": "frozen",
+  "ar": "ملوخية مجمدة",
+  "en": "frozen mloukhiyeh leaves"
+ },
+ "nutmeg": {
+  "aisle": "spices",
+  "ar": "جوزة الطيب",
+  "en": "nutmeg"
+ },
+ "okra": {
+  "aisle": "produce",
+  "ar": "بامية",
+  "en": "okra"
+ },
+ "olive_oil": {
+  "aisle": "pantry",
+  "ar": "زيت زيتون",
+  "en": "olive oil"
+ },
+ "onion": {
+  "aisle": "produce",
+  "ar": "بصل",
+  "en": "onion"
+ },
+ "orzo": {
+  "aisle": "pantry",
+  "ar": "لسان العصفور",
+  "en": "orzo"
+ },
+ "paprika": {
+  "aisle": "spices",
+  "ar": "بابريكا",
+  "en": "paprika"
+ },
+ "parsley": {
+  "aisle": "produce",
+  "ar": "بقدونس",
+  "en": "flat-leaf parsley"
+ },
+ "pine_nuts": {
+  "aisle": "pantry",
+  "ar": "صنوبر",
+  "en": "pine nuts"
+ },
+ "pita_bread": {
+  "aisle": "bakery",
+  "ar": "خبز عربي",
+  "en": "Arabic flatbread"
+ },
+ "pomegranate_molasses": {
+  "aisle": "pantry",
+  "ar": "دبس رمان",
+  "en": "pomegranate molasses"
+ },
+ "potato": {
+  "aisle": "produce",
+  "ar": "بطاطا",
+  "en": "potatoes"
+ },
+ "pumpkin": {
+  "aisle": "produce",
+  "ar": "قرع",
+  "en": "pumpkin"
+ },
+ "saffron": {
+  "aisle": "spices",
+  "ar": "زعفران",
+  "en": "saffron"
+ },
+ "salt": {
+  "aisle": "pantry",
+  "ar": "ملح",
+  "en": "salt"
+ },
+ "semolina": {
+  "aisle": "pantry",
+  "ar": "سميد",
+  "en": "semolina"
+ },
+ "sesame": {
+  "aisle": "pantry",
+  "ar": "سمسم",
+  "en": "sesame seeds"
+ },
+ "seven_spice": {
+  "aisle": "spices",
+  "ar": "سبع بهارات",
+  "en": "seven spice"
+ },
+ "short_rice": {
+  "aisle": "pantry",
+  "ar": "أرز مصري",
+  "en": "short-grain rice"
+ },
+ "shrimp": {
+  "aisle": "meat",
+  "ar": "روبيان",
+  "en": "shrimp"
+ },
+ "spinach": {
+  "aisle": "produce",
+  "ar": "سبانخ",
+  "en": "spinach"
+ },
+ "spring_onion": {
+  "aisle": "produce",
+  "ar": "بصل أخضر",
+  "en": "spring onion"
+ },
+ "stock_cube": {
+  "aisle": "pantry",
+  "ar": "مكعب مرق",
+  "en": "stock cube"
+ },
+ "sugar": {
+  "aisle": "pantry",
+  "ar": "سكر",
+  "en": "sugar"
+ },
+ "sultanas": {
+  "aisle": "pantry",
+  "ar": "زبيب",
+  "en": "sultanas"
+ },
+ "sumac": {
+  "aisle": "spices",
+  "ar": "سماق",
+  "en": "sumac"
+ },
+ "taboon_bread": {
+  "aisle": "bakery",
+  "ar": "خبز طابون",
+  "en": "taboon bread"
+ },
+ "tahini": {
+  "aisle": "pantry",
+  "ar": "طحينة",
+  "en": "tahini"
+ },
+ "tomato": {
+  "aisle": "produce",
+  "ar": "بندورة",
+  "en": "tomatoes"
+ },
+ "tomato_paste": {
+  "aisle": "pantry",
+  "ar": "معجون طماطم",
+  "en": "tomato paste"
+ },
+ "tuna_can": {
+  "aisle": "pantry",
+  "ar": "تونة معلبة بزيت الزيتون",
+  "en": "canned tuna in olive oil"
+ },
+ "turmeric": {
+  "aisle": "spices",
+  "ar": "كركم",
+  "en": "turmeric"
+ },
+ "vegetable_oil": {
+  "aisle": "pantry",
+  "ar": "زيت نباتي",
+  "en": "vegetable oil"
+ },
+ "vermicelli": {
+  "aisle": "pantry",
+  "ar": "شعرية",
+  "en": "vermicelli"
+ },
+ "walnuts": {
+  "aisle": "pantry",
+  "ar": "جوز",
+  "en": "walnuts"
+ },
+ "white_beans_can": {
+  "aisle": "pantry",
+  "ar": "فاصولياء بيضاء معلبة",
+  "en": "canned white beans"
+ },
+ "white_beans_dry": {
+  "aisle": "pantry",
+  "ar": "فاصولياء بيضاء يابسة",
+  "en": "dried white beans"
+ },
+ "white_fish": {
+  "aisle": "meat",
+  "ar": "فيليه سمك أبيض",
+  "en": "white fish fillets"
+ },
+ "yeast": {
+  "aisle": "pantry",
+  "ar": "خميرة فورية",
+  "en": "instant yeast"
+ },
+ "yogurt": {
+  "aisle": "dairy",
+  "ar": "لبن زبادي",
+  "en": "plain yogurt"
+ },
+ "zaatar": {
+  "aisle": "spices",
+  "ar": "زعتر",
+  "en": "za'atar"
+ },
+ "zucchini": {
+  "aisle": "produce",
+  "ar": "كوسا",
+  "en": "zucchini"
+ }
+}
