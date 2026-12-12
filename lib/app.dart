@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/strings.dart';
+import 'upgrade/upgrade_screen.dart';
 import 'core/theme.dart';
 import 'data/planner.dart';
 import 'data/repository.dart';
@@ -10,15 +11,20 @@ import 'features/home/home_page.dart';
 
 /// Holds the loaded content, the saved plan and the user's small preferences.
 class AppState extends ChangeNotifier {
-  AppState({required this.storage, required this.repo})
-    : planner = Planner(repo),
-      _lang = storage.language,
-      _favourites = storage.favourites,
-      _saved = storage.savedPlans;
+  AppState({
+    required this.storage,
+    required this.repo,
+    StoreOffers offers = const NoStoreOffers(),
+  }) : planner = Planner(repo),
+       upgrade = UpgradePrompt(offers),
+       _lang = storage.language,
+       _favourites = storage.favourites,
+       _saved = storage.savedPlans;
 
   final Storage storage;
   final ContentRepository repo;
   final Planner planner;
+  final UpgradePrompt upgrade;
 
   String _lang;
   Plan? _plan;
@@ -96,10 +102,16 @@ class AppScope extends InheritedNotifier<AppState> {
 }
 
 class MealPlanApp extends StatefulWidget {
-  const MealPlanApp({super.key, required this.storage, required this.repo});
+  const MealPlanApp({
+    super.key,
+    required this.storage,
+    required this.repo,
+    this.storeOffers = const NoStoreOffers(),
+  });
 
   final Storage storage;
   final ContentRepository repo;
+  final StoreOffers storeOffers;
 
   @override
   State<MealPlanApp> createState() => _MealPlanAppState();
@@ -109,6 +121,7 @@ class _MealPlanAppState extends State<MealPlanApp> {
   late final AppState _state = AppState(
     storage: widget.storage,
     repo: widget.repo,
+    offers: widget.storeOffers,
   )..restore();
 
   @override

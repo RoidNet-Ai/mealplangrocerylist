@@ -52,3 +52,7 @@ nutritional or dietary advice and does not check allergies.
 - https://www.food.gov.uk/studentfood
 
 Recipe methods were edited for safety and have not been kitchen-tested.
+
+## Optional upgrade (staged, disabled)
+
+A bilingual, dismissible upgrade sheet is hooked to the first checkbox after the app has generated a useful list. It is never shown on launch or resume. The production `NoStoreOffers` provider returns no listing, so this version offers no purchase, exposes no price, and keeps the whole existing flow free. The proposed product is a one-time, non-consumable unlock; its ID is in `lib/upgrade/iap_config.dart`. Before enabling an actual adapter, implement the proposed paid features, configure matching products and entitlements in both stores and the billing service, and test purchase and restore in their sandboxes.
