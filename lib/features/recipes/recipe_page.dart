@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app.dart';
 import '../../data/models.dart';
 import '../../data/planner.dart';
+import 'cook_page.dart';
 
 class RecipePage extends StatefulWidget {
   const RecipePage({super.key, required this.recipe, this.servings});
@@ -60,6 +61,17 @@ class _RecipePageState extends State<RecipePage> {
               servings: _servings,
               label: s.f('scaled', ['$_servings']),
               onChanged: (value) => setState(() => _servings = value),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                icon: const Icon(Icons.local_fire_department_outlined),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => CookPage(recipe: recipe)),
+                ),
+                label: Text(s.t('cook_now')),
+              ),
             ),
             const SizedBox(height: 20),
             Text(

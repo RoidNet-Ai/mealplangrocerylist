@@ -205,4 +205,77 @@ void main() {
     expect(find.text('أسبوعك'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('cook mode shows one step at a time in Arabic', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({'lang': 'ar'});
+    final storage = (await tester.runAsync(Storage.load))!;
+    final repo = (await tester.runAsync(ContentRepository.load))!;
+    final recipe = repo.recipes.first;
+    final key = GlobalKey();
+    final capture = Platform.environment['QA_SHOTS'] == '1';
+    if (capture) {
+      await tester.runAsync(() async {
+        for (final (family, path) in [
+          ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
+          (
+            'MaterialIcons',
+            '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+          ),
+        ]) {
+          final bytes = ByteData.sublistView(File(path).readAsBytesSync());
+          await (FontLoader(family)..addFont(Future.value(bytes))).load();
+        }
+      });
+    }
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: key,
+        child: MealPlanApp(storage: storage, repo: repo),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('الوصفات'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(recipe.nameAr).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ابدأ الطهي'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        'الخطوة ١ من ${recipe.steps('ar').length.toString()}'.replaceAllMapped(
+          RegExp(r'[0-9]'),
+          (m) => '٠١٢٣٤٥٦٧٨٩'[int.parse(m[0]!)],
+        ),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.text('رجوع'),
+      findsNothing,
+      reason: 'no back button on step one',
+    );
+    if (capture) {
+      await tester.runAsync(() async {
+        final image =
+            await (key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary)
+                .toImage();
+        final data = (await image.toByteData(format: ui.ImageByteFormat.png))!;
+        File('/downloads/meal-cook-ar.png')
+            .writeAsBytesSync(data.buffer.asUint8List());
+        image.dispose();
+      });
+    }
+    await tester.tap(find.text('التالي'));
+    await tester.pumpAndSettle();
+    expect(find.text('رجوع'), findsOneWidget);
+    await tester.tap(find.text('رجوع'));
+    await tester.pumpAndSettle();
+    expect(find.text('رجوع'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 }
