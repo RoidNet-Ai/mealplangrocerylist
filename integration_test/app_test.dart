@@ -56,17 +56,18 @@ void main() {
 
     // The servings count sits between the two buttons: it has to read as a
     // value at one and at twelve, on a real screen.
+    final minusButton = find.widgetWithIcon(IconButton, Icons.remove);
     for (var i = 0; i < 20; i++) {
-      final minus = find.byIcon(Icons.remove);
-      if (minus.evaluate().isEmpty) break;
-      final button = tester.widget<IconButton>(minus.first);
-      if (button.onPressed == null) break;
-      await tester.tap(minus.first);
+      if (minusButton.evaluate().isEmpty) break;
+      if (tester.widget<IconButton>(minusButton.first).onPressed == null) {
+        break;
+      }
+      await tester.tap(minusButton.first);
       await tester.pumpAndSettle();
     }
     await shot('06b-servings-one');
     for (var i = 0; i < 11; i++) {
-      await tester.tap(find.byIcon(Icons.add).first);
+      await tester.tap(find.widgetWithIcon(IconButton, Icons.add).first);
       await tester.pumpAndSettle();
     }
     await shot('06c-servings-twelve');
