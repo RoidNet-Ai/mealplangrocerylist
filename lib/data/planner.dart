@@ -51,23 +51,23 @@ class Plan {
       slots.where((s) => !s.isLeftover).toList(growable: false);
 
   Map<String, dynamic> toJson() => {
-        'people': people,
-        'dinners': dinners,
-        'packId': packId,
-        'diet': diet,
-        'allowLeftovers': allowLeftovers,
-        'seed': seed,
-        'createdAt': createdAt.toIso8601String(),
-        'slots': [
-          for (final s in slots)
-            {
-              'recipeId': s.recipe.id,
-              'servings': s.servings,
-              'dinnerIndex': s.dinnerIndex,
-              'isLeftover': s.isLeftover,
-            },
-        ],
-      };
+    'people': people,
+    'dinners': dinners,
+    'packId': packId,
+    'diet': diet,
+    'allowLeftovers': allowLeftovers,
+    'seed': seed,
+    'createdAt': createdAt.toIso8601String(),
+    'slots': [
+      for (final s in slots)
+        {
+          'recipeId': s.recipe.id,
+          'servings': s.servings,
+          'dinnerIndex': s.dinnerIndex,
+          'isLeftover': s.isLeftover,
+        },
+    ],
+  };
 
   static Plan fromJson(Map<String, dynamic> json, ContentRepository repo) {
     final people = json['people'] as int;
@@ -120,7 +120,8 @@ class Planner {
 
   List<Recipe> _candidates(String diet) {
     return switch (diet) {
-      'vegetarian' => repo.recipes.where((r) => r.hasTag('vegetarian')).toList(),
+      'vegetarian' =>
+        repo.recipes.where((r) => r.hasTag('vegetarian')).toList(),
       'chicken' => repo.recipes.where((r) => r.hasTag('chicken')).toList(),
       'fish' => repo.recipes.where((r) => r.hasTag('fish')).toList(),
       _ => repo.recipes.toList(),
@@ -163,7 +164,8 @@ class Planner {
     var remaining = dinners;
     String? lastProtein;
 
-    while (remaining > 0 && chosen.length < candidates.length) {
+    while (remaining > 0 && candidates.isNotEmpty) {
+      if (chosen.length == candidates.length) chosen.clear();
       Recipe? pick;
       for (final candidate in candidates) {
         if (chosen.contains(candidate)) continue;
@@ -193,13 +195,15 @@ class Planner {
       final covered = math.min(allowLeftovers ? pick.covers : 1, remaining);
       final servings = people * covered;
       for (var night = 0; night < covered; night++) {
-        slots.add(MealSlot(
-          recipe: pick,
-          people: people,
-          servings: servings,
-          dinnerIndex: dinners - remaining + night + 1,
-          isLeftover: night > 0,
-        ));
+        slots.add(
+          MealSlot(
+            recipe: pick,
+            people: people,
+            servings: servings,
+            dinnerIndex: dinners - remaining + night + 1,
+            isLeftover: night > 0,
+          ),
+        );
       }
       chosen.add(pick);
       lastProtein = _protein(pick);
@@ -284,13 +288,29 @@ class Planner {
         }
         return '${_trim(_round(qty, 10))} ${arabic ? 'مل' : 'ml'}';
       case 'piece':
-        return '${qty.ceil()} ${arabic ? 'حبة' : qty.ceil() == 1 ? 'piece' : 'pieces'}';
+        return '${qty.ceil()} ${arabic
+            ? 'حبة'
+            : qty.ceil() == 1
+            ? 'piece'
+            : 'pieces'}';
       case 'clove':
-        return '${qty.ceil()} ${arabic ? 'فص' : qty.ceil() == 1 ? 'clove' : 'cloves'}';
+        return '${qty.ceil()} ${arabic
+            ? 'فص'
+            : qty.ceil() == 1
+            ? 'clove'
+            : 'cloves'}';
       case 'bunch':
-        return '${qty.ceil()} ${arabic ? 'حزمة' : qty.ceil() == 1 ? 'bunch' : 'bunches'}';
+        return '${qty.ceil()} ${arabic
+            ? 'حزمة'
+            : qty.ceil() == 1
+            ? 'bunch'
+            : 'bunches'}';
       case 'can':
-        return '${qty.ceil()} ${arabic ? 'علبة' : qty.ceil() == 1 ? 'can' : 'cans'}';
+        return '${qty.ceil()} ${arabic
+            ? 'علبة'
+            : qty.ceil() == 1
+            ? 'can'
+            : 'cans'}';
       case 'slice':
         return '${qty.ceil()} ${arabic ? 'شريحة' : 'slices'}';
       case 'tbsp':

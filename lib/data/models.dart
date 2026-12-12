@@ -70,6 +70,8 @@ class Recipe {
     required this.leftoverEn,
     required this.leftoverAr,
     required this.allergens,
+    this.safetyEn = '',
+    this.safetyAr = '',
   });
 
   final String id;
@@ -94,6 +96,10 @@ class Recipe {
   final String leftoverEn;
   final String leftoverAr;
   final List<String> allergens;
+  final String safetyEn;
+  final String safetyAr;
+
+  String cookSafety(String lang) => lang == 'ar' ? safetyAr : safetyEn;
 
   String name(String lang) => lang == 'ar' ? nameAr : nameEn;
   String description(String lang) => lang == 'ar' ? descAr : descEn;
@@ -128,6 +134,10 @@ class Recipe {
       tipsAr: localized('tips')['ar'] as String,
       leftoverEn: localized('leftover')['en'] as String,
       leftoverAr: localized('leftover')['ar'] as String,
+      safetyEn:
+          (json['cookSafety'] as Map<String, dynamic>?)?['en'] as String? ?? '',
+      safetyAr:
+          (json['cookSafety'] as Map<String, dynamic>?)?['ar'] as String? ?? '',
       allergens: (json['allergens'] as List<dynamic>).cast<String>(),
     );
   }

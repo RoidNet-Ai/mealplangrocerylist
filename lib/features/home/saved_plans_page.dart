@@ -57,9 +57,7 @@ class SavedPlansPage extends StatelessWidget {
                           app.deleteSaved(raw['createdAt'] as String),
                     ),
                     onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => PlanPage(plan: plan),
-                      ),
+                      MaterialPageRoute(builder: (_) => PlanPage(plan: plan)),
                     ),
                   ),
                 );

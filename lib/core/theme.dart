@@ -34,10 +34,12 @@ class AppTheme {
 
   static ThemeData _base(ColorScheme scheme, Color background, Color ink) {
     final text = Typography.material2021().black.apply(
-          bodyColor: ink,
-          displayColor: ink,
-        );
+      fontFamily: "Noto Sans Arabic",
+      bodyColor: ink,
+      displayColor: ink,
+    );
     return ThemeData(
+      fontFamily: "Noto Sans Arabic",
       useMaterial3: true,
       colorScheme: scheme,
       scaffoldBackgroundColor: background,
@@ -76,7 +78,11 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(
+            fontFamily: "Noto Sans Arabic",
+            fontSize: 17,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(

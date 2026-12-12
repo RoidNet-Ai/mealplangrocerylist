@@ -18,7 +18,8 @@ class _RecipesPageState extends State<RecipesPage> {
   List<Recipe> _filtered(List<Recipe> all) {
     final query = _query.trim().toLowerCase();
     return all.where((r) {
-      final matchesQuery = query.isEmpty ||
+      final matchesQuery =
+          query.isEmpty ||
           r.nameEn.toLowerCase().contains(query) ||
           r.nameAr.contains(_query.trim()) ||
           r.tags.any((t) => t.contains(query));

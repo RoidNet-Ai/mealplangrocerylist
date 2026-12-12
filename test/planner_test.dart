@@ -40,22 +40,26 @@ void main() {
       seed: 7,
     );
     for (final slot in plan.cookingSlots) {
-      final nights = plan.slots.where((s) => s.recipe.id == slot.recipe.id).length;
+      final nights = plan.slots
+          .where((s) => s.recipe.id == slot.recipe.id)
+          .length;
       expect(slot.servings, 3 * nights);
     }
   });
 
   test('same seed rebuilds the same week', () {
     Plan build() => planner.buildPlan(
-          people: 2,
-          dinners: 4,
-          packId: 'levantine',
-          diet: 'any',
-          allowLeftovers: true,
-          seed: 99,
-        );
-    expect(build().cookingSlots.map((s) => s.recipe.id).toList(),
-        build().cookingSlots.map((s) => s.recipe.id).toList());
+      people: 2,
+      dinners: 4,
+      packId: 'levantine',
+      diet: 'any',
+      allowLeftovers: true,
+      seed: 99,
+    );
+    expect(
+      build().cookingSlots.map((s) => s.recipe.id).toList(),
+      build().cookingSlots.map((s) => s.recipe.id).toList(),
+    );
   });
 
   test('vegetarian plans only use vegetarian recipes', () {
@@ -69,8 +73,11 @@ void main() {
         seed: seed,
       );
       for (final slot in plan.cookingSlots) {
-        expect(slot.recipe.hasTag('vegetarian'), isTrue,
-            reason: '${slot.recipe.id} at seed $seed');
+        expect(
+          slot.recipe.hasTag('vegetarian'),
+          isTrue,
+          reason: '${slot.recipe.id} at seed $seed',
+        );
       }
     }
   });
@@ -93,14 +100,16 @@ void main() {
 
   test('grocery list scales with the number of people', () {
     GroceryLine line(String id, int people) => planner
-        .groceryList(planner.buildPlan(
-          people: people,
-          dinners: 3,
-          packId: 'levantine',
-          diet: 'any',
-          allowLeftovers: false,
-          seed: 11,
-        ))
+        .groceryList(
+          planner.buildPlan(
+            people: people,
+            dinners: 3,
+            packId: 'levantine',
+            diet: 'any',
+            allowLeftovers: false,
+            seed: 11,
+          ),
+        )
         .firstWhere((l) => l.ingredientId == id);
 
     final small = line('salt', 2);

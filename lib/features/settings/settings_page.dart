@@ -61,7 +61,8 @@ class SettingsPage extends StatelessWidget {
                       final box = context.findRenderObject() as RenderBox?;
                       SharePlus.instance.share(
                         ShareParams(
-                          text: '${s.t('share_text')} '
+                          text:
+                              '${s.t('share_text')} '
                               'https://play.google.com/store/apps/details?id=${AppConfig.packageName}',
                           sharePositionOrigin: box == null
                               ? null
@@ -83,7 +84,7 @@ class SettingsPage extends StatelessWidget {
                   ListTile(
                     leading: const Icon(Icons.mail_outline),
                     title: Text(s.t('contact')),
-                    onTap: () => _open(AppConfig.whatsappUrl(app.lang)),
+                    onTap: () => _open('mailto:${AppConfig.supportEmail}'),
                   ),
                 ],
               ),

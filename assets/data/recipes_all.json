@@ -6,8 +6,8 @@
    "ar": "مقلوبة دجاج"
   },
   "desc": {
-   "en": "The upside-down rice pot: chicken, roasted eggplant and spiced rice, flipped onto a platter. One pot feeds four people twice.",
-   "ar": "قدر الأرز المقلوب: دجاج وباذنجان مشوي وأرز مبهّر، يُقلب على صحن. قدر واحد يكفي أربعة أشخاص مرتين."
+   "en": "Chicken, roasted eggplant and spiced rice layered in one pot and served upside down.",
+   "ar": "دجاج وباذنجان مشوي وأرز بالبهارات، تُرتب في قدر واحد وتُقلب عند التقديم."
   },
   "cuisine": "levantine",
   "tags": [
@@ -16,7 +16,7 @@
    "one-pot",
    "batch"
   ],
-  "baseServings": 4,
+  "baseServings": 8,
   "covers": 2,
   "prepMin": 30,
   "cookMin": 45,
@@ -115,13 +115,17 @@
    "ar": "إذا كان القلب يقلقك، قدّمه بالملعقة: الأرز أولًا ثم الدجاج. الطعم نفسه ولا شيء يقع على الأرض."
   },
   "leftover": {
-   "en": "This pot is cooked for eight. Tomorrow, reheat portions covered with a splash of water for 8 minutes, and add a fresh tomato and cucumber salad.",
-   "ar": "هذا القدر مطبوخ لثمانية. غدًا سخّن الحصص مغطاة مع رشّة ماء ٨ دقائق، وقدّم معها سلطة بندورة وخيار طازجة."
+   "en": "Reheat covered with a splash of water. Serve with the yogurt kept cold separately.",
+   "ar": "سخّنها مغطاةً مع قليل من الماء. قدّم اللبن الذي حفظته باردًا على حدة."
   },
   "allergens": [
    "nuts",
    "dairy"
-  ]
+  ],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 74°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 74°م على الأقل."
+  }
  },
  {
   "id": "musakhan",
@@ -228,7 +232,11 @@
   "allergens": [
    "nuts",
    "gluten"
-  ]
+  ],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 74°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 74°م على الأقل."
+  }
  },
  {
   "id": "kafta_saniyeh",
@@ -344,7 +352,11 @@
   },
   "allergens": [
    "gluten"
-  ]
+  ],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 71°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 71°م على الأقل."
+  }
  },
  {
   "id": "daoud_basha",
@@ -465,7 +477,11 @@
   "allergens": [
    "nuts",
    "gluten"
-  ]
+  ],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 71°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 71°م على الأقل."
+  }
  },
  {
   "id": "fasolia",
@@ -576,8 +592,8 @@
    "ar": "لا تملّح الفاصولياء قبل أن تلين. الملح المبكر يبقي القشرة قاسية."
   },
   "leftover": {
-   "en": "Better on day two. Keeps three days in the fridge and freezes well in portions.",
-   "ar": "أطيب في اليوم الثاني. يبقى ثلاثة أيام في الثلاجة ويُجمد جيدًا بحصص."
+   "en": "Divide into shallow containers before chilling. Reheat your portion with a splash of water if the stew has thickened.",
+   "ar": "قسّم الباقي في أوعية ضحلة قبل تبريده. عند تسخين حصتك، أضف قليلًا من الماء إذا ازداد قوام المرق كثافة."
   },
   "allergens": []
  },
@@ -689,8 +705,8 @@
    "ar": "لا تحرّك البامية بالملعقة بعد إضافتها. رجّ القدر من مقبضيه بدلًا من ذلك."
   },
   "leftover": {
-   "en": "Keeps three days and tastes deeper the next day. Reheat gently, not on high heat, or the okra breaks.",
-   "ar": "يبقى ثلاثة أيام ويكون أعمق طعمًا في اليوم التالي. سخّنه بهدوء لا على نار عالية حتى لا تتفتت البامية."
+   "en": "Divide into shallow containers before chilling. Reheat your portion with a splash of water if the stew has thickened.",
+   "ar": "قسّم الباقي في أوعية ضحلة قبل تبريده. عند تسخين حصتك، أضف قليلًا من الماء إذا ازداد قوام المرق كثافة."
   },
   "allergens": [
    "gluten"
@@ -894,7 +910,7 @@
   "steps": {
    "en": [
     "Cut the chicken into 3 cm cubes. Mix 200 g yogurt, the juice of 1 lemon, 2 crushed garlic cloves, tomato paste, paprika, seven spice and 1 tsp salt.",
-    "Add the chicken, stir, and leave it 30 minutes at room temperature or overnight in the fridge.",
+    "Cover and marinate the chicken in the fridge for at least 30 minutes. Discard the used marinade before grilling.",
     "Thread the chicken on skewers, or spread it on a tray if you have no skewers.",
     "Grill or roast at 220°C for 18 minutes, turning once, until the edges char.",
     "For the sauce, crush 6 garlic cloves with 1 tsp salt, then whisk in 200 g yogurt, the juice of half a lemon and 2 tbsp olive oil.",
@@ -903,7 +919,7 @@
    ],
    "ar": [
     "قطّع الدجاج مكعبات ٣ سم. اخلط ٢٠٠ غ لبن وعصير ليمونة وثومتين مدقوقتين ومعجون طماطم وبابريكا وسبع بهارات وملعقة صغيرة ملح.",
-    "أضف الدجاج وحرّك واتركه ٣٠ دقيقة في حرارة الغرفة أو ليلة كاملة في الثلاجة.",
+    "غطِّ الدجاج واتركه في التتبيلة في الثلاجة ٣٠ دقيقة على الأقل. تخلّص من التتبيلة بعد إخراج الدجاج وقبل الشوي.",
     "ادخل الدجاج في الأسياخ، أو افرده في صينية إن لم تكن لديك أسياخ.",
     "اشوِه أو اخبزه على ٢٢٠° لمدة ١٨ دقيقة مع التقليب مرة، حتى تتحمر الأطراف.",
     "للصلصة: ادق ٦ فصوص ثوم مع ملعقة صغيرة ملح، ثم اخفق معها ٢٠٠ غ لبن وعصير نصف ليمونة وملعقتين زيت زيتون.",
@@ -912,8 +928,8 @@
    ]
   },
   "tips": {
-   "en": "Chicken breast dries fast. Pull it out at 18 minutes even if it looks pale, and let it rest 5 minutes.",
-   "ar": "صدر الدجاج يجف بسرعة. أخرجه بعد ١٨ دقيقة حتى لو بدا فاتحًا، واتركه يرتاح ٥ دقائق."
+   "en": "Check the largest piece with a food thermometer. Keep cooking until the center reaches 74°C. Color and time are not enough.",
+   "ar": "افحص أكبر قطعة بميزان حرارة الطعام. واصل الطهي حتى تبلغ حرارة وسطها ٧٤°م. اللون والوقت وحدهما لا يكفيان."
   },
   "leftover": {
    "en": "Cold chicken is better sliced into a sandwich tomorrow than reheated. The garlic sauce keeps two days.",
@@ -922,7 +938,11 @@
   "allergens": [
    "dairy",
    "gluten"
-  ]
+  ],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 74°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 74°م على الأقل."
+  }
  },
  {
   "id": "shawarma_tray",
@@ -1026,7 +1046,7 @@
     "Roast at 210°C for 35 to 40 minutes, turning the potatoes once halfway.",
     "Mix the tahini with 4 tbsp water and a pinch of salt until it turns pale and pourable.",
     "Warm the bread and cut it into squares.",
-    "Serve the tray with bread, tahini sauce and pickles, and let people build their own wraps."
+    "Serve the chicken and potatoes with bread and tahini sauce. Let each person build a wrap."
    ],
    "ar": [
     "قطّع الدجاج شرائح والبطاطا أصابع رفيعة. قطّع البصل شرائح.",
@@ -1035,7 +1055,7 @@
     "اخبز على ٢١٠° لمدة ٣٥ إلى ٤٠ دقيقة، مع تقليب البطاطا مرة في المنتصف.",
     "اخلط الطحينة مع ٤ ملاعق ماء ورشّة ملح حتى تفتح ويصبح قوامها سائلًا.",
     "سخّن الخبز وقطّعه مربعات.",
-    "قدّم الصينية مع الخبز وصلصة الطحينة والمخلل، وليصنع كل واحد لفافته."
+    "قدّم الدجاج والبطاطا مع الخبز وصلصة الطحينة، وليحضّر كل شخص لفافته."
    ]
   },
   "tips": {
@@ -1049,7 +1069,11 @@
   "allergens": [
    "sesame",
    "gluten"
-  ]
+  ],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 74°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 74°م على الأقل."
+  }
  },
  {
   "id": "freekeh_chicken",
@@ -1154,8 +1178,13 @@
   },
   "allergens": [
    "nuts",
-   "dairy"
-  ]
+   "dairy",
+   "gluten"
+  ],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 74°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 74°م على الأقل."
+  }
  },
  {
   "id": "mloukhiyeh",
@@ -1266,7 +1295,11 @@
   },
   "allergens": [
    "gluten"
-  ]
+  ],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 74°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 74°م على الأقل."
+  }
  },
  {
   "id": "sayadieh",
@@ -1285,7 +1318,7 @@
    "batch"
   ],
   "baseServings": 4,
-  "covers": 2,
+  "covers": 1,
   "prepMin": 20,
   "cookMin": 45,
   "difficulty": "medium",
@@ -1381,13 +1414,18 @@
    "ar": "استخدم أي سمك أبيض متماسك: هامور، قاروص، نازلي. الفيليه الرقيق يحتاج ٥ دقائق على الأرز لا ٨."
   },
   "leftover": {
-   "en": "The rice keeps and improves. Fish is best eaten the day it is cooked, so reheat rice and pan-warm the fish 2 minutes.",
-   "ar": "الأرز يبقى ويتحسن. السمك أفضل في يوم طهيه، فسخّن الأرز ودفّئ السمك في المقلاة دقيقتين."
+   "en": "Store the fish and rice in separate shallow containers. Reheat your portion only, with a splash of water on the rice.",
+   "ar": "احفظ السمك والأرز في أوعية ضحلة منفصلة. سخّن حصتك فقط، مع قليل من الماء على الأرز."
   },
   "allergens": [
    "nuts",
-   "sesame"
-  ]
+   "sesame",
+   "fish"
+  ],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 63°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 63°م على الأقل."
+  }
  },
  {
   "id": "chicken_kabsa",
@@ -1406,7 +1444,7 @@
    "batch",
    "one-pot"
   ],
-  "baseServings": 4,
+  "baseServings": 8,
   "covers": 2,
   "prepMin": 20,
   "cookMin": 55,
@@ -1524,7 +1562,11 @@
   "allergens": [
    "nuts",
    "dairy"
-  ]
+  ],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 74°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 74°م على الأقل."
+  }
  },
  {
   "id": "lamb_machboos",
@@ -1543,7 +1585,7 @@
    "batch",
    "one-pot"
   ],
-  "baseServings": 4,
+  "baseServings": 8,
   "covers": 2,
   "prepMin": 20,
   "cookMin": 90,
@@ -1669,7 +1711,7 @@
    "quick"
   ],
   "baseServings": 4,
-  "covers": 2,
+  "covers": 1,
   "prepMin": 20,
   "cookMin": 30,
   "difficulty": "medium",
@@ -1750,7 +1792,7 @@
     "Soak the rice 20 minutes. Boil it in salted water for 6 minutes only, then drain: it should still be firm in the middle.",
     "Fry the sliced onions in ghee 12 minutes until dark. Keep half.",
     "Mix the shrimp with yogurt, crushed garlic, ginger, biryani masala, turmeric and 1 tsp salt. Leave 10 minutes.",
-    "Cook the shrimp in a pan 3 minutes a side, until just pink. Do not overcook.",
+    "Cook the shrimp in a pan, turning once, until the flesh is pearly and opaque throughout.",
     "Steep the saffron in 3 tbsp warm water.",
     "Layer in a pot: half the rice, all the shrimp, the fried onion, chopped herbs, then the rest of the rice. Spoon the saffron water over and dot with ghee.",
     "Cover tightly and steam on the lowest heat 12 minutes. Squeeze lemon over before serving."
@@ -1759,19 +1801,19 @@
     "انقع الأرز ٢٠ دقيقة. اسلقه في ماء مملح ٦ دقائق فقط ثم صفّه: يجب أن يبقى متماسكًا من الداخل.",
     "اقله البصل المقطع في السمنة ١٢ دقيقة حتى يغمق. احتفظ بنصفه.",
     "اخلط الروبيان مع اللبن والثوم المدقوق والزنجبيل وبهارات البرياني والكركم وملعقة صغيرة ملح. اتركه ١٠ دقائق.",
-    "اطهُ الروبيان في مقلاة ٣ دقائق لكل جهة حتى يوردّ قليلًا. لا تبالغ في طهيه.",
+    "اطهُ الروبيان في مقلاة واقلبه مرة حتى يصبح لحمه معتمًا ولؤلؤي اللون بالكامل.",
     "انقع الزعفران في ٣ ملاعق ماء دافئ.",
     "رتّب في قدر: نصف الأرز، كل الروبيان، البصل المحمّر، الأعشاب المفرومة، ثم بقية الأرز. اسكب ماء الزعفران ووزّع نقاط سمنة.",
     "غطِّ بإحكام واتركه على البخار على أقل نار ١٢ دقيقة. اعصر الليمون قبل التقديم."
    ]
   },
   "tips": {
-   "en": "Shrimp turn rubbery the moment they are overcooked. They are done when they curl into a C, not an O.",
-   "ar": "الروبيان يصبح مطاطيًا لحظة زيادة الطهي. ينضج عندما يتقوس على شكل حرف C لا O."
+   "en": "Pat the shrimp dry before adding them to the marinade.",
+   "ar": "جفّف الروبيان قبل إضافته إلى التتبيلة."
   },
   "leftover": {
-   "en": "Reheating shrimp makes them tough, so eat this the day it is made. The rice alone reheats fine.",
-   "ar": "إعادة تسخين الروبيان تجعله قاسيًا، فكله في يومه. الأرز وحده يُسخن جيدًا."
+   "en": "Serve this fresh. Chill any extra portions promptly and follow the cooked-rice storage note below.",
+   "ar": "قدّمه فور الطهي. برّد أي حصص زائدة بسرعة واتبع إرشادات حفظ الأرز المطبوخ أدناه."
   },
   "allergens": [
    "dairy",
@@ -1878,7 +1920,11 @@
   "allergens": [
    "dairy",
    "gluten"
-  ]
+  ],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 74°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 74°م على الأقل."
+  }
  },
  {
   "id": "thareed",
@@ -1989,8 +2035,8 @@
    "ar": "نوع الخبز مهم. الطابون السميك أو الخبز العربي البائت يتحمل؛ الخبز الرقيق الطازج يصبح عجينة."
   },
   "leftover": {
-   "en": "The stew alone keeps three days; add fresh bread when you reheat it, never before.",
-   "ar": "الطبيخ وحده يبقى ثلاثة أيام؛ أضف خبزًا طازجًا عند التسخين لا قبله."
+   "en": "Divide into shallow containers before chilling. Reheat your portion with a splash of water if the stew has thickened.",
+   "ar": "قسّم الباقي في أوعية ضحلة قبل تبريده. عند تسخين حصتك، أضف قليلًا من الماء إذا ازداد قوام المرق كثافة."
   },
   "allergens": [
    "gluten"
@@ -2113,7 +2159,11 @@
    "en": "Better the next day, and the potato soaks up the sauce. Add a little water when reheating.",
    "ar": "أطيب في اليوم التالي، والبطاطا تتشرب الصلصة. أضف قليلًا من الماء عند التسخين."
   },
-  "allergens": []
+  "allergens": [],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 74°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 74°م على الأقل."
+  }
  },
  {
   "id": "grilled_fish_rice",
@@ -2132,7 +2182,7 @@
    "batch"
   ],
   "baseServings": 4,
-  "covers": 2,
+  "covers": 1,
   "prepMin": 20,
   "cookMin": 40,
   "difficulty": "easy",
@@ -2206,7 +2256,7 @@
   "steps": {
    "en": [
     "Soak the rice 20 minutes and drain.",
-    "Pound 4 garlic cloves with 1 tsp salt, the zest of one lemon and half the baharat. Rub it into the fish and leave 20 minutes.",
+    "Mash garlic with salt, lemon zest and half the baharat. Rub it onto the fish, cover and refrigerate for 20 minutes.",
     "Cook the chopped onion in 2 tbsp oil, add the rice, turmeric, cumin and the rest of the baharat, and stir 1 minute.",
     "Add 650 ml hot water, the crumbled dried lime and 1 tsp salt. Cover and cook 15 minutes on low.",
     "Brush the fish with oil and grill or roast at 240°C for 12 minutes, until the skin blisters.",
@@ -2215,7 +2265,7 @@
    ],
    "ar": [
     "انقع الأرز ٢٠ دقيقة وصفّه.",
-    "ادق ٤ فصوص ثوم مع ملعقة صغيرة ملح وقشر ليمونة ونصف البهارات. افرك السمك بها واتركه ٢٠ دقيقة.",
+    "ادق الثوم مع الملح وقشر الليمون ونصف البهارات. افرك السمك بها وغطّه وضعه في الثلاجة ٢٠ دقيقة.",
     "اطهُ البصل المفروم في ملعقتين زيت، أضف الأرز والكركم والكمون وبقية البهارات وحرّك دقيقة.",
     "أضف ٦٥٠ مل ماء ساخن واللومي المفتّت وملعقة صغيرة ملح. غطِّ واطهُ ١٥ دقيقة على نار هادئة.",
     "ادهن السمك بالزيت واشوه أو اخبزه على ٢٤٠° لمدة ١٢ دقيقة حتى يتقشر الجلد.",
@@ -2231,7 +2281,13 @@
    "en": "Flake leftover fish into the rice with a squeeze of lemon; it makes a good cold lunch the next day.",
    "ar": "فتّت السمك الباقي في الأرز مع عصرة ليمون؛ يصبح غداءً باردًا جيدًا في اليوم التالي."
   },
-  "allergens": []
+  "allergens": [
+   "fish"
+  ],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 63°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 63°م على الأقل."
+  }
  },
  {
   "id": "chickpea_marak",
@@ -2342,8 +2398,8 @@
    "ar": "اغسل الحمص المعلب جيدًا؛ سائل العلبة يطعم بالمعدن ويثخن الصلصة بشكل سيئ."
   },
   "leftover": {
-   "en": "Keeps three days and freezes. The potato goes soft, so add fresh potato when you reheat if you care.",
-   "ar": "يبقى ثلاثة أيام ويُجمد. البطاطا تلين، فأضف بطاطا طازجة عند التسخين إن أردت."
+   "en": "Divide into shallow containers before chilling. Reheat your portion with a splash of water if the stew has thickened.",
+   "ar": "قسّم الباقي في أوعية ضحلة قبل تبريده. عند تسخين حصتك، أضف قليلًا من الماء إذا ازداد قوام المرق كثافة."
   },
   "allergens": []
  },
@@ -2431,7 +2487,7 @@
    "en": [
     "Rinse the lentils until the water runs clear.",
     "Cook the chopped onion in oil for 5 minutes, add the garlic and cumin and stir 30 seconds.",
-    "Add the lentils, chopped carrot and potato, the stock cube and 1.5 litres water.",
+    "Add the lentils, chopped carrot and potato, the vegetable stock cube and 1.5 litres water.",
     "Simmer 20 minutes, until everything falls apart.",
     "Blend until smooth, or mash with a potato masher for a rougher soup.",
     "Add 1 tsp salt and the juice of half a lemon. Taste and adjust: it usually needs more lemon than you think.",
@@ -2440,7 +2496,7 @@
    "ar": [
     "اغسل العدس حتى يصبح الماء صافيًا.",
     "اطهُ البصل المفروم في الزيت ٥ دقائق، أضف الثوم والكمون وحرّك ٣٠ ثانية.",
-    "أضف العدس والجزر والبطاطا المقطعة ومكعب المرق و١.٥ لتر ماء.",
+    "أضف العدس والجزر والبطاطا المقطعة ومكعب مرق الخضار و١٫٥ لتر ماء.",
     "اطهُ ٢٠ دقيقة حتى يتفكك كل شيء.",
     "اخلطها حتى تنعم، أو اهرسها بهراسة البطاطا لشوربة أخشن.",
     "أضف ملعقة صغيرة ملح وعصير نصف ليمونة. تذوّق وعدّل: عادة تحتاج ليمونًا أكثر مما تتوقع.",
@@ -2548,7 +2604,7 @@
     "Add the garlic, cumin, paprika and chili flakes and stir 1 minute.",
     "Add the grated tomatoes and 1 tsp salt. Simmer 10 minutes until thick enough to hold a spoon track.",
     "Make six wells in the sauce with the back of a spoon and crack an egg into each.",
-    "Cover and cook on low 6 to 8 minutes: whites set, yolks still soft.",
+    "Cover and cook on low until both the whites and yolks are firm. Start checking after 6 minutes.",
     "Scatter chopped parsley over the top.",
     "Put the pan on the table with bread and eat from it."
    ],
@@ -2557,7 +2613,7 @@
     "أضف الثوم والكمون والبابريكا والشطة وحرّك دقيقة.",
     "أضف البندورة المبشورة وملعقة صغيرة ملح. اطهُ ١٠ دقائق حتى تثخن بما يكفي لتبقى فيها أثر الملعقة.",
     "اعمل ست حفر في الصلصة بظهر الملعقة واكسر بيضة في كل حفرة.",
-    "غطِّ واطهُ على نار هادئة ٦ إلى ٨ دقائق: البياض ينضج والصفار يبقى طريًا.",
+    "غطِّ المقلاة واطهُ على نار هادئة حتى يتماسك البياض والصفار. ابدأ التحقق بعد ٦ دقائق.",
     "رشّ البقدونس المفروم على الوجه.",
     "ضع المقلاة على الطاولة مع الخبز وكل منها."
    ]
@@ -2592,7 +2648,7 @@
    "batch"
   ],
   "baseServings": 4,
-  "covers": 2,
+  "covers": 1,
   "prepMin": 25,
   "cookMin": 25,
   "difficulty": "medium",
@@ -2934,7 +2990,11 @@
    "en": "Reheats well covered at 180°C for 12 minutes. Or shred the chicken cold into a salad.",
    "ar": "تُسخن جيدًا مغطاة على ١٨٠° لمدة ١٢ دقيقة. أو فتّت الدجاج باردًا في سلطة."
   },
-  "allergens": []
+  "allergens": [],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 74°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 74°م على الأقل."
+  }
  },
  {
   "id": "kousa_mahshi",
@@ -3050,7 +3110,11 @@
   },
   "allergens": [
    "dairy"
-  ]
+  ],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 71°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 71°م على الأقل."
+  }
  },
  {
   "id": "musabaha",
@@ -3138,7 +3202,7 @@
     "Add cold water a spoon at a time until the sauce is pale, smooth and pourable.",
     "Taste: it should be sharply lemony and a little salty.",
     "Spoon the warm chickpeas into a shallow bowl, pour the sauce over, and drizzle with olive oil.",
-    "Serve with warm bread, sliced tomato, cucumber and raw onion."
+    "Serve with warm bread, sliced tomato and cucumber."
    ],
    "ar": [
     "دفّئ الحمص المصفى في مقلاة مع رشّة ماء والكمون ٥ دقائق. اتركه حبًا كاملًا.",
@@ -3146,7 +3210,7 @@
     "أضف ماءً باردًا ملعقة ملعقة حتى تصبح الصلصة فاتحة وناعمة وسائلة.",
     "تذوّق: يجب أن تكون حامضة بوضوح ومالحة قليلًا.",
     "اسكب الحمص الدافئ في طبق مسطح، اسكب الصلصة فوقه ورشّ زيت الزيتون.",
-    "قدّمه مع خبز دافئ وشرائح بندورة وخيار وبصل."
+    "قدّمها مع خبز دافئ وشرائح بندورة وخيار."
    ]
   },
   "tips": {
@@ -3277,8 +3341,13 @@
   },
   "allergens": [
    "nuts",
-   "dairy"
-  ]
+   "dairy",
+   "gluten"
+  ],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 71°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 71°م على الأقل."
+  }
  },
  {
   "id": "batata_harra_eggs",
@@ -3354,7 +3423,7 @@
     "Cut the potatoes into 2 cm cubes. Boil them in salted water for 8 minutes, then drain and let them steam dry.",
     "Heat the oil in a wide pan and fry the potatoes 10 minutes, turning, until crisp and golden.",
     "Add the crushed garlic, chili flakes and 1 tsp salt, and stir 1 minute.",
-    "Take the potatoes out, then fry the eggs in the same pan.",
+    "Take the potatoes out, then fry the eggs in the same pan until the whites and yolks are firm.",
     "Return the potatoes, add the chopped coriander and a squeeze of lemon, and toss.",
     "Serve in the pan with bread, with the eggs on top."
    ],
@@ -3362,7 +3431,7 @@
     "قطّع البطاطا مكعبات ٢ سم. اسلقها في ماء مملح ٨ دقائق، ثم صفّها واتركها تجف بالبخار.",
     "سخّن الزيت في مقلاة واسعة واقله البطاطا ١٠ دقائق مع التقليب حتى تقرمش وتذهب لونها.",
     "أضف الثوم المدقوق والشطة وملعقة صغيرة ملح وحرّك دقيقة.",
-    "أخرج البطاطا ثم اقله البيض في نفس المقلاة.",
+    "أخرج البطاطا ثم اقلِ البيض في المقلاة نفسها حتى يتماسك البياض والصفار.",
     "أعد البطاطا، أضف الكزبرة المفرومة وعصرة ليمون وقلّب.",
     "قدّمها في المقلاة مع الخبز والبيض فوقها."
    ]
@@ -3509,7 +3578,7 @@
    "batch",
    "one-pot"
   ],
-  "baseServings": 4,
+  "baseServings": 8,
   "covers": 2,
   "prepMin": 20,
   "cookMin": 70,
@@ -3606,7 +3675,11 @@
   },
   "allergens": [
    "dairy"
-  ]
+  ],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 74°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 74°م على الأقل."
+  }
  },
  {
   "id": "veg_machboos",
@@ -3722,8 +3795,8 @@
    "ar": "الكوسا تُضاف أخيرًا وفوق الكل. إذا طُهيت من البداية تذوب في الأرز."
   },
   "leftover": {
-   "en": "Keeps two days. Reheat covered with 2 tbsp water; the vegetables soften but the spice holds.",
-   "ar": "يبقى يومين. سخّنه مغطى مع ملعقتين ماء؛ تلين الخضار وتبقى البهارات."
+   "en": "Reheat only the portion you need with a splash of water, following the rice storage note below.",
+   "ar": "سخّن الحصة التي تحتاجها فقط مع قليل من الماء، واتبع إرشادات حفظ الأرز أدناه."
   },
   "allergens": [
    "dairy"
@@ -3941,12 +4014,16 @@
    "ar": "ازل الرغوة الرمادية في أول خمس دقائق يبقى المرق صافيًا لا عكرًا."
   },
   "leftover": {
-   "en": "Keeps three days and freezes. Cook the vermicelli fresh if you can; it swells and goes soft overnight.",
-   "ar": "تبقى ثلاثة أيام وتُجمد. اطبخ الشعرية طازجة إن أمكن؛ تنتفخ وتلين في الليل."
+   "en": "Divide into shallow containers before chilling. Reheat your portion with a splash of water if the stew has thickened.",
+   "ar": "قسّم الباقي في أوعية ضحلة قبل تبريده. عند تسخين حصتك، أضف قليلًا من الماء إذا ازداد قوام المرق كثافة."
   },
   "allergens": [
    "gluten"
-  ]
+  ],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 74°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 74°م على الأقل."
+  }
  },
  {
   "id": "zaatar_manakish",
@@ -4168,6 +4245,10 @@
   "allergens": [
    "sesame",
    "gluten"
-  ]
+  ],
+  "cookSafety": {
+   "en": "Before serving, check the thickest part with a food thermometer. It should reach at least 71°C.",
+   "ar": "قبل التقديم، افحص الجزء الأسمك بميزان حرارة الطعام. يجب أن تصل حرارته إلى 71°م على الأقل."
+  }
  }
 ]

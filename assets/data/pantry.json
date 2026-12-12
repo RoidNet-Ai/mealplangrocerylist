@@ -395,12 +395,12 @@
   },
   {
    "missing": {
-    "en": "Meat, for a vegetarian version",
-    "ar": "اللحم لنسخة نباتية"
+    "en": "Stretching a meat stew",
+    "ar": "زيادة كمية يخنة اللحم"
    },
    "use": {
-    "en": "Replace half the meat weight with cooked brown lentils or canned chickpeas, and add one extra tbsp olive oil and a pinch of seven spice.",
-    "ar": "استبدل نصف وزن اللحم بعدس بني مطهو أو حمص معلّب، وأضف ملعقة كبيرة زيت زيتون ورشّة سبع بهارات."
+    "en": "In a stew, replace some of the meat with cooked lentils or drained chickpeas. The dish still contains meat. For a meat-free meal, pick a vegetarian recipe instead.",
+    "ar": "في اليخنة، استبدل جزءًا من اللحم بعدس مطبوخ أو حمص مصفّى. تبقى الوجبة محتوية على اللحم. إذا أردت وجبة بلا لحم فاختر وصفة نباتية."
    },
    "for": [
     "lamb_shoulder",

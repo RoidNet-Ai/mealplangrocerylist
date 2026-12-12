@@ -24,9 +24,11 @@ class GroceryPage extends StatelessWidget {
     final staples = pack == null
         ? const []
         : pack.items
-            .where((item) => lines.any((l) => l.ingredientId == item.ingredientId))
-            .toList();
-    final checked = app.checked;
+              .where(
+                (item) => lines.any((l) => l.ingredientId == item.ingredientId),
+              )
+              .toList();
+    final checked = app.checkedFor(plan);
     final picked = lines.where((l) => checked.contains(l.ingredientId)).length;
 
     return Scaffold(
@@ -36,7 +38,7 @@ class GroceryPage extends StatelessWidget {
           IconButton(
             tooltip: s.t('clear'),
             icon: const Icon(Icons.clear_all),
-            onPressed: app.clearChecked,
+            onPressed: () => app.clearChecked(plan),
           ),
         ],
       ),
@@ -44,7 +46,10 @@ class GroceryPage extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
           children: [
-            Text(s.t('grocery_sub'), style: Theme.of(context).textTheme.bodyMedium),
+            Text(
+              s.t('grocery_sub'),
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
             const SizedBox(height: 16),
             if (staples.isNotEmpty) ...[
               _SectionHeader(
@@ -54,7 +59,7 @@ class GroceryPage extends StatelessWidget {
               for (final item in staples)
                 CheckboxListTile(
                   value: checked.contains(item.ingredientId),
-                  onChanged: (_) => app.toggleChecked(item.ingredientId),
+                  onChanged: (_) => app.toggleChecked(plan, item.ingredientId),
                   controlAffinity: ListTileControlAffinity.leading,
                   title: Text(
                     app.repo.ingredient(item.ingredientId).name(s.code),
@@ -68,17 +73,13 @@ class GroceryPage extends StatelessWidget {
               for (final line in entry.value)
                 CheckboxListTile(
                   value: checked.contains(line.ingredientId),
-                  onChanged: (_) => app.toggleChecked(line.ingredientId),
+                  onChanged: (_) => app.toggleChecked(plan, line.ingredientId),
                   controlAffinity: ListTileControlAffinity.leading,
                   title: Text(
                     app.repo.ingredient(line.ingredientId).name(s.code),
                   ),
                   subtitle: Text(
-                    Planner.formatQty(
-                      line.qty,
-                      line.unit,
-                      arabic: s.rtl,
-                    ),
+                    Planner.formatQty(line.qty, line.unit, arabic: s.rtl),
                   ),
                 ),
               const SizedBox(height: 12),
@@ -104,9 +105,7 @@ class GroceryPage extends StatelessWidget {
                       icon: const Icon(Icons.copy_all_outlined),
                       onPressed: () async {
                         await Clipboard.setData(
-                          ClipboardData(
-                            text: _listText(context, plan, lines),
-                          ),
+                          ClipboardData(text: _listText(context, plan, lines)),
                         );
                         if (context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
@@ -122,8 +121,7 @@ class GroceryPage extends StatelessWidget {
                     child: FilledButton.icon(
                       icon: const Icon(Icons.share_outlined),
                       onPressed: () {
-                        final box =
-                            context.findRenderObject() as RenderBox?;
+                        final box = context.findRenderObject() as RenderBox?;
                         SharePlus.instance.share(
                           ShareParams(
                             text: _listText(context, plan, lines),
@@ -146,11 +144,7 @@ class GroceryPage extends StatelessWidget {
     );
   }
 
-  String _listText(
-    BuildContext context,
-    Plan plan,
-    List<GroceryLine> lines,
-  ) {
+  String _listText(BuildContext context, Plan plan, List<GroceryLine> lines) {
     final app = AppScope.of(context);
     final s = app.s;
     final buffer = StringBuffer()

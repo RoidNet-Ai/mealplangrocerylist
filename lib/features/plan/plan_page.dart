@@ -79,11 +79,12 @@ class PlanPage extends StatelessWidget {
                       Expanded(
                         child: OutlinedButton.icon(
                           icon: const Icon(Icons.tune),
-                          onPressed: () => Navigator.of(context).pushReplacement(
-                            MaterialPageRoute(
-                              builder: (_) => const PlanWizardPage(),
-                            ),
-                          ),
+                          onPressed: () => Navigator.of(context)
+                              .pushReplacement(
+                                MaterialPageRoute(
+                                  builder: (_) => const PlanWizardPage(),
+                                ),
+                              ),
                           label: Text(s.t('start_over')),
                         ),
                       ),
@@ -135,7 +136,7 @@ class _PotCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${s.f('serves', ['${slot.servings}'])} · '
+                      '${s.f('serves', ['${slot.servings}'])}, '
                       '${recipe.totalMin} ${s.code == 'ar' ? 'دقيقة' : 'min'}',
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
@@ -175,9 +176,8 @@ class _DayBadge extends StatelessWidget {
       ),
       child: Text(
         '$day',
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: AppTheme.ink,
-            ),
+        style: Theme.of(context).textTheme.titleMedium
+            ?.copyWith(color: AppTheme.ink),
       ),
     );
   }
@@ -199,7 +199,7 @@ class _LeftoverRow extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              '${s.t('leftover_night')} · ${slot.recipe.name(s.code)}',
+              '${slot.dinnerIndex}. ${s.t('leftover_night')}: ${slot.recipe.name(s.code)}',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),

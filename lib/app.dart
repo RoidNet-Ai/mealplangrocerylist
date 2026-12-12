@@ -11,11 +11,10 @@ import 'features/home/home_page.dart';
 /// Holds the loaded content, the saved plan and the user's small preferences.
 class AppState extends ChangeNotifier {
   AppState({required this.storage, required this.repo})
-      : planner = Planner(repo),
-        _lang = storage.language,
-        _favourites = storage.favourites,
-        _checked = storage.checked,
-        _saved = storage.savedPlans;
+    : planner = Planner(repo),
+      _lang = storage.language,
+      _favourites = storage.favourites,
+      _saved = storage.savedPlans;
 
   final Storage storage;
   final ContentRepository repo;
@@ -24,14 +23,15 @@ class AppState extends ChangeNotifier {
   String _lang;
   Plan? _plan;
   late final Set<String> _favourites;
-  Set<String> _checked;
+
   List<Map<String, dynamic>> _saved;
 
   String get lang => _lang;
   S get s => S(_lang);
   Plan? get plan => _plan;
   Set<String> get favourites => _favourites;
-  Set<String> get checked => _checked;
+  Set<String> checkedFor(Plan plan) =>
+      storage.checkedFor(plan.createdAt.toIso8601String());
   List<Map<String, dynamic>> get savedPlans => _saved;
 
   void restore() {
@@ -47,9 +47,7 @@ class AppState extends ChangeNotifier {
 
   Future<void> setPlan(Plan plan) async {
     _plan = plan;
-    _checked = {};
     await storage.setLastPlan(plan.toJson());
-    await storage.setChecked({});
     await storage.savePlan(plan.toJson());
     _saved = storage.savedPlans;
     notifyListeners();
@@ -61,15 +59,15 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> toggleChecked(String id) async {
-    if (!_checked.remove(id)) _checked.add(id);
-    await storage.setChecked(_checked);
+  Future<void> toggleChecked(Plan plan, String id) async {
+    final checked = checkedFor(plan);
+    if (!checked.remove(id)) checked.add(id);
+    await storage.setChecked(plan.createdAt.toIso8601String(), checked);
     notifyListeners();
   }
 
-  Future<void> clearChecked() async {
-    _checked = {};
-    await storage.setChecked({});
+  Future<void> clearChecked(Plan plan) async {
+    await storage.setChecked(plan.createdAt.toIso8601String(), {});
     notifyListeners();
   }
 
@@ -88,7 +86,7 @@ class AppState extends ChangeNotifier {
 
 class AppScope extends InheritedNotifier<AppState> {
   const AppScope({super.key, required AppState state, required super.child})
-      : super(notifier: state);
+    : super(notifier: state);
 
   static AppState of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -133,10 +131,11 @@ class _MealPlanAppState extends State<MealPlanApp> {
             theme: AppTheme.light(),
             darkTheme: AppTheme.dark(),
             themeMode: ThemeMode.system,
-            home: Directionality(
+            builder: (context, child) => Directionality(
               textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
-              child: const DoubleBackToClose(child: HomePage()),
+              child: child!,
             ),
+            home: const DoubleBackToClose(child: HomePage()),
           );
         },
       ),

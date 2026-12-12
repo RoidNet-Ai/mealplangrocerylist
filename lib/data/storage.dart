@@ -25,9 +25,12 @@ class Storage {
   Future<void> setFavourites(Set<String> ids) =>
       _prefs.setStringList(_favKey, ids.toList());
 
-  Set<String> get checked => (_prefs.getStringList(_checkedKey) ?? []).toSet();
-  Future<void> setChecked(Set<String> ids) =>
-      _prefs.setStringList(_checkedKey, ids.toList());
+  Set<String> checkedFor(String planId) =>
+      (_prefs.getStringList('$_checkedKey:$planId') ?? []).toSet();
+
+  Future<void> setChecked(String planId, Set<String> ids) async {
+    await _prefs.setStringList('$_checkedKey:$planId', ids.toList());
+  }
 
   Map<String, dynamic>? get lastPlan {
     final raw = _prefs.getString(_planKey);
@@ -58,8 +61,7 @@ class Storage {
   }
 
   Future<void> deletePlan(String createdAt) async {
-    final list =
-        savedPlans.where((p) => p['createdAt'] != createdAt).toList();
+    final list = savedPlans.where((p) => p['createdAt'] != createdAt).toList();
     await _prefs.setString(_savedKey, jsonEncode(list));
   }
 }

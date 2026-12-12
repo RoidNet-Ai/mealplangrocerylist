@@ -411,8 +411,8 @@
  },
  "stock_cube": {
   "aisle": "pantry",
-  "ar": "مكعب مرق",
-  "en": "stock cube"
+  "ar": "مكعب مرق خضار",
+  "en": "vegetable stock cube"
  },
  "sugar": {
   "aisle": "pantry",

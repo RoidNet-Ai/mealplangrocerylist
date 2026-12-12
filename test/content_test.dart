@@ -11,8 +11,10 @@ void main() {
     expect(repo.recipes.length, greaterThanOrEqualTo(36));
     expect(repo.recipes.where((r) => r.cuisine == 'levantine'), isNotEmpty);
     expect(repo.recipes.where((r) => r.cuisine == 'gulf'), isNotEmpty);
-    expect(repo.recipes.where((r) => r.hasTag('vegetarian')).length,
-        greaterThanOrEqualTo(8));
+    expect(
+      repo.recipes.where((r) => r.hasTag('vegetarian')).length,
+      greaterThanOrEqualTo(8),
+    );
   });
 
   test('every recipe is complete in English and Arabic', () {
@@ -37,9 +39,16 @@ void main() {
   test('every ingredient reference resolves and has a real quantity', () {
     for (final r in repo.recipes) {
       for (final item in r.ingredients) {
-        expect(repo.ingredients.containsKey(item.ingredientId), isTrue,
-            reason: '${r.id} -> ${item.ingredientId}');
-        expect(item.qty, greaterThan(0), reason: '${r.id} -> ${item.ingredientId}');
+        expect(
+          repo.ingredients.containsKey(item.ingredientId),
+          isTrue,
+          reason: '${r.id} -> ${item.ingredientId}',
+        );
+        expect(
+          item.qty,
+          greaterThan(0),
+          reason: '${r.id} -> ${item.ingredientId}',
+        );
       }
     }
   });
@@ -49,8 +58,11 @@ void main() {
     for (final pack in repo.packs) {
       expect(pack.items, isNotEmpty);
       for (final item in pack.items) {
-        expect(repo.ingredients.containsKey(item.ingredientId), isTrue,
-            reason: '${pack.id} -> ${item.ingredientId}');
+        expect(
+          repo.ingredients.containsKey(item.ingredientId),
+          isTrue,
+          reason: '${pack.id} -> ${item.ingredientId}',
+        );
       }
     }
     expect(repo.substitutions.length, greaterThanOrEqualTo(12));

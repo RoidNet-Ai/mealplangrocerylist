@@ -23,31 +23,32 @@ class ContentRepository {
   Recipe? recipe(String id) => _byId[id];
 
   IngredientInfo ingredient(String id) =>
-      ingredients[id] ??
-      IngredientInfo(id: id, en: id, ar: id, aisle: 'other');
+      ingredients[id] ?? IngredientInfo(id: id, en: id, ar: id, aisle: 'other');
 
   List<Substitution> substitutionsFor(String ingredientId) => substitutions
       .where((s) => s.forIngredientIds.contains(ingredientId))
       .toList();
 
   static Future<ContentRepository> load() async {
-    final recipesJson =
-        jsonDecode(await rootBundle.loadString('assets/data/recipes_all.json'))
-            as List<dynamic>;
-    final ingredientsJson =
-        jsonDecode(await rootBundle.loadString('assets/data/ingredients.json'))
-            as Map<String, dynamic>;
-    final pantryJson =
-        jsonDecode(await rootBundle.loadString('assets/data/pantry.json'))
-            as Map<String, dynamic>;
+    final recipesJson = jsonDecode(
+      await rootBundle.loadString('assets/data/recipes_all.json'),
+    ) as List<dynamic>;
+    final ingredientsJson = jsonDecode(
+      await rootBundle.loadString('assets/data/ingredients.json'),
+    ) as Map<String, dynamic>;
+    final pantryJson = jsonDecode(
+      await rootBundle.loadString('assets/data/pantry.json'),
+    ) as Map<String, dynamic>;
 
     return ContentRepository._(
       recipes: recipesJson
           .map((e) => Recipe.fromJson(e as Map<String, dynamic>))
           .toList(growable: false),
       ingredients: ingredientsJson.map(
-        (id, value) =>
-            MapEntry(id, IngredientInfo.fromJson(id, value as Map<String, dynamic>)),
+        (id, value) => MapEntry(
+          id,
+          IngredientInfo.fromJson(id, value as Map<String, dynamic>),
+        ),
       ),
       packs: (pantryJson['packs'] as List<dynamic>)
           .map((e) => PantryPack.fromJson(e as Map<String, dynamic>))

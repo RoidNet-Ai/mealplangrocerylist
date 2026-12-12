@@ -47,9 +47,9 @@ class _PlanWizardPageState extends State<PlanWizardPage> {
       allowLeftovers: _leftovers,
     );
     app.setPlan(plan);
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => PlanPage(plan: plan)),
-    );
+    Navigator.of(
+      context,
+    ).pushReplacement(MaterialPageRoute(builder: (_) => PlanPage(plan: plan)));
   }
 
   @override
@@ -87,48 +87,52 @@ class _PlanWizardPageState extends State<PlanWizardPage> {
     final s = AppScope.of(context).s;
     return switch (_step) {
       0 => _StepperQuestion(
-          title: s.t('step_people'),
-          hint: s.t('step_people_hint'),
-          value: _people,
-          min: 1,
-          max: 8,
-          onChanged: (v) => setState(() => _people = v),
-        ),
+        title: s.t('step_people'),
+        hint: s.t('step_people_hint'),
+        value: _people,
+        min: 1,
+        max: 8,
+        onChanged: (v) => setState(() => _people = v),
+      ),
       1 => _StepperQuestion(
-          title: s.t('step_dinners'),
-          hint: s.t('step_dinners_hint'),
-          value: _dinners,
-          min: 3,
-          max: 7,
-          onChanged: (v) => setState(() => _dinners = v),
-        ),
+        title: s.t('step_dinners'),
+        hint: s.t('step_dinners_hint'),
+        value: _dinners,
+        min: 3,
+        max: 7,
+        onChanged: (v) => setState(() => _dinners = v),
+      ),
       2 => _ChoiceQuestion(
-          title: s.t('step_kitchen'),
-          hint: s.t('step_kitchen_hint'),
-          options: [
-            _Option('levantine', s.t('pack_levantine'), Icons.local_dining_outlined),
-            _Option('gulf', s.t('pack_gulf'), Icons.rice_bowl_outlined),
-            _Option('none', s.t('pack_none'), Icons.shuffle),
-          ],
-          selected: _pack,
-          onSelected: (v) => setState(() => _pack = v),
-        ),
+        title: s.t('step_kitchen'),
+        hint: s.t('step_kitchen_hint'),
+        options: [
+          _Option(
+            'levantine',
+            s.t('pack_levantine'),
+            Icons.local_dining_outlined,
+          ),
+          _Option('gulf', s.t('pack_gulf'), Icons.rice_bowl_outlined),
+          _Option('none', s.t('pack_none'), Icons.shuffle),
+        ],
+        selected: _pack,
+        onSelected: (v) => setState(() => _pack = v),
+      ),
       _ => _DietQuestion(
-          title: s.t('step_diet'),
-          hint: s.t('step_diet_hint'),
-          selected: _diet,
-          onSelected: (v) => setState(() => _diet = v),
-          leftovers: _leftovers,
-          leftoversTitle: s.t('leftovers'),
-          leftoversHint: s.t('leftovers_hint'),
-          onLeftovers: (v) => setState(() => _leftovers = v),
-          options: [
-            _Option('any', s.t('diet_any'), Icons.restaurant_menu),
-            _Option('vegetarian', s.t('diet_vegetarian'), Icons.eco_outlined),
-            _Option('chicken', s.t('diet_chicken'), Icons.set_meal_outlined),
-            _Option('fish', s.t('diet_fish'), Icons.water_outlined),
-          ],
-        ),
+        title: s.t('step_diet'),
+        hint: s.t('step_diet_hint'),
+        selected: _diet,
+        onSelected: (v) => setState(() => _diet = v),
+        leftovers: _leftovers,
+        leftoversTitle: s.t('leftovers'),
+        leftoversHint: s.t('leftovers_hint'),
+        onLeftovers: (v) => setState(() => _leftovers = v),
+        options: [
+          _Option('any', s.t('diet_any'), Icons.restaurant_menu),
+          _Option('vegetarian', s.t('diet_vegetarian'), Icons.eco_outlined),
+          _Option('chicken', s.t('diet_chicken'), Icons.set_meal_outlined),
+          _Option('fish', s.t('diet_fish'), Icons.water_outlined),
+        ],
+      ),
     };
   }
 }

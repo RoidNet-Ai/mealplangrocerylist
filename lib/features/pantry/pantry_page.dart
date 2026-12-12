@@ -17,8 +17,10 @@ class PantryPage extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
           children: [
-            Text(s.t('pantry_sub'),
-                style: Theme.of(context).textTheme.bodyMedium),
+            Text(
+              s.t('pantry_sub'),
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
             const SizedBox(height: 16),
             for (final pack in repo.packs) ...[
               Card(
@@ -27,16 +29,19 @@ class PantryPage extends StatelessWidget {
                       .copyWith(dividerColor: Colors.transparent),
                   child: ExpansionTile(
                     shape: const Border(),
-                    title: Text(pack.name(s.code),
-                        style: Theme.of(context).textTheme.titleMedium),
+                    title: Text(
+                      pack.name(s.code),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
                     subtitle: Text(
                       '${pack.items.length} ${s.code == 'ar' ? 'عنصرًا' : 'items'}',
                     ),
-                    childrenPadding:
-                        const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                    childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                     children: [
-                      Text(pack.intro(s.code),
-                          style: Theme.of(context).textTheme.bodyMedium),
+                      Text(
+                        pack.intro(s.code),
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
                       const SizedBox(height: 12),
                       for (final item in pack.items)
                         Padding(
@@ -53,7 +58,8 @@ class PantryPage extends StatelessWidget {
                                         .bodyMedium,
                                     children: [
                                       TextSpan(
-                                        text: '${repo.ingredient(item.ingredientId).name(s.code)}: ',
+                                        text:
+                                            '${repo.ingredient(item.ingredientId).name(s.code)}: ',
                                         style: const TextStyle(
                                           fontWeight: FontWeight.w600,
                                         ),
@@ -73,8 +79,7 @@ class PantryPage extends StatelessWidget {
               const SizedBox(height: 12),
             ],
             const SizedBox(height: 8),
-            Text(s.t('subs'),
-                style: Theme.of(context).textTheme.titleMedium),
+            Text(s.t('subs'), style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
             for (final sub in repo.substitutions)
               Card(
@@ -89,8 +94,10 @@ class PantryPage extends StatelessWidget {
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
                       const SizedBox(height: 6),
-                      Text(sub.use(s.code),
-                          style: Theme.of(context).textTheme.bodyMedium),
+                      Text(
+                        sub.use(s.code),
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
                     ],
                   ),
                 ),

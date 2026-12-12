@@ -21,16 +21,4 @@ class AppConfig {
   static const String roidnetUrl = 'https://roidnet.com/';
   static const String supportEmail = 'info@roidnet.com';
   static const String developerName = 'RoidNet';
-  static const String whatsappNumber = '+963933025098';
-  static const String contactPhone = '+963 933 025 098';
-
-  static String whatsappUrl(String languageCode) {
-    final isArabic = languageCode == 'ar';
-    final appName = isArabic ? appNameAr : appNameEn;
-    final message = isArabic
-        ? 'السلام عليكم، أنا قادم من تطبيق ($appName) ولدي سؤال.'
-        : 'Hello, I am coming from the ($appName) app and I have a question.';
-    return 'https://wa.me/${whatsappNumber.replaceAll('+', '')}'
-        '?text=${Uri.encodeComponent(message)}';
-  }
 }

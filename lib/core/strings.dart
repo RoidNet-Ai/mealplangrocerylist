@@ -18,7 +18,8 @@ class S {
     'step_people': 'How many people?',
     'step_people_hint': 'Every quantity in the plan scales to this number.',
     'step_dinners': 'How many dinners?',
-    'step_dinners_hint': 'Three to seven nights. Leftover nights count as dinners.',
+    'step_dinners_hint':
+        'Three to seven nights. Leftover nights count as dinners.',
     'step_kitchen': 'Which kitchen?',
     'step_kitchen_hint': 'Pick the pantry you actually cook from. It only decides which recipes come first.',
     'step_diet': 'Anything to leave out?',
@@ -83,14 +84,14 @@ class S {
     'hard': 'Needs patience',
     'scaled': 'Scaled for %1',
     'pantry_title': 'Pantry packs',
-    'pantry_sub': 'What a working kitchen keeps, and what to use when you run out.',
+    'pantry_sub':
+        'What a working kitchen keeps, and what to use when you run out.',
     'missing': 'If you have no %1',
     'for_recipes': 'Used in %1 recipes',
     'settings_title': 'Settings',
     'language': 'Language',
     'disclaimer_title': 'Before you cook',
-    'disclaimer':
-        'This app is a cooking planner. It is not medical, nutritional or dietary advice, and it does not check allergies for you. Recipes are original to this app. Always cook meat, poultry, eggs and fish to safe internal temperatures, and read ingredient labels if anyone at the table has an allergy.',
+    'disclaimer': 'This app is a cooking planner. It is not medical, nutritional or dietary advice, and it does not check allergies for you. Recipes are original to this app. Always cook meat, poultry, eggs and fish to safe internal temperatures, and read ingredient labels if anyone at the table has an allergy.',
     'about': 'About',
     'version': 'Version',
     'rate': 'Rate the app',
@@ -109,7 +110,8 @@ class S {
 
   static const Map<String, String> _ar = {
     'app_name': 'خطة الوجبات',
-    'tagline': 'عشاء الأسبوع كله، سلة تسوق واحدة، وبلا تفكير عند السادسة مساءً.',
+    'tagline':
+        'عشاء الأسبوع كله، سلة تسوق واحدة، وبلا تفكير عند السادسة مساءً.',
     'plan_my_week': 'خطّط أسبوعي',
     'open_last_plan': 'افتح آخر خطة',
     'recipes': 'الوصفات',
@@ -122,9 +124,11 @@ class S {
     'step_dinners': 'كم عشاءً؟',
     'step_dinners_hint': 'من ثلاث إلى سبع ليالٍ. ليالي البواقي تُحسب عشاءً.',
     'step_kitchen': 'أي مطبخ؟',
-    'step_kitchen_hint': 'اختر المؤونة التي تطبخ منها فعلًا. هي فقط تحدد أي الوصفات تأتي أولًا.',
+    'step_kitchen_hint':
+        'اختر المؤونة التي تطبخ منها فعلًا. هي فقط تحدد أي الوصفات تأتي أولًا.',
     'step_diet': 'هل تستثني شيئًا؟',
-    'step_diet_hint': 'هذا يرشّح المكوّن الأساسي. كل خطة تبقى فيها تشكيلة مطابخ وخضار.',
+    'step_diet_hint':
+        'هذا يرشّح المكوّن الأساسي. كل خطة تبقى فيها تشكيلة مطابخ وخضار.',
     'pack_levantine': 'شامي',
     'pack_gulf': 'خليجي',
     'pack_none': 'مشكّل',
@@ -133,7 +137,8 @@ class S {
     'diet_chicken': 'دجاج',
     'diet_fish': 'سمك',
     'leftovers': 'اطبخ مرة وكُل مرتين',
-    'leftovers_hint': 'القدر الكبير يغطي ليلتين. أطفئه إذا أردت عشاءً مختلفًا كل ليلة.',
+    'leftovers_hint':
+        'القدر الكبير يغطي ليلتين. أطفئه إذا أردت عشاءً مختلفًا كل ليلة.',
     'next': 'التالي',
     'back': 'رجوع',
     'build': 'ابنِ أسبوعي',
@@ -156,7 +161,8 @@ class S {
     'copy': 'انسخ القائمة',
     'copied': 'نُسخت القائمة',
     'staple_title': 'افحص مؤونتك أولًا',
-    'staple_hint': 'مؤونة أساسية في مطبخك. أشّر ما لديك حتى لا تشتريه مرة أخرى.',
+    'staple_hint':
+        'مؤونة أساسية في مطبخك. أشّر ما لديك حتى لا تشتريه مرة أخرى.',
     'aisle_produce': 'خضار وفواكه',
     'aisle_meat': 'لحوم وسمك',
     'aisle_dairy': 'ألبان وبيض',
@@ -191,8 +197,7 @@ class S {
     'settings_title': 'الإعدادات',
     'language': 'اللغة',
     'disclaimer_title': 'قبل أن تطبخ',
-    'disclaimer':
-        'هذا التطبيق منظّم طبخ. ليس نصيحة طبية أو غذائية، ولا يفحص الحساسية عنك. الوصفات أصلية لهذا التطبيق. اطهُ اللحم والدجاج والبيض والسمك دائمًا حتى حرارة آمنة، واقرأ مكونات العلب إذا كان لدى أحد على الطاولة حساسية.',
+    'disclaimer': 'هذا التطبيق منظّم طبخ. ليس نصيحة طبية أو غذائية، ولا يفحص الحساسية عنك. الوصفات أصلية لهذا التطبيق. اطهُ اللحم والدجاج والبيض والسمك دائمًا حتى حرارة آمنة، واقرأ مكونات العلب إذا كان لدى أحد على الطاولة حساسية.',
     'about': 'حول',
     'version': 'الإصدار',
     'rate': 'قيّم التطبيق',

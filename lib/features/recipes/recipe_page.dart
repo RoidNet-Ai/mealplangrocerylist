@@ -30,7 +30,7 @@ class _RecipePageState extends State<RecipePage> {
         title: Text(recipe.name(s.code)),
         actions: [
           IconButton(
-            tooltip: s.t('share_app'),
+            tooltip: s.rtl ? 'المفضلة' : 'Favorite',
             icon: Icon(favourite ? Icons.favorite : Icons.favorite_border),
             onPressed: () => app.toggleFavourite(recipe.id),
           ),
@@ -40,8 +40,10 @@ class _RecipePageState extends State<RecipePage> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
           children: [
-            Text(recipe.description(s.code),
-                style: Theme.of(context).textTheme.bodyLarge),
+            Text(
+              recipe.description(s.code),
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
             const SizedBox(height: 12),
             Wrap(
               spacing: 8,
@@ -50,8 +52,7 @@ class _RecipePageState extends State<RecipePage> {
                 Chip(label: Text(s.f('prep', ['${recipe.prepMin}']))),
                 Chip(label: Text(s.f('cook', ['${recipe.cookMin}']))),
                 Chip(label: Text(s.t(recipe.difficulty))),
-                if (recipe.covers > 1)
-                  Chip(label: Text(s.t('leftovers'))),
+                if (recipe.covers > 1) Chip(label: Text(s.t('leftovers'))),
               ],
             ),
             const SizedBox(height: 20),
@@ -61,8 +62,10 @@ class _RecipePageState extends State<RecipePage> {
               onChanged: (value) => setState(() => _servings = value),
             ),
             const SizedBox(height: 20),
-            Text(s.t('ingredients'),
-                style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              s.t('ingredients'),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 8),
             for (final item in recipe.ingredients)
               Padding(
@@ -74,7 +77,7 @@ class _RecipePageState extends State<RecipePage> {
                     Expanded(
                       child: Text(
                         '${app.repo.ingredient(item.ingredientId).name(s.code)}'
-                        ' — ${Planner.formatQty(item.qty * factor, item.unit, arabic: s.rtl)}',
+                        ' · ${Planner.formatQty(item.qty * factor, item.unit, arabic: s.rtl)}',
                       ),
                     ),
                   ],
@@ -82,6 +85,17 @@ class _RecipePageState extends State<RecipePage> {
               ),
             const SizedBox(height: 20),
             Text(s.t('steps'), style: Theme.of(context).textTheme.titleMedium),
+            if (_servings != recipe.baseServings)
+              Text(
+                s.rtl
+                    ? 'المقادير أعلاه معدّلة. أي كميات مذكورة في الطريقة تخص الوصفة الأصلية (${recipe.baseServings} حصص). اضبط كميات المكونات والماء بنسبة الحصص، ولا تضاعف درجات الحرارة أو مدة الطهي.'
+                    : 'The ingredient list above is scaled. Amounts in the method are for the original ${recipe.baseServings} servings. Adjust ingredient and water amounts in proportion, but do not multiply temperatures or cooking times.',
+              ),
+            if (recipe.cookSafety(s.code).isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Text(recipe.cookSafety(s.code)),
+              ),
             const SizedBox(height: 8),
             for (var i = 0; i < recipe.steps(s.code).length; i++)
               Padding(
@@ -109,7 +123,8 @@ class _RecipePageState extends State<RecipePage> {
             const SizedBox(height: 10),
             _NoteCard(
               title: s.t('leftover_note'),
-              body: recipe.leftover(s.code),
+              body:
+                  '${recipe.leftover(s.code)}\n\n${recipe.ingredients.any((i) => i.ingredientId == 'basmati_rice' || i.ingredientId == 'short_rice') ? (s.rtl ? 'برّد الأرز في وعاء ضحل خلال ساعة، واحفظه في الثلاجة وتناوله خلال ٢٤ ساعة، أو جمّده.' : 'Cool rice in a shallow container within an hour. Refrigerate and eat within 24 hours, or freeze it.') : (s.rtl ? 'احفظ الباقي في أوعية ضحلة بالثلاجة خلال ساعتين (ساعة إذا تجاوزت الحرارة ٣٢°م)، وتناوله خلال يومين أو جمّده.' : 'Refrigerate leftovers in shallow containers within two hours (one hour above 32°C). Eat within two days or freeze.')} ${s.rtl ? 'عند التسخين، سخّن الحصة مرة واحدة حتى تبلغ ٧٤°م.' : 'When reheating, heat only the portion you need, once, to 74°C.'}',
               icon: Icons.replay,
             ),
             if (_substitutionsFor(recipe).isNotEmpty) ...[
@@ -117,8 +132,7 @@ class _RecipePageState extends State<RecipePage> {
               _NoteCard(
                 title: s.t('subs'),
                 body: _substitutionsFor(recipe)
-                    .map((sub) =>
-                        '${sub.missing(s.code)}: ${sub.use(s.code)}')
+                    .map((sub) => '${sub.missing(s.code)}: ${sub.use(s.code)}')
                     .join('\n\n'),
                 icon: Icons.swap_horiz,
               ),
@@ -126,7 +140,7 @@ class _RecipePageState extends State<RecipePage> {
             if (recipe.allergens.isNotEmpty) ...[
               const SizedBox(height: 16),
               Text(
-                '${s.t('allergens')}: ${recipe.allergens.join(', ')}',
+                '${s.t('allergens')}: ${recipe.allergens.map((id) => s.rtl ? (const {'dairy': 'حليب', 'gluten': 'غلوتين', 'nuts': 'مكسرات', 'sesame': 'سمسم', 'fish': 'سمك', 'shellfish': 'قشريات', 'eggs': 'بيض', 'soy': 'صويا'}[id] ?? id) : id).join(s.rtl ? '، ' : ', ')}',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
@@ -168,8 +182,10 @@ class _ServingsStepper extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Text('$servings',
-              style: Theme.of(context).textTheme.titleLarge),
+          child: Text(
+            '$servings',
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
         ),
         IconButton.filledTonal(
           icon: const Icon(Icons.add),
@@ -205,8 +221,7 @@ class _NoteCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title,
-                      style: Theme.of(context).textTheme.titleSmall),
+                  Text(title, style: Theme.of(context).textTheme.titleSmall),
                   const SizedBox(height: 4),
                   Text(body, style: Theme.of(context).textTheme.bodyMedium),
                 ],

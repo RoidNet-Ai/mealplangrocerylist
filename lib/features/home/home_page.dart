@@ -30,9 +30,8 @@ class HomePage extends StatelessWidget {
           IconButton(
             tooltip: s.t('settings'),
             icon: const Icon(Icons.settings_outlined),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const SettingsPage()),
-            ),
+            onPressed: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => const SettingsPage())),
           ),
         ],
       ),
@@ -54,27 +53,25 @@ class HomePage extends StatelessWidget {
               icon: Icons.menu_book_outlined,
               title: s.t('recipes'),
               subtitle: '${app.repo.recipes.length}',
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const RecipesPage()),
-              ),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute(builder: (_) => const RecipesPage())),
             ),
             const SizedBox(height: 10),
             _NavTile(
               icon: Icons.kitchen_outlined,
               title: s.t('pantry'),
               subtitle: '${app.repo.substitutions.length}',
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const PantryPage()),
-              ),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute(builder: (_) => const PantryPage())),
             ),
             const SizedBox(height: 10),
             _NavTile(
               icon: Icons.bookmark_border,
               title: s.t('saved_plans'),
               subtitle: '${app.savedPlans.length}',
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const SavedPlansPage()),
-              ),
+              onTap: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (_) => const SavedPlansPage())),
             ),
           ],
         ),
@@ -83,9 +80,8 @@ class HomePage extends StatelessWidget {
   }
 
   void _startPlan(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const PlanWizardPage()),
-    );
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const PlanWizardPage()));
   }
 }
 
@@ -146,9 +142,9 @@ class _LastPlanCard extends StatelessWidget {
     return Card(
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => PlanPage(plan: plan)),
-        ),
+        onTap: () =>
+            Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => PlanPage(plan: plan))),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
@@ -165,10 +161,10 @@ class _LastPlanCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      s.f(
-                        'week_summary',
-                        ['${plan.dinners}', '${plan.people}'],
-                      ),
+                      s.f('week_summary', [
+                        '${plan.dinners}',
+                        '${plan.people}',
+                      ]),
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ],

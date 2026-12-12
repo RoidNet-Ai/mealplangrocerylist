@@ -8,7 +8,7 @@ planned in: a pot that feeds two nights is cooked once and counted twice.
 - 36 original recipes written for this app (26 Levantine, 10 Gulf), 249 steps,
   every one bilingual, beginner-level method, tips and leftover notes.
 - Levantine and Gulf pantry packs, plus 18 substitution cards (no tahini, no
-  sumac, no loomi, no ghee, meat to vegetarian, and more).
+  sumac, no loomi, no ghee, stretching meat stews, and more).
 - Local storage only: no account, no bank or health connection, no network
   calls. Plans, ticks and favourites live in `shared_preferences`.
 - No ads SDK and no Firebase in this build (no AdMob app IDs exist for the
@@ -37,10 +37,18 @@ assets/data/                    recipes_all.json, ingredients.json, pantry.json
 
 ```
 flutter analyze      # 0 issues
-flutter test         # 12 tests: content integrity, planning, scaling, merging
+flutter test         # 13 tests: content integrity, planning, scaling, merging
 ```
 
 Content rules: every recipe is original to this app, quantities are written for
-a base of four servings and scale from there, and no recipe claims health or
+the base serving count printed on each recipe and scale from there, and no recipe claims health or
 nutritional benefits. The in-app disclaimer states the app is not medical,
 nutritional or dietary advice and does not check allergies.
+
+## Food safety sources
+
+- https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures
+- https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling
+- https://www.food.gov.uk/studentfood
+
+Recipe methods were edited for safety and have not been kitchen-tested.
