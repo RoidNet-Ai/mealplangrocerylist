@@ -14,6 +14,7 @@ class PlanWizardPage extends StatefulWidget {
 class _PlanWizardPageState extends State<PlanWizardPage> {
   static const _steps = 4;
 
+  bool _finishing = false;
   int _step = 0;
   int _people = 4;
   int _dinners = 4;
@@ -37,7 +38,9 @@ class _PlanWizardPageState extends State<PlanWizardPage> {
     }
   }
 
-  void _build() {
+  Future<void> _build() async {
+    if (_finishing) return;
+    setState(() => _finishing = true);
     final app = AppScope.of(context);
     final plan = app.planner.buildPlan(
       people: _people,
@@ -46,7 +49,13 @@ class _PlanWizardPageState extends State<PlanWizardPage> {
       diet: _diet,
       allowLeftovers: _leftovers,
     );
-    app.setPlan(plan);
+    final first = !app.storage.completedIntro && app.plan == null;
+    await app.setPlan(plan);
+    if (first) {
+      await app.storage.finishIntro();
+      if (mounted) await app.upgrade.finishOnboarding(context, ar: app.s.rtl);
+    }
+    if (!mounted) return;
     Navigator.of(
       context,
     ).pushReplacement(MaterialPageRoute(builder: (_) => PlanPage(plan: plan)));
@@ -73,7 +82,7 @@ class _PlanWizardPageState extends State<PlanWizardPage> {
               const SizedBox(height: 28),
               Expanded(child: _body(context)),
               FilledButton(
-                onPressed: _next,
+                onPressed: _finishing ? null : _next,
                 child: Text(_step == _steps - 1 ? s.t('build') : s.t('next')),
               ),
             ],

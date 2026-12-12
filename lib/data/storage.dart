@@ -18,6 +18,11 @@ class Storage {
   static Future<Storage> load() async =>
       Storage(await SharedPreferences.getInstance());
 
+  bool get completedIntro => _prefs.getBool('completed_intro') ?? false;
+  Future<void> finishIntro() async {
+    await _prefs.setBool('completed_intro', true);
+  }
+
   String get language => _prefs.getString(_langKey) ?? 'en';
   Future<void> setLanguage(String code) => _prefs.setString(_langKey, code);
 

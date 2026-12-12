@@ -10,20 +10,6 @@ class GroceryPage extends StatelessWidget {
 
   final Plan plan;
 
-  Future<void> _toggle(
-    BuildContext context,
-    AppState app,
-    String id,
-    bool? checked,
-  ) async {
-    await app.toggleChecked(plan, id);
-    if (context.mounted &&
-        checked == true &&
-        app.checkedFor(plan).length == 1) {
-      await app.upgrade.afterFirstValue(context, ar: app.s.rtl);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
@@ -73,8 +59,7 @@ class GroceryPage extends StatelessWidget {
               for (final item in staples)
                 CheckboxListTile(
                   value: checked.contains(item.ingredientId),
-                  onChanged: (checked) =>
-                      _toggle(context, app, item.ingredientId, checked),
+                  onChanged: (_) => app.toggleChecked(plan, item.ingredientId),
                   controlAffinity: ListTileControlAffinity.leading,
                   title: Text(
                     app.repo.ingredient(item.ingredientId).name(s.code),
@@ -88,8 +73,7 @@ class GroceryPage extends StatelessWidget {
               for (final line in entry.value)
                 CheckboxListTile(
                   value: checked.contains(line.ingredientId),
-                  onChanged: (checked) =>
-                      _toggle(context, app, line.ingredientId, checked),
+                  onChanged: (_) => app.toggleChecked(plan, line.ingredientId),
                   controlAffinity: ListTileControlAffinity.leading,
                   title: Text(
                     app.repo.ingredient(line.ingredientId).name(s.code),
