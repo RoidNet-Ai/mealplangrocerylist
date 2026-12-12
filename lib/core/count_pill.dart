@@ -20,7 +20,9 @@ class CountPill extends StatelessWidget {
         vertical: large ? 10 : 6,
       ),
       decoration: BoxDecoration(
-        color: theme.colorScheme.primary.withValues(alpha: 0.12),
+        // Solid, not a tint: on the device a pale pill faded into the card and
+        // the stroke of ١ could still read as a divider.
+        color: theme.colorScheme.primary,
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
@@ -29,7 +31,7 @@ class CountPill extends StatelessWidget {
         style: theme.textTheme.headlineSmall?.copyWith(
           fontSize: large ? 34 : 24,
           fontWeight: FontWeight.w800,
-          color: theme.colorScheme.primary,
+          color: theme.colorScheme.onPrimary,
           height: 1.1,
         ),
       ),
