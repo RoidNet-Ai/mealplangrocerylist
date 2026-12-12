@@ -88,6 +88,7 @@ class S {
     'no_results': 'No recipe matches that.',
     'no_fav':
         'No favorites yet. Open a recipe and tap the heart to keep it here.',
+    'in_plan': 'In this week\'s plan',
     'ingredients': 'Ingredients',
     'steps': 'Method',
     'cook_now': 'Start cooking',
@@ -212,6 +213,7 @@ class S {
     'filter_batch': 'يكفي ليلتين',
     'no_results': 'لا وصفة تطابق ذلك.',
     'no_fav': 'لا مفضلة بعد. افتح وصفة واضغط القلب لتبقى هنا.',
+    'in_plan': 'في خطة هذا الأسبوع',
     'ingredients': 'المقادير',
     'steps': 'الطريقة',
     'cook_now': 'ابدأ الطهي',

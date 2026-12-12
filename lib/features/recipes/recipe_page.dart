@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app.dart';
 import '../../data/models.dart';
 import '../../data/planner.dart';
+import '../plan/plan_page.dart';
 import 'cook_page.dart';
 
 class RecipePage extends StatefulWidget {
@@ -25,6 +26,8 @@ class _RecipePageState extends State<RecipePage> {
     final recipe = widget.recipe;
     final favourite = app.favourites.contains(recipe.id);
     final factor = _servings / recipe.baseServings;
+    final plan = app.plan;
+    final inPlan = plan != null && plan.usedRecipeIds.contains(recipe.id);
 
     return Scaffold(
       appBar: AppBar(
@@ -45,6 +48,56 @@ class _RecipePageState extends State<RecipePage> {
               recipe.description(s.code),
               style: Theme.of(context).textTheme.bodyLarge,
             ),
+            if (inPlan) ...[
+              const SizedBox(height: 12),
+              Material(
+                color: Theme.of(context).colorScheme.secondaryContainer,
+                borderRadius: BorderRadius.circular(14),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(14),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => PlanPage(plan: plan)),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 10,
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.event_available,
+                          size: 18,
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSecondaryContainer,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            s.t('in_plan'),
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSecondaryContainer,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                          ),
+                        ),
+                        Icon(
+                          Icons.chevron_left,
+                          size: 20,
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSecondaryContainer,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
             const SizedBox(height: 12),
             Wrap(
               spacing: 8,
