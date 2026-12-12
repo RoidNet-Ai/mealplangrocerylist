@@ -2,12 +2,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
 import '../../data/models.dart';
+import '../../data/planner.dart';
 
 /// One step per screen, in large type, for standing at the stove.
 class CookPage extends StatefulWidget {
-  const CookPage({super.key, required this.recipe});
+  const CookPage({super.key, required this.recipe, this.servings});
 
   final Recipe recipe;
+  final int? servings;
 
   @override
   State<CookPage> createState() => _CookPageState();
@@ -23,6 +25,56 @@ class _CookPageState extends State<CookPage> {
     super.dispose();
   }
 
+  void _showIngredients(BuildContext context) {
+    final app = AppScope.of(context);
+    final s = app.s;
+    final recipe = widget.recipe;
+    final factor =
+        (widget.servings ?? recipe.baseServings) / recipe.baseServings;
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+          children: [
+            Text(
+              s.t('ingredients'),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 8),
+            for (final item in recipe.ingredients)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        app.repo.ingredient(item.ingredientId).name(s.code),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Text(
+                      s.digits(
+                        Planner.formatQty(
+                          item.qty * factor,
+                          item.unit,
+                          arabic: s.rtl,
+                        ),
+                      ),
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context).s;
@@ -30,7 +82,18 @@ class _CookPageState extends State<CookPage> {
     final last = steps.length - 1;
 
     return Scaffold(
-      appBar: AppBar(title: Text(widget.recipe.name(s.code))),
+      appBar: AppBar(
+        title: Text(widget.recipe.name(s.code)),
+        actions: [
+          // At the stove the method is on screen, but the amounts are not.
+          // One tap brings the scaled list up without leaving the step.
+          IconButton(
+            tooltip: s.t('ingredients'),
+            icon: const Icon(Icons.list_alt),
+            onPressed: () => _showIngredients(context),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Column(
           children: [

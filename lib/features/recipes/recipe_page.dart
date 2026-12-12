@@ -122,7 +122,10 @@ class _RecipePageState extends State<RecipePage> {
               child: FilledButton.icon(
                 icon: const Icon(Icons.local_fire_department_outlined),
                 onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => CookPage(recipe: recipe)),
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        CookPage(recipe: recipe, servings: _servings),
+                  ),
                 ),
                 label: Text(s.t('cook_now')),
               ),
@@ -254,8 +257,12 @@ class _ServingsStepper extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Text(label, style: Theme.of(context).textTheme.titleSmall),
-        const Spacer(),
+        // Expanded, not Spacer: a long label at three-digit servings used to
+        // overflow the row instead of wrapping.
+        Expanded(
+          child: Text(label, style: Theme.of(context).textTheme.titleSmall),
+        ),
+        const SizedBox(width: 8),
         IconButton.filledTonal(
           icon: const Icon(Icons.remove),
           onPressed: servings > 1 ? () => onChanged(servings - 1) : null,
