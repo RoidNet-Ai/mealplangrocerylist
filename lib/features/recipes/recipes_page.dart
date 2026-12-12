@@ -15,7 +15,7 @@ class _RecipesPageState extends State<RecipesPage> {
   String _query = '';
   String _filter = 'all';
 
-  List<Recipe> _filtered(List<Recipe> all) {
+  List<Recipe> _filtered(List<Recipe> all, Set<String> favourites) {
     final query = _query.trim().toLowerCase();
     return all.where((r) {
       final matchesQuery =
@@ -24,6 +24,7 @@ class _RecipesPageState extends State<RecipesPage> {
           r.nameAr.contains(_query.trim()) ||
           r.tags.any((t) => t.contains(query));
       final matchesFilter = switch (_filter) {
+        'fav' => favourites.contains(r.id),
         'quick' => r.totalMin <= 45,
         'veg' => r.hasTag('vegetarian'),
         'batch' => r.covers > 1,
@@ -37,7 +38,7 @@ class _RecipesPageState extends State<RecipesPage> {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final s = app.s;
-    final recipes = _filtered(app.repo.recipes);
+    final recipes = _filtered(app.repo.recipes, app.favourites);
 
     return Scaffold(
       appBar: AppBar(title: Text(s.t('recipes_title'))),
@@ -58,24 +59,24 @@ class _RecipesPageState extends State<RecipesPage> {
                 onChanged: (value) => setState(() => _query = value),
               ),
             ),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
+            Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
                 children: [
                   for (final entry in {
                     'all': s.t('all'),
+                    'fav': s.t('filter_fav'),
                     'quick': s.t('filter_quick'),
                     'veg': s.t('filter_veg'),
                     'batch': s.t('filter_batch'),
                   }.entries)
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 8),
-                      child: FilterChip(
-                        label: Text(entry.value),
-                        selected: _filter == entry.key,
-                        onSelected: (_) => setState(() => _filter = entry.key),
-                      ),
+                    FilterChip(
+                      label: Text(entry.value),
+                      selected: _filter == entry.key,
+                      visualDensity: VisualDensity.compact,
+                      onSelected: (_) => setState(() => _filter = entry.key),
                     ),
                 ],
               ),
@@ -86,7 +87,10 @@ class _RecipesPageState extends State<RecipesPage> {
                   ? Center(
                       child: Padding(
                         padding: const EdgeInsets.all(32),
-                        child: Text(s.t('no_results')),
+                        child: Text(
+                          _filter == 'fav' ? s.t('no_fav') : s.t('no_results'),
+                          textAlign: TextAlign.center,
+                        ),
                       ),
                     )
                   : ListView.separated(
