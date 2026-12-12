@@ -1,0 +1,75 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mealplangrocerylist/app.dart';
+import 'package:mealplangrocerylist/data/repository.dart';
+import 'package:mealplangrocerylist/data/storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Runs on a real Android device: walks the Arabic flow and captures the
+/// screens so a person can look at what the app actually renders.
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('Arabic flow on device', (tester) async {
+    await binding.convertFlutterSurfaceToImage();
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
+    await prefs.setString('lang', 'ar');
+    final storage = await Storage.load();
+    final repo = await ContentRepository.load();
+
+    await tester.pumpWidget(MealPlanApp(storage: storage, repo: repo));
+    await tester.pumpAndSettle();
+
+    Future<void> shot(String name) async {
+      await tester.pumpAndSettle(const Duration(milliseconds: 400));
+      await binding.takeScreenshot(name);
+    }
+
+    await shot('01-home');
+
+    await tester.tap(find.text('خطّط وجبات الأسبوع'));
+    await tester.pumpAndSettle();
+    await shot('02-wizard-people');
+
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(find.text('التالي'));
+      await tester.pumpAndSettle();
+    }
+    await shot('03-wizard-diet');
+
+    await tester.tap(find.text('جهّز خطة الأسبوع'));
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    await shot('04-plan');
+
+    await tester.tap(find.text('قائمة التسوق'));
+    await tester.pumpAndSettle();
+    await shot('05-grocery');
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byType(Card).first);
+    await tester.pumpAndSettle();
+    await shot('06-recipe');
+
+    await tester.tap(find.text('ابدأ الطهي'));
+    await tester.pumpAndSettle();
+    await shot('07-cook');
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.pumpAndSettle();
+    await shot('08-settings');
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('خطط محفوظة'));
+    await tester.pumpAndSettle();
+    await shot('09-saved');
+  });
+}
