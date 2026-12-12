@@ -75,6 +75,18 @@ void main() {
     await tester.tap(find.text('ابدأ الطهي'));
     await tester.pumpAndSettle();
     await shot('07-cook');
+
+    // Jump straight to the last step by tapping its bar, the way a cook
+    // re-reading a step would, and prove the screen follows.
+    final dots = find.byWidgetPredicate(
+      (w) =>
+          w.key is ValueKey<String> &&
+          (w.key as ValueKey<String>).value.startsWith('step-dot-'),
+    );
+    expect(dots.evaluate().length, greaterThan(1));
+    await tester.tap(dots.last);
+    await tester.pumpAndSettle();
+    await shot('07b-cook-last-step');
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tester.tap(find.byType(BackButton));

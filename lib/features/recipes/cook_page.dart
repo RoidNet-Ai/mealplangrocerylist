@@ -47,9 +47,46 @@ class _CookPageState extends State<CookPage> {
                     style: Theme.of(context).textTheme.labelLarge,
                   ),
                   const SizedBox(height: 8),
-                  LinearProgressIndicator(
-                    value: (_index + 1) / steps.length,
-                    minHeight: 4,
+                  // A step you can jump back to. Hands are busy at the stove,
+                  // so re-reading step two must not mean paging back through
+                  // five screens. The bar is the navigation.
+                  Row(
+                    children: [
+                      for (var i = 0; i < steps.length; i++)
+                        Expanded(
+                          child: Semantics(
+                            button: true,
+                            label: s.f('step_counter', [
+                              s.digits(i + 1),
+                              s.digits(steps.length),
+                            ]),
+                            child: GestureDetector(
+                              key: ValueKey('step-dot-$i'),
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () => _pages.jumpToPage(i),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 8,
+                                ),
+                                child: Container(
+                                  height: 6,
+                                  margin: const EdgeInsets.symmetric(
+                                    horizontal: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(3),
+                                    color: i <= _index
+                                        ? Theme.of(context).colorScheme.primary
+                                        : Theme.of(context)
+                                              .colorScheme
+                                              .surfaceContainerHighest,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                 ],
               ),
@@ -59,12 +96,17 @@ class _CookPageState extends State<CookPage> {
                 controller: _pages,
                 itemCount: steps.length,
                 onPageChanged: (i) => setState(() => _index = i),
-                itemBuilder: (context, i) => SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
-                  child: Text(
-                    s.digits(steps[i]),
-                    style: Theme.of(context).textTheme.headlineSmall
-                        ?.copyWith(height: 1.45),
+                // Centred vertically: the line a cook is reading sits where
+                // their eyes rest, not up under the header.
+                itemBuilder: (context, i) => Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
+                    child: Text(
+                      s.digits(steps[i]),
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(height: 1.45),
+                    ),
                   ),
                 ),
               ),
