@@ -1,0 +1,375 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../app.dart';
+import 'plan_page.dart';
+
+/// Four questions, one per screen, then the week.
+class PlanWizardPage extends StatefulWidget {
+  const PlanWizardPage({super.key});
+
+  @override
+  State<PlanWizardPage> createState() => _PlanWizardPageState();
+}
+
+class _PlanWizardPageState extends State<PlanWizardPage> {
+  static const _steps = 4;
+
+  int _step = 0;
+  int _people = 4;
+  int _dinners = 4;
+  String _pack = 'levantine';
+  String _diet = 'any';
+  bool _leftovers = true;
+
+  void _next() {
+    if (_step < _steps - 1) {
+      setState(() => _step++);
+    } else {
+      _build();
+    }
+  }
+
+  void _back() {
+    if (_step == 0) {
+      Navigator.of(context).pop();
+    } else {
+      setState(() => _step--);
+    }
+  }
+
+  void _build() {
+    final app = AppScope.of(context);
+    final plan = app.planner.buildPlan(
+      people: _people,
+      dinners: _dinners,
+      packId: _pack == 'none' ? '' : _pack,
+      diet: _diet,
+      allowLeftovers: _leftovers,
+    );
+    app.setPlan(plan);
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => PlanPage(plan: plan)),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context).s;
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: _back,
+        ),
+        title: Text(s.f('step_counter', ['${_step + 1}', '$_steps'])),
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _ProgressDots(step: _step, total: _steps),
+              const SizedBox(height: 28),
+              Expanded(child: _body(context)),
+              FilledButton(
+                onPressed: _next,
+                child: Text(_step == _steps - 1 ? s.t('build') : s.t('next')),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _body(BuildContext context) {
+    final s = AppScope.of(context).s;
+    return switch (_step) {
+      0 => _StepperQuestion(
+          title: s.t('step_people'),
+          hint: s.t('step_people_hint'),
+          value: _people,
+          min: 1,
+          max: 8,
+          onChanged: (v) => setState(() => _people = v),
+        ),
+      1 => _StepperQuestion(
+          title: s.t('step_dinners'),
+          hint: s.t('step_dinners_hint'),
+          value: _dinners,
+          min: 3,
+          max: 7,
+          onChanged: (v) => setState(() => _dinners = v),
+        ),
+      2 => _ChoiceQuestion(
+          title: s.t('step_kitchen'),
+          hint: s.t('step_kitchen_hint'),
+          options: [
+            _Option('levantine', s.t('pack_levantine'), Icons.local_dining_outlined),
+            _Option('gulf', s.t('pack_gulf'), Icons.rice_bowl_outlined),
+            _Option('none', s.t('pack_none'), Icons.shuffle),
+          ],
+          selected: _pack,
+          onSelected: (v) => setState(() => _pack = v),
+        ),
+      _ => _DietQuestion(
+          title: s.t('step_diet'),
+          hint: s.t('step_diet_hint'),
+          selected: _diet,
+          onSelected: (v) => setState(() => _diet = v),
+          leftovers: _leftovers,
+          leftoversTitle: s.t('leftovers'),
+          leftoversHint: s.t('leftovers_hint'),
+          onLeftovers: (v) => setState(() => _leftovers = v),
+          options: [
+            _Option('any', s.t('diet_any'), Icons.restaurant_menu),
+            _Option('vegetarian', s.t('diet_vegetarian'), Icons.eco_outlined),
+            _Option('chicken', s.t('diet_chicken'), Icons.set_meal_outlined),
+            _Option('fish', s.t('diet_fish'), Icons.water_outlined),
+          ],
+        ),
+    };
+  }
+}
+
+class _ProgressDots extends StatelessWidget {
+  const _ProgressDots({required this.step, required this.total});
+
+  final int step;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      children: [
+        for (var i = 0; i < total; i++)
+          Expanded(
+            child: Container(
+              height: 4,
+              margin: EdgeInsetsDirectional.only(end: i == total - 1 ? 0 : 6),
+              decoration: BoxDecoration(
+                color: i <= step ? scheme.primary : scheme.outlineVariant,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _StepperQuestion extends StatelessWidget {
+  const _StepperQuestion({
+    required this.title,
+    required this.hint,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.onChanged,
+  });
+
+  final String title;
+  final String hint;
+  final int value;
+  final int min;
+  final int max;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: theme.textTheme.headlineMedium),
+        const SizedBox(height: 8),
+        Text(hint, style: theme.textTheme.bodyMedium),
+        const Spacer(),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            _RoundButton(
+              icon: Icons.remove,
+              onPressed: value > min ? () => onChanged(value - 1) : null,
+            ),
+            Text(
+              '$value',
+              style: theme.textTheme.displayMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            _RoundButton(
+              icon: Icons.add,
+              onPressed: value < max ? () => onChanged(value + 1) : null,
+            ),
+          ],
+        ),
+        const Spacer(),
+      ],
+    );
+  }
+}
+
+class _RoundButton extends StatelessWidget {
+  const _RoundButton({required this.icon, this.onPressed});
+
+  final IconData icon;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton.filledTonal(
+      iconSize: 32,
+      padding: const EdgeInsets.all(16),
+      icon: Icon(icon),
+      onPressed: onPressed,
+    );
+  }
+}
+
+class _Option {
+  const _Option(this.id, this.label, this.icon);
+
+  final String id;
+  final String label;
+  final IconData icon;
+}
+
+class _ChoiceQuestion extends StatelessWidget {
+  const _ChoiceQuestion({
+    required this.title,
+    required this.hint,
+    required this.options,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final String title;
+  final String hint;
+  final List<_Option> options;
+  final String selected;
+  final ValueChanged<String> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: theme.textTheme.headlineMedium),
+        const SizedBox(height: 8),
+        Text(hint, style: theme.textTheme.bodyMedium),
+        const SizedBox(height: 20),
+        for (final option in options) ...[
+          _OptionCard(
+            option: option,
+            selected: option.id == selected,
+            onTap: () => onSelected(option.id),
+          ),
+          const SizedBox(height: 10),
+        ],
+      ],
+    );
+  }
+}
+
+class _OptionCard extends StatelessWidget {
+  const _OptionCard({
+    required this.option,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final _Option option;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Material(
+      color: selected ? scheme.primaryContainer : scheme.surfaceContainerLowest,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          child: Row(
+            children: [
+              Icon(option.icon),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  option.label,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              if (selected) Icon(Icons.check_circle, color: scheme.primary),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DietQuestion extends StatelessWidget {
+  const _DietQuestion({
+    required this.title,
+    required this.hint,
+    required this.selected,
+    required this.onSelected,
+    required this.options,
+    required this.leftovers,
+    required this.leftoversTitle,
+    required this.leftoversHint,
+    required this.onLeftovers,
+  });
+
+  final String title;
+  final String hint;
+  final String selected;
+  final ValueChanged<String> onSelected;
+  final List<_Option> options;
+  final bool leftovers;
+  final String leftoversTitle;
+  final String leftoversHint;
+  final ValueChanged<bool> onLeftovers;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ListView(
+      children: [
+        Text(title, style: theme.textTheme.headlineMedium),
+        const SizedBox(height: 8),
+        Text(hint, style: theme.textTheme.bodyMedium),
+        const SizedBox(height: 16),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final option in options)
+              ChoiceChip(
+                label: Text(option.label),
+                avatar: Icon(option.icon, size: 18),
+                selected: option.id == selected,
+                onSelected: (_) => onSelected(option.id),
+              ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: leftovers,
+          onChanged: onLeftovers,
+          title: Text(leftoversTitle),
+          subtitle: Text(leftoversHint),
+        ),
+      ],
+    );
+  }
+}

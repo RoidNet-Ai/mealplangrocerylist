@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Warm kitchen palette: pomegranate red, olive green and paper cream, so the
 /// app reads as food rather than as a finance or exam tool.

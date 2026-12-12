@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'core/strings.dart';
 import 'core/theme.dart';
 import 'data/planner.dart';
 import 'data/repository.dart';
 import 'data/storage.dart';
+import 'core/widgets/double_back_to_close.dart';
 import 'features/home/home_page.dart';
 
 /// Holds the loaded content, the saved plan and the user's small preferences.
@@ -22,7 +23,7 @@ class AppState extends ChangeNotifier {
 
   String _lang;
   Plan? _plan;
-  Set<String> _favourites;
+  late final Set<String> _favourites;
   Set<String> _checked;
   List<Map<String, dynamic>> _saved;
 
@@ -134,7 +135,7 @@ class _MealPlanAppState extends State<MealPlanApp> {
             themeMode: ThemeMode.system,
             home: Directionality(
               textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
-              child: const HomePage(),
+              child: const DoubleBackToClose(child: HomePage()),
             ),
           );
         },

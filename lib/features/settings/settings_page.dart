@@ -1,0 +1,165 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:in_app_review/in_app_review.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../app.dart';
+import '../../core/config/app_config.dart';
+
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final s = app.s;
+
+    return Scaffold(
+      appBar: AppBar(title: Text(s.t('settings_title'))),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+          children: [
+            _Section(title: s.t('language')),
+            Card(
+              child: Column(
+                children: [
+                  RadioGroup<String>(
+                    groupValue: app.lang,
+                    onChanged: (value) => app.setLanguage(value!),
+                    child: const Column(
+                      children: [
+                        RadioListTile<String>(
+                          value: 'en',
+                          title: Text('English'),
+                        ),
+                        RadioListTile<String>(
+                          value: 'ar',
+                          title: Text('العربية'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            _Section(title: s.t('about')),
+            Card(
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.star_outline),
+                    title: Text(s.t('rate')),
+                    onTap: () => InAppReview.instance.openStoreListing(),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.share_outlined),
+                    title: Text(s.t('share_app')),
+                    onTap: () {
+                      final box = context.findRenderObject() as RenderBox?;
+                      SharePlus.instance.share(
+                        ShareParams(
+                          text: '${s.t('share_text')} '
+                              'https://play.google.com/store/apps/details?id=${AppConfig.packageName}',
+                          sharePositionOrigin: box == null
+                              ? null
+                              : box.localToGlobal(Offset.zero) & box.size,
+                        ),
+                      );
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.apps),
+                    title: Text(s.t('more_apps')),
+                    onTap: () => _open(AppConfig.ourAppsUrl),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.chat_outlined),
+                    title: Text(s.t('channel')),
+                    onTap: () => _open(AppConfig.whatsappChannelUrl),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.mail_outline),
+                    title: Text(s.t('contact')),
+                    onTap: () => _open(AppConfig.whatsappUrl(app.lang)),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            _Section(title: s.t('disclaimer_title')),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  s.t('disclaimer'),
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Card(
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.privacy_tip_outlined),
+                    title: Text(s.t('privacy')),
+                    onTap: () => _open(AppConfig.privacyPolicyUrl),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.description_outlined),
+                    title: Text(s.t('terms')),
+                    onTap: () => _open(AppConfig.termsOfUseUrl),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
+            FutureBuilder<PackageInfo>(
+              future: PackageInfo.fromPlatform(),
+              builder: (context, snapshot) {
+                final version = snapshot.hasData
+                    ? '${snapshot.data!.version} (${snapshot.data!.buildNumber})'
+                    : '';
+                return Column(
+                  children: [
+                    Text(
+                      '${s.t('version')} $version',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      s.t('developed'),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _open(String url) async {
+    final uri = Uri.parse(url);
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+}
+
+class _Section extends StatelessWidget {
+  const _Section({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Text(title, style: Theme.of(context).textTheme.titleMedium),
+    );
+  }
+}

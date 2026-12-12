@@ -276,13 +276,13 @@ class Planner {
           final kg = qty / 1000;
           return '${_trim(kg)} ${arabic ? 'كغ' : 'kg'}';
         }
-        return '${_round(qty, 5)} ${arabic ? 'غ' : 'g'}';
+        return '${_trim(_round(qty, 5))} ${arabic ? 'غ' : 'g'}';
       case 'ml':
         if (qty >= 1000) {
           final l = qty / 1000;
           return '${_trim(l)} ${arabic ? 'لتر' : 'L'}';
         }
-        return '${_round(qty, 10)} ${arabic ? 'مل' : 'ml'}';
+        return '${_trim(_round(qty, 10))} ${arabic ? 'مل' : 'ml'}';
       case 'piece':
         return '${qty.ceil()} ${arabic ? 'حبة' : qty.ceil() == 1 ? 'piece' : 'pieces'}';
       case 'clove':

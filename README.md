@@ -1,17 +1,46 @@
-# mealplangrocerylist
+# Meal Planner & Grocery List (`com.roidnet.mealplan.grocerylist`)
 
-A new Flutter project.
+Pick how many people and how many nights, choose your pantry, and get the
+week's dinners plus one grocery list scaled to your table. Leftover nights are
+planned in: a pot that feeds two nights is cooked once and counted twice.
 
-## Getting Started
+- Flutter, Material 3, EN + AR with full RTL.
+- 36 original recipes written for this app (26 Levantine, 10 Gulf), 249 steps,
+  every one bilingual, beginner-level method, tips and leftover notes.
+- Levantine and Gulf pantry packs, plus 18 substitution cards (no tahini, no
+  sumac, no loomi, no ghee, meat to vegetarian, and more).
+- Local storage only: no account, no bank or health connection, no network
+  calls. Plans, ticks and favourites live in `shared_preferences`.
+- No ads SDK and no Firebase in this build (no AdMob app IDs exist for the
+  package yet; shipping test IDs in a release path is not allowed).
 
-This project is a starting point for a Flutter application.
+## Structure
 
-A few resources to get you started if this is your first Flutter project:
+```
+lib/
+  core/config/app_config.dart   identity, links, support
+  core/strings.dart             every UI string, EN + AR
+  core/theme.dart               warm kitchen palette, light and dark
+  data/models.dart              recipe, ingredient, pantry pack, substitution
+  data/repository.dart          loads assets/data once
+  data/planner.dart             plan builder, scaling, grocery aggregation
+  data/storage.dart             local persistence
+  features/home                 home, saved plans
+  features/plan                 wizard, week plan, grocery list
+  features/recipes              library and recipe detail
+  features/pantry               pantry packs and substitution cards
+  features/settings             language, links, disclaimer
+assets/data/                    recipes_all.json, ingredients.json, pantry.json
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Gates
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+flutter analyze      # 0 issues
+flutter test         # 12 tests: content integrity, planning, scaling, merging
+```
+
+Content rules: every recipe is original to this app, quantities are written for
+a base of four servings and scale from there, and no recipe claims health or
+nutritional benefits. The in-app disclaimer states the app is not medical,
+nutritional or dietary advice and does not check allergies.
