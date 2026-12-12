@@ -52,6 +52,25 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// A competitor's reviewers ask to fix a typo in an item they added without
+  /// deleting and retyping it. Renaming keeps the tick and the recents entry.
+  Future<void> renameExtra(Plan plan, String from, String to) async {
+    final clean = to.trim();
+    if (clean.isEmpty || clean == from) return;
+    final id = plan.createdAt.toIso8601String();
+    final next = extrasFor(plan)
+      ..remove(from)
+      ..add(clean);
+    await storage.setExtras(id, next);
+    final checked = checkedFor(plan);
+    if (checked.remove('extra:$from')) {
+      checked.add('extra:$clean');
+      await storage.setChecked(id, checked);
+    }
+    await storage.rememberItem(clean);
+    notifyListeners();
+  }
+
   Future<void> removeExtra(Plan plan, String text) async {
     final next = extrasFor(plan)..remove(text);
     await storage.setExtras(plan.createdAt.toIso8601String(), next);

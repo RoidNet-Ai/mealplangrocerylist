@@ -153,10 +153,22 @@ class _GroceryPageState extends State<GroceryPage> {
                   onChanged: (_) => app.toggleChecked(plan, 'extra:$item'),
                   controlAffinity: ListTileControlAffinity.leading,
                   title: Text(item),
-                  secondary: IconButton(
-                    tooltip: s.t('remove'),
-                    icon: const Icon(Icons.close, size: 18),
-                    onPressed: () => app.removeExtra(plan, item),
+                  secondary: PopupMenuButton<String>(
+                    tooltip: s.t('my_extras'),
+                    icon: const Icon(Icons.more_vert, size: 18),
+                    onSelected: (choice) => choice == 'rename'
+                        ? renameExtra(context, app, plan, item)
+                        : app.removeExtra(plan, item),
+                    itemBuilder: (ctx) => [
+                      PopupMenuItem(
+                        value: 'rename',
+                        child: Text(s.t('rename')),
+                      ),
+                      PopupMenuItem(
+                        value: 'remove',
+                        child: Text(s.t('remove')),
+                      ),
+                    ],
                   ),
                 ),
             ],
@@ -280,6 +292,47 @@ class _GroceryPageState extends State<GroceryPage> {
     );
     if (text == null || text.isEmpty) return;
     await app.addExtra(plan, text);
+  }
+
+  /// Rename one of your own items in place. Reviewers of a rival list app ask
+  /// for exactly this: fix a typo without deleting the item and retyping it.
+  Future<void> renameExtra(
+    BuildContext context,
+    AppState app,
+    Plan plan,
+    String from,
+  ) async {
+    final s = app.s;
+    var typed = from;
+    final text = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(s.t('rename')),
+        content: TextField(
+          autofocus: true,
+          maxLength: 60,
+          controller: TextEditingController(text: from)
+            ..selection = TextSelection(
+              baseOffset: 0,
+              extentOffset: from.length,
+            ),
+          onChanged: (v) => typed = v,
+          decoration: InputDecoration(labelText: s.t('my_extras')),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(s.t('cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(typed.trim()),
+            child: Text(s.t('save')),
+          ),
+        ],
+      ),
+    );
+    if (text == null || text.isEmpty || text == from) return;
+    await app.renameExtra(plan, from, text);
   }
 
   String _listText(BuildContext context, Plan plan, List<GroceryLine> lines) {
