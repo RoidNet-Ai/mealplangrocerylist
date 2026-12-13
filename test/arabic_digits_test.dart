@@ -120,20 +120,35 @@ void main() {
       await tester.pumpAndSettle();
       checkScreen(tab);
     }
-    // The recipe and cook screens are where amounts and durations live.
+    // The recipe and cook screens are where amounts and durations live. The
+    // recipe screen is a lazy list, so its lower half does not exist until it
+    // is scrolled: the cook-safety line lives down there, and a check of the
+    // first screenful would never have seen it. Both halves are checked, and
+    // a screen that cannot be reached fails here instead of passing quietly.
     await tester.tap(find.text('الوصفات').first);
     await tester.pumpAndSettle();
-    final recipe = find.textContaining('مقلوبة').first;
-    if (recipe.evaluate().isNotEmpty) {
-      await tester.tap(recipe);
-      await tester.pumpAndSettle();
-      checkScreen('recipe');
-      final start = find.text('ابدأ الطهي');
-      if (start.evaluate().isNotEmpty) {
-        await tester.tap(start);
-        await tester.pumpAndSettle();
-        checkScreen('cook');
-      }
-    }
+    final recipe = find.textContaining('مقلوبة');
+    expect(
+      recipe,
+      findsWidgets,
+      reason: 'the recipes screen did not list مقلوبة, so nothing was checked',
+    );
+    await tester.tap(recipe.first);
+    await tester.pumpAndSettle();
+    checkScreen('recipe');
+    final start = find.text('ابدأ الطهي');
+    expect(
+      start,
+      findsOneWidget,
+      reason: 'the recipe screen lost its cook button',
+    );
+    await tester.tap(start);
+    await tester.pumpAndSettle();
+    checkScreen('cook');
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView).first, const Offset(0, -900));
+    await tester.pumpAndSettle();
+    checkScreen('recipe, scrolled to the cook-safety line');
   });
 }

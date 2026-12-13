@@ -30,6 +30,44 @@ void main() {
     );
   });
 
+
+  // The class of bug this guards: a string that arrives from an asset and is
+  // rendered raw never passes through the digit converter, so it shows Latin
+  // digits in an Arabic sentence. The widget that renders the cook-safety line
+  // does convert, but the data must not depend on every future caller
+  // remembering to.
+  test('no Arabic string in a content file carries a Latin digit', () {
+    final latinDigit = RegExp(r'[0-9]');
+    final arabicLetter = RegExp(r'[\u0621-\u064A]');
+    final offenders = <String>[];
+    void walk(Object? node, String path) {
+      if (node is Map) {
+        node.forEach((k, v) => walk(v, '$path/$k'));
+      } else if (node is List) {
+        for (var i = 0; i < node.length; i++) {
+          walk(node[i], '$path[$i]');
+        }
+      } else if (node is String &&
+          latinDigit.hasMatch(node) &&
+          arabicLetter.hasMatch(node)) {
+        offenders.add('$path: ${node.length > 60 ? node.substring(0, 60) : node}');
+      }
+    }
+
+    for (final file in Directory(
+      'assets/data',
+    ).listSync().whereType<File>().where((f) => f.path.endsWith('.json'))) {
+      walk(jsonDecode(file.readAsStringSync()), file.path);
+    }
+    expect(
+      offenders,
+      isEmpty,
+      reason:
+          'Arabic content must carry Arabic-Indic digits:\n'
+          '${offenders.join('\n')}',
+    );
+  });
+
   test('the content actually parses and keeps its Arabic steps', () {
     final raw = File('assets/data/recipes_all.json').readAsStringSync();
     final recipes = jsonDecode(raw) as List;
