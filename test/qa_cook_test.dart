@@ -13,7 +13,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   for (final width in [375.0, 411.0]) {
     testWidgets('qa cook shot $width', (tester) async {
-      if (Platform.environment['QA_SHOTS'] != '1') return;
+      if (Platform.environment['QA_SHOTS'] != '1') {
+        // A green here would be a lie: the frames are taken on the emulator step.
+        markTestSkipped(
+          'needs QA_SHOTS=1; the emulator step takes these frames',
+        );
+        return;
+      }
       // Render at 2x so the frame can be read at full size by eye.
       tester.view.physicalSize = Size(width * 2, 812 * 2);
       tester.view.devicePixelRatio = 2;
