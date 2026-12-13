@@ -87,5 +87,14 @@ void main() {
     nav.push(MaterialPageRoute(builder: (_) => PlanPage(plan: plan)));
     await tester.pumpAndSettle();
     await shot('/downloads/plan-kitchen-short.png');
+
+    // The same week with one night skipped: the summary has to count what is
+    // cooked, not what was planned.
+    final skipped = plan.skipPot(plan.cookingSlots.first.dinnerIndex);
+    nav.pushReplacement(
+      MaterialPageRoute(builder: (_) => PlanPage(plan: skipped)),
+    );
+    await tester.pumpAndSettle();
+    await shot('/downloads/plan-one-skipped.png');
   });
 }

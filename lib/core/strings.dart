@@ -60,6 +60,7 @@ class S {
     'kitchen_short':
         '%1 of %2 pots come from the %3 kitchen. The rest are from other kitchens, because it has no more dishes that fit a week.',
     'week_summary': '%1 dinners for %2 people',
+    'week_summary_skipped': '%1 dinners for %2 people, and no cooking on %3',
     'cook_night': 'Cook',
     'leftover_night': 'Leftovers',
     'serves': 'Serves %1 people',
@@ -220,6 +221,9 @@ class S {
     'kitchen_short':
         '%1 من %2 أطباق من مطبخ «%3»، والباقي من مطابخ أخرى لأن هذا المطبخ لا يحمل أطباقًا تكفي أسبوعًا.',
     'week_summary': 'الوجبات: %1، عدد الأشخاص: %2',
+    'week_summary_skipped': '%1 وجبات لـ %2 أشخاص، وبلا طبخ في %3',
+    'night_one': 'ليلة واحدة',
+    'night_two': 'ليلتين',
     'cook_night': 'اطبخ',
     'leftover_night': 'بواقي',
     'serves': 'يكفي %1 أشخاص',
@@ -356,6 +360,26 @@ class S {
   String basketLine(int n) => rtl
       ? '${arCount(n, one: 'صنف واحد', two: 'صنفان', few: 'أصناف', many: 'صنفًا')} للتسوق'
       : '$n ${n == 1 ? 'item' : 'items'} to buy';
+
+  /// The summary above the week. It counts dinners that are actually cooked:
+  /// a night the person skipped says so, instead of the line claiming five
+  /// dinners while one card says there is no cooking.
+  String weekSummaryLine(int planned, int people, int skipped) {
+    if (skipped <= 0) return weekSummary(planned, people);
+    final cooked = planned - skipped;
+    final nights = rtl
+        ? arCount(
+            skipped,
+            one: t('night_one'),
+            two: t('night_two'),
+            few: 'ليالٍ',
+            many: 'ليلة',
+          )
+        : skipped == 1
+        ? 'one night'
+        : '$skipped nights';
+    return f('week_summary_skipped', ['$cooked', '$people', nights]);
+  }
 
   String weekSummary(int meals, int people) {
     if (!rtl) return f('week_summary', ['$meals', '$people']);

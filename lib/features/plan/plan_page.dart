@@ -122,7 +122,15 @@ class PlanPage extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
                 children: [
                   Text(
-                    s.weekSummary(plan.dinners, plan.people),
+                    // Skips are counted in the line, not left to be noticed on
+                    // the cards: a summary that says five dinners while one
+                    // card says there is no cooking is the app arguing with
+                    // itself.
+                    s.weekSummaryLine(
+                      plan.dinners,
+                      plan.people,
+                      plan.skipped.length,
+                    ),
                     // Two numbers in one line, starting with a numeral: the
                     // direction has to be stated or the pair can swap.
                     textDirection: s.rtl
@@ -207,9 +215,13 @@ class PlanPage extends StatelessWidget {
 /// The line about a kitchen that could not fill the week, or null when it did.
 String? _kitchenShortfall(Plan plan, S s) {
   if (plan.packId.isEmpty) return null;
-  final pots = plan.cookingSlots.length;
-  final fromKitchen =
-      plan.cookingSlots.where((slot) => slot.recipe.cuisine == plan.packId).length;
+  // Pots that are still being cooked: the same set the summary counts, so the
+  // two lines above the week cannot disagree after a night is skipped.
+  final pots = plan.activeCookingSlots.length;
+  final fromKitchen = plan.activeCookingSlots
+      .where((slot) => slot.recipe.cuisine == plan.packId)
+      .length;
+  if (pots == 0) return null;
   if (fromKitchen >= pots) return null;
   return s.f('kitchen_short', [
     s.digits(fromKitchen),
