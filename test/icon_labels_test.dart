@@ -207,5 +207,18 @@ void main() {
         checkIcons('cook');
       }
     }
+
+    // The screens the first pass did not visit.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(MealPlanApp(storage: storage, repo: repo));
+    await tester.pumpAndSettle();
+    for (final tab in ['الإعدادات', 'القائمة']) {
+      final target = find.text(tab);
+      if (target.evaluate().isEmpty) continue;
+      await tester.tap(target.first);
+      await tester.pumpAndSettle();
+      checkIcons(tab);
+    }
   });
 }
