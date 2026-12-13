@@ -104,8 +104,19 @@ class _RecipePageState extends State<RecipePage> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                Chip(label: Text(s.f('prep', ['${recipe.prepMin}']))),
-                Chip(label: Text(s.f('cook', ['${recipe.cookMin}']))),
+                // The minutes carry their noun, and the noun agrees with the
+                // number: دقيقتان for two, ٤ دقائق for four, ٤٠ دقيقة for
+                // forty. A bare د read as a letter.
+                Chip(
+                  label: Text(
+                    '${s.t('prep_label')} ${s.minutes(recipe.prepMin)}',
+                  ),
+                ),
+                Chip(
+                  label: Text(
+                    '${s.t('cook_label')} ${s.minutes(recipe.cookMin)}',
+                  ),
+                ),
                 Chip(label: Text(s.t(recipe.difficulty))),
                 if (recipe.covers > 1) Chip(label: Text(s.t('leftovers'))),
               ],

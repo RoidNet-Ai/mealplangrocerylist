@@ -23,12 +23,14 @@ void main() {
   test('a full stop survives the digit converter', () {
     expect(s.digits('تم.'), 'تم.');
     expect(s.digits('اخلط ٤ دقائق. ثم اتركه.'), 'اخلط ٤ دقائق. ثم اتركه.');
-    expect(s.digits('٤.٥'), '٤.٥',
-        reason: 'the converter must not touch a dot at all');
+    expect(
+      s.digits('٤.٥'),
+      '٤.٥',
+      reason: 'the converter must not touch a dot at all',
+    );
   });
 
-  test('no Arabic string in the tables turns a full stop into a separator',
-      () {
+  test('no Arabic string in the tables turns a full stop into a separator', () {
     final offenders = <String>[];
     S.all('ar').forEach((key, value) {
       if (value.contains('\u066B')) offenders.add('$key: $value');

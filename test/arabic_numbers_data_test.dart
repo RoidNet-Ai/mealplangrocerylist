@@ -30,7 +30,6 @@ void main() {
     );
   });
 
-
   // The class of bug this guards: a string that arrives from an asset and is
   // rendered raw never passes through the digit converter, so it shows Latin
   // digits in an Arabic sentence. The widget that renders the cook-safety line
@@ -50,7 +49,9 @@ void main() {
       } else if (node is String &&
           latinDigit.hasMatch(node) &&
           arabicLetter.hasMatch(node)) {
-        offenders.add('$path: ${node.length > 60 ? node.substring(0, 60) : node}');
+        offenders.add(
+          '$path: ${node.length > 60 ? node.substring(0, 60) : node}',
+        );
       }
     }
 

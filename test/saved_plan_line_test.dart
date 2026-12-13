@@ -20,8 +20,7 @@ void main() {
     expect(s.basketLine(26), '٢٦ صنفًا للتسوق');
   });
 
-  testWidgets('a saved plan card shows the size of its basket',
-      (tester) async {
+  testWidgets('a saved plan card shows the size of its basket', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);

@@ -41,19 +41,24 @@ void main() {
   });
 
   test('a timer label agrees with its number', () {
-    String label(String step) =>
-        stepDurations(step, arabic: true).first.label;
+    String label(String step) => stepDurations(step, arabic: true).first.label;
     expect(label('اتركه ٤ دقائق'), '٤ دقائق');
     expect(label('اتركه ٢٠ دقيقة'), '٢٠ دقيقة');
     expect(label('اتركه ١ دقيقة'), 'دقيقة واحدة');
   });
 
   test('a pinch count agrees too', () {
-    expect(arCount(2, one: 'رشّة واحدة', two: 'رشّتان', few: 'رشّات', many: 'رشّة'),
-        'رشّتان');
-    expect(arCount(3, one: 'رشّة واحدة', two: 'رشّتان', few: 'رشّات', many: 'رشّة'),
-        '٣ رشّات');
-    expect(arCount(12, one: 'رشّة واحدة', two: 'رشّتان', few: 'رشّات', many: 'رشّة'),
-        '١٢ رشّة');
+    expect(
+      arCount(2, one: 'رشّة واحدة', two: 'رشّتان', few: 'رشّات', many: 'رشّة'),
+      'رشّتان',
+    );
+    expect(
+      arCount(3, one: 'رشّة واحدة', two: 'رشّتان', few: 'رشّات', many: 'رشّة'),
+      '٣ رشّات',
+    );
+    expect(
+      arCount(12, one: 'رشّة واحدة', two: 'رشّتان', few: 'رشّات', many: 'رشّة'),
+      '١٢ رشّة',
+    );
   });
 }
