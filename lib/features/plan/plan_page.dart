@@ -263,16 +263,23 @@ class _PotCard extends StatelessWidget {
                     // a separator reads as a digit in Arabic.
                     Row(
                       children: [
-                        Text(
-                          s.f('serves', ['${slot.servings}']),
-                          style: Theme.of(context).textTheme.bodySmall,
+                        // Both lines are text that grows with the language, so
+                        // neither may claim the whole row: "يكفي ٣ أشخاص" is
+                        // wider than "Serves 3" and overflowed at 320 wide.
+                        Flexible(
+                          child: Text(
+                            s.f('serves', ['${slot.servings}']),
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
                         ),
                         // Space only, no mark: a dot between two numbers is
                         // read as an Arabic-Indic zero, and a bar as a one.
                         const SizedBox(width: 12),
-                        Text(
-                          s.minutes(recipe.totalMin),
-                          style: Theme.of(context).textTheme.bodySmall,
+                        Flexible(
+                          child: Text(
+                            s.minutes(recipe.totalMin),
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
                         ),
                       ],
                     ),

@@ -113,6 +113,8 @@ void main() {
     expect(fromLevantine, pots);
   });
 
+  kitchenExamples();
+
   test('every kitchen id the wizard offers exists as a cuisine or is mixed', () {
     final cuisines = repo.recipes.map((r) => r.cuisine).toSet();
     final data = jsonDecode(
@@ -121,6 +123,47 @@ void main() {
     expect(data, isNotEmpty);
     for (final id in cuisines) {
       expect(id, isNotEmpty);
+    }
+  });
+}
+
+/// The kitchen cards name two dishes each, and those dishes have to be real
+/// dishes in that kitchen. A card promising masgouf for the Iraqi kitchen is a
+/// claim about the library, not decoration.
+void kitchenExamples() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late ContentRepository repo;
+  setUpAll(() async => repo = await ContentRepository.load());
+
+  test('each kitchen card names dishes that are in that kitchen', () async {
+    for (final cuisine in repo.recipes.map((r) => r.cuisine).toSet()) {
+      for (final code in kLocales) {
+        final s = S(code);
+        final examples = s.t('pack_${cuisine}_eg');
+        expect(examples, isNot('pack_${cuisine}_eg'),
+            reason: 'no examples for $cuisine in $code');
+        final names = repo.recipes
+            .where((r) => r.cuisine == cuisine)
+            .map((r) => r.name(code))
+            .toList();
+        // Each half of "X and Y" must be a dish from this kitchen.
+        final parts = examples
+            // Arabic joins with a prefix و that carries no space after it.
+            .split(RegExp(r'\s+و\s*|\s+and\s+'))
+            .map((p) => p.trim())
+            .where((p) => p.isNotEmpty);
+        expect(parts.length, 2, reason: '$cuisine examples are not two dishes');
+        for (final part in parts) {
+          // The card names a dish the way a person would, so the library has
+          // to hold a dish whose name starts with it: "كبسة" for "كبسة دجاج".
+          expect(
+            names.any((n) => n.toLowerCase().contains(part.toLowerCase())),
+            isTrue,
+            reason: '$cuisine card promises "$part", which is not a dish '
+                'in that kitchen',
+          );
+        }
+      }
     }
   });
 }

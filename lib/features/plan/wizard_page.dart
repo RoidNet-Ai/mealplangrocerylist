@@ -124,7 +124,7 @@ class _PlanWizardPageState extends State<PlanWizardPage> {
         // A test holds this list to the cuisines in the data.
         options: [
           for (final (id, icon) in _kitchens)
-            _Option(id, s.t('pack_$id'), icon),
+            _Option(id, s.t('pack_$id'), icon, s.t('pack_${id}_eg')),
         ],
         selected: _pack,
         onSelected: (v) => setState(() => _pack = v),
@@ -264,11 +264,16 @@ class _RoundButton extends StatelessWidget {
 }
 
 class _Option {
-  const _Option(this.id, this.label, this.icon);
+  const _Option(this.id, this.label, this.icon, [this.examples]);
 
   final String id;
   final String label;
   final IconData icon;
+
+  /// Two dishes from this kitchen, so a person knows what they are choosing
+  /// before they open it. A cuisine name alone says nothing to someone who has
+  /// never cooked it.
+  final String? examples;
 }
 
 class _ChoiceQuestion extends StatelessWidget {
@@ -345,9 +350,20 @@ class _OptionCard extends StatelessWidget {
               Icon(option.icon),
               const SizedBox(width: 12),
               Expanded(
-                child: Text(
-                  option.label,
-                  style: Theme.of(context).textTheme.titleMedium,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      option.label,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    if (option.examples != null)
+                      Text(
+                        option.examples!,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                  ],
                 ),
               ),
               if (selected) Icon(Icons.check_circle, color: scheme.primary),
