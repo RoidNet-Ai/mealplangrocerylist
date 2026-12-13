@@ -13,6 +13,13 @@ void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('Arabic flow on device', (tester) async {
+    // How this walk addresses things: by what they say. Every row it taps is
+    // named - the kibbeh recipe, the settings icon, the step bars by their own
+    // keys - so a reordered list cannot quietly move the walk onto another row.
+    // The two places that still use a bare position (the first plan card, the
+    // search field) are screens where the frame only needs one of something and
+    // nothing on them reorders; keep it that way rather than letting the habit
+    // spread to the grocery list, which does reorder as things are ticked.
     await binding.convertFlutterSurfaceToImage();
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
