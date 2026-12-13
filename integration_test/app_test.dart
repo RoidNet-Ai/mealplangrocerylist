@@ -179,56 +179,51 @@ void main() {
     await tester.pumpAndSettle();
     await shot('07b-cook-last-step');
 
-    // The step that carries ١٫٥ has to be seen whole on a real screen, and
-    // the plan changes from day to day, so the walk does not assume which meal
-    // holds it. It goes back to the plan, opens each meal in turn, walks that
-    // meal's steps, and keeps the first step body that carries the separator.
-    // The finder is the step body itself (the 30pt line), never any text on
-    // the screen, because the next-step line quotes the following step and
-    // would match on its own. If the text is taller than the space the screen
-    // gives it, the step scrolls, so the bottom is dragged into view and kept
-    // as its own frame rather than trusted to fit.
+    // The step that carries ١٫٥ has to be seen whole on a real screen. The
+    // week's plan is generated, so it cannot be relied on to hold that step on
+    // any given day; the recipe library can. The walk goes home, opens the
+    // recipes, searches for the dish by name, and walks its steps to the one
+    // that carries the separator. The finder is the step body itself (the 30pt
+    // line), never any text on the screen, because the next-step line quotes
+    // the following step and would match on its own. If the text is taller
+    // than the space the screen gives it, the step scrolls, so the bottom is
+    // dragged into view and kept as its own frame rather than trusted to fit.
     final stepBodyWithDecimal = find.byWidgetPredicate(
       (w) =>
-          w is Text &&
-          w.style?.fontSize == 30 &&
-          (w.data ?? '').contains('٫'),
+          w is Text && w.style?.fontSize == 30 && (w.data ?? '').contains('٫'),
     );
-    Future<bool> openMealAndFindDecimal(int card) async {
-      await tester.tap(find.byType(Card).at(card));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('ابدأ الطهي'));
-      await tester.pumpAndSettle();
-      final bars = find.byWidgetPredicate(
-        (w) =>
-            w.key is ValueKey<String> &&
-            (w.key as ValueKey<String>).value.startsWith('step-dot-'),
-      );
-      for (var i = 0; i < bars.evaluate().length; i++) {
-        if (stepBodyWithDecimal.evaluate().isNotEmpty) return true;
-        await tester.tap(bars.at(i));
-        await tester.pumpAndSettle();
-      }
-      return stepBodyWithDecimal.evaluate().isNotEmpty;
-    }
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
 
-    // Back to the plan from the cook screen we are on.
-    await tester.tap(find.byType(BackButton));
+    await tester.ensureVisible(find.text('الوصفات'));
+    await tester.tap(find.text('الوصفات'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(BackButton));
+    await tester.enterText(find.byType(TextField).first, 'كبة');
     await tester.pumpAndSettle();
-    final meals = find.byType(Card).evaluate().length;
+    await tester.tap(find.text('كبة بالصينية'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ابدأ الطهي'));
+    await tester.pumpAndSettle();
+
+    final bars = find.byWidgetPredicate(
+      (w) =>
+          w.key is ValueKey<String> &&
+          (w.key as ValueKey<String>).value.startsWith('step-dot-'),
+    );
     var decimalFound = false;
-    for (var c = 0; c < meals && !decimalFound; c++) {
-      decimalFound = await openMealAndFindDecimal(c);
-      if (!decimalFound) {
-        await tester.tap(find.byType(BackButton));
-        await tester.pumpAndSettle();
-        await tester.tap(find.byType(BackButton));
-        await tester.pumpAndSettle();
+    for (var i = 0; i < bars.evaluate().length; i++) {
+      if (stepBodyWithDecimal.evaluate().isNotEmpty) {
+        decimalFound = true;
+        break;
       }
+      await tester.tap(bars.at(i));
+      await tester.pumpAndSettle();
     }
-    expect(decimalFound, isTrue, reason: 'no meal in the plan carried ١٫٥');
+    expect(decimalFound, isTrue, reason: 'the kibbeh steps lost ١٫٥');
     await shot('07c-cook-decimal-step');
     final scroller = find.byType(SingleChildScrollView);
     if (scroller.evaluate().isNotEmpty) {
@@ -236,12 +231,10 @@ void main() {
       await tester.pumpAndSettle();
     }
     await shot('07d-cook-decimal-bottom');
-    await tester.tap(find.byType(BackButton));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byType(BackButton));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byType(BackButton));
-    await tester.pumpAndSettle();
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+    }
 
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
