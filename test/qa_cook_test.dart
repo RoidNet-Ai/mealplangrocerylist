@@ -14,8 +14,9 @@ void main() {
   for (final width in [375.0, 411.0]) {
     testWidgets('qa cook shot $width', (tester) async {
       if (Platform.environment['QA_SHOTS'] != '1') return;
-      tester.view.physicalSize = Size(width, 812);
-      tester.view.devicePixelRatio = 1;
+      // Render at 2x so the frame can be read at full size by eye.
+      tester.view.physicalSize = Size(width * 2, 812 * 2);
+      tester.view.devicePixelRatio = 2;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       SharedPreferences.setMockInitialValues({'lang': 'ar'});
@@ -55,7 +56,7 @@ void main() {
           final image =
               await (key.currentContext!.findRenderObject()!
                       as RenderRepaintBoundary)
-                  .toImage();
+                  .toImage(pixelRatio: 2);
           final data = (await image.toByteData(
             format: ui.ImageByteFormat.png,
           ))!;
