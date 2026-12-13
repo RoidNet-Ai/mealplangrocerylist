@@ -24,7 +24,12 @@ Future<void> _pumpWith(WidgetTester tester, String language) async {
   SharedPreferences.setMockInitialValues({'lang': language});
   final storage = Storage(await SharedPreferences.getInstance());
   final repo = (await tester.runAsync(ContentRepository.load))!;
-  await tester.pumpWidget(MealPlanApp(storage: storage, repo: repo));
+  // A fresh key per language: pumpWidget reuses State when the widget type
+  // matches, so a second pump with another language would keep the first
+  // language's state and read its direction.
+  await tester.pumpWidget(
+    MealPlanApp(key: ValueKey(language), storage: storage, repo: repo),
+  );
   await tester.pumpAndSettle();
 }
 
