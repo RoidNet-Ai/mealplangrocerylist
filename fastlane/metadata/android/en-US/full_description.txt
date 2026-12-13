@@ -1,9 +1,9 @@
 Plan the week’s dinners and shop once.
 
-Tell the app how many people you are cooking for and how many nights you need. Choose the pantry you actually cook from - Levantine or Gulf - and whether you want to cook once and eat twice. You get the week's dinners and one grocery list, every quantity already scaled to your table.
+Tell the app how many people you are cooking for and how many nights you need. Choose the pantry you actually cook from - Levantine, Gulf or a mix - and whether you want to cook once and eat twice. The library covers seven kitchens: Levantine, Gulf, Egyptian, Turkish, North African, Iraqi and Yemeni. You get the week's dinners and one grocery list, every quantity already scaled to your table.
 
 WHAT YOU GET
-- 36 original recipes written for this app, in English and Arabic: kabsa, maqluba, musakhan, machboos, mujadara, sayadieh, harees, thareed, salona, kafta, shish tawook, freekeh, mloukhiyeh, stuffed zucchini, baked kibbeh and more.
+- 47 original recipes written for this app, in English and Arabic: kabsa, maqluba, musakhan, machboos, mujadara, sayadieh, harees, thareed, salona, kafta, shish tawook, freekeh, mloukhiyeh, stuffed zucchini, baked kibbeh, koshari, ful medames, menemen, red lentil soup, white beans, chicken tagine, harira, tashreeb, dolma, saltah, aseed and more.
 - Portion scaling built in. Change from four people to seven and every quantity follows.
 - Leftovers planned, not accidental. A pot that feeds two nights is cooked once and counted twice.
 - One grocery list, grouped by aisle, with ticks you keep while you shop, and copy or share as text.
@@ -12,6 +12,6 @@ WHAT YOU GET
 - Works offline. No account, no sign-in, no bank connection.
 
 WHO IT IS FOR
-Families and anyone cooking Levantine or Gulf food who is tired of deciding at 6pm. Recipes are written for beginners: temperatures, times, and what to do when it goes wrong.
+Families cooking the food they grew up with, from the Levant and the Gulf to Egypt, Turkey, North Africa, Iraq and Yemen, and anyone tired of deciding at 6pm. Recipes are written for beginners: temperatures, times, and what to do when it goes wrong.
 
 This app is a cooking planner. It is not medical, nutritional or dietary advice and it does not check allergies for you. Always cook meat, poultry, eggs and fish to safe internal temperatures, and read labels if anyone at the table has an allergy.
