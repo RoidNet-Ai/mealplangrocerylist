@@ -39,6 +39,8 @@ class AppState extends ChangeNotifier {
   Set<String> checkedFor(Plan plan) =>
       storage.checkedFor(plan.createdAt.toIso8601String());
   List<Map<String, dynamic>> get savedPlans => _saved;
+  Map<String, double> qtyOverridesFor(Plan plan) =>
+      storage.qtyOverrides(plan.createdAt.toIso8601String());
   Set<String> extrasFor(Plan plan) =>
       storage.extrasFor(plan.createdAt.toIso8601String());
   List<String> get recentItems => storage.recentItems;
@@ -108,6 +110,19 @@ class AppState extends ChangeNotifier {
     final checked = checkedFor(plan);
     if (!checked.remove(id)) checked.add(id);
     await storage.setChecked(plan.createdAt.toIso8601String(), checked);
+    notifyListeners();
+  }
+
+  Future<void> setQtyOverride(
+    Plan plan,
+    String ingredientId,
+    double? qty,
+  ) async {
+    await storage.setQtyOverride(
+      plan.createdAt.toIso8601String(),
+      ingredientId,
+      qty,
+    );
     notifyListeners();
   }
 

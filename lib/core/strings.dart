@@ -136,6 +136,9 @@ class S {
     'press_back': 'Press back again to exit',
     'delete_plan': 'Delete',
     'week_of': 'Week of %1',
+    'qty_title': 'Quantity',
+    'qty_hint': 'What you actually need, in the same unit',
+    'qty_reset': 'Back to the calculated amount',
   };
 
   static const Map<String, String> _ar = {
@@ -271,6 +274,9 @@ class S {
     'press_back': 'اضغط رجوع مرة أخرى للخروج',
     'delete_plan': 'حذف',
     'week_of': 'أسبوع %1',
+    'qty_title': 'الكمية',
+    'qty_hint': 'ما تحتاجه فعلًا، بالوحدة نفسها',
+    'qty_reset': 'ارجع للكمية المحسوبة',
   };
 
   String digits(Object value) => rtl

@@ -52,6 +52,32 @@ class Storage {
     await _prefs.setStringList('$_checkedKey:$planId', ids.toList());
   }
 
+  /// Amounts the shopper corrected for this trip, by ingredient. A list that
+  /// says 1.2 kg when the family eats 2 kg is a list they stop trusting.
+  Map<String, double> qtyOverrides(String planId) {
+    final raw = _prefs.getString('qty:$planId');
+    if (raw == null) return {};
+    final map = jsonDecode(raw) as Map<String, dynamic>;
+    return {
+      for (final entry in map.entries)
+        entry.key: (entry.value as num).toDouble(),
+    };
+  }
+
+  Future<void> setQtyOverride(
+    String planId,
+    String ingredientId,
+    double? qty,
+  ) async {
+    final map = qtyOverrides(planId);
+    if (qty == null) {
+      map.remove(ingredientId);
+    } else {
+      map[ingredientId] = qty;
+    }
+    await _prefs.setString('qty:$planId', jsonEncode(map));
+  }
+
   Map<String, dynamic>? get lastPlan {
     final raw = _prefs.getString(_planKey);
     if (raw == null) return null;

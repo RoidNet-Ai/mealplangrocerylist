@@ -91,6 +91,12 @@ void main() {
         await tester.pumpAndSettle();
       }
       await shot('grocery-${width.toInt()}-amounts');
+      // Scroll all the way to the end: the last row must clear the pinned bar.
+      for (var i = 0; i < 25; i++) {
+        await tester.drag(find.byType(ListView).first, const Offset(0, -900));
+        await tester.pumpAndSettle();
+      }
+      await shot('grocery-${width.toInt()}-end');
     });
   }
 }

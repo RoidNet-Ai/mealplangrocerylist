@@ -24,6 +24,7 @@ class _GroceryPageState extends State<GroceryPage> {
     final s = app.s;
     final lines = app.planner.groceryList(plan);
     final checked = app.checkedFor(plan);
+    final overrides = app.qtyOverridesFor(plan);
     // One row per ingredient. A spice two recipes want in different units used
     // to appear as two rows sharing one checkbox: tick one, both filled, and
     // the shopper could not tell whether that was one purchase or two. The
@@ -221,7 +222,20 @@ class _GroceryPageState extends State<GroceryPage> {
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(s.digits(row.totals(arabic: s.rtl))),
+                      // The amount is the one thing on this row a shopper may
+                      // need to disagree with, so it looks like a control.
+                      TextButton(
+                        onPressed: () => editAmount(context, app, plan, row),
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.zero,
+                          minimumSize: const Size(0, 26),
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          visualDensity: VisualDensity.compact,
+                        ),
+                        child: Text(
+                          s.digits(row.shown(overrides, arabic: s.rtl)),
+                        ),
+                      ),
                       if (row
                           .breakdown(
                             (id) => app.repo.recipe(id)?.name(s.code) ?? '',
@@ -293,6 +307,67 @@ class _GroceryPageState extends State<GroceryPage> {
         ),
       ),
     );
+  }
+
+  /// A grocery list that cannot be corrected is a list the shopper keeps in
+  /// their head instead. Reviewers of the closest rival name this directly:
+  /// "grocery list is difficult to customize".
+  Future<void> editAmount(
+    BuildContext context,
+    AppState app,
+    Plan plan,
+    GroceryRow row,
+  ) async {
+    final s = app.s;
+    final current = app.qtyOverridesFor(plan)[row.ingredientId];
+    final calculated = row.lines.fold<double>(0, (sum, l) => sum + l.qty);
+    final controller = TextEditingController(
+      text: '${current ?? calculated}'.replaceAll(RegExp(r'\.0$'), ''),
+    );
+    final result = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(s.t('qty_title')),
+        content: TextField(
+          autofocus: true,
+          controller: controller,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          decoration: InputDecoration(
+            labelText: s.t('qty_hint'),
+            suffixText: _unitLabel(row.lines.first.unit, s.rtl),
+          ),
+        ),
+        actions: [
+          if (current != null)
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop('reset'),
+              child: Text(s.t('qty_reset')),
+            ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(s.t('cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(controller.text),
+            child: Text(s.t('save')),
+          ),
+        ],
+      ),
+    );
+    if (result == null) return;
+    if (result == 'reset') {
+      await app.setQtyOverride(plan, row.ingredientId, null);
+      return;
+    }
+    final typed = double.tryParse(result.trim().replaceAll(',', '.'));
+    if (typed == null || typed <= 0) return;
+    await app.setQtyOverride(plan, row.ingredientId, typed);
+  }
+
+  /// The unit, on its own, for the field's suffix.
+  String _unitLabel(String unit, bool arabic) {
+    final sample = Planner.formatQty(1, unit, arabic: arabic);
+    return sample.replaceFirst(RegExp(r'^[^ ]+ ?'), '');
   }
 
   Future<void> addExtra(BuildContext context, AppState app, Plan plan) async {
@@ -368,6 +443,7 @@ class _GroceryPageState extends State<GroceryPage> {
   String _listText(BuildContext context, Plan plan, List<GroceryLine> lines) {
     final app = AppScope.of(context);
     final s = app.s;
+    final overrides = app.qtyOverridesFor(plan);
     final buffer = StringBuffer()
       ..writeln(s.t('grocery_title'))
       ..writeln(s.weekSummary(plan.dinners, plan.people))
@@ -398,7 +474,8 @@ class _GroceryPageState extends State<GroceryPage> {
         buffer.writeln('[${s.aisle(aisle)}]');
       }
       buffer.writeln(
-        '- ${info.name(s.code)}: ${s.digits(row.totals(arabic: s.rtl))}',
+        '- ${info.name(s.code)}: '
+        '${s.digits(row.shown(overrides, arabic: s.rtl))}',
       );
     }
     return buffer.toString();
@@ -453,6 +530,14 @@ class GroceryRow {
     return byUnit.entries
         .map((e) => Planner.formatQty(e.value, e.key, arabic: arabic))
         .join(' + ');
+  }
+
+  /// What this row shows: the shopper's own amount if they corrected it, and
+  /// the calculated total otherwise.
+  String shown(Map<String, double> overrides, {required bool arabic}) {
+    final override = overrides[ingredientId];
+    if (override == null) return totals(arabic: arabic);
+    return Planner.formatQty(override, lines.first.unit, arabic: arabic);
   }
 
   /// Who asked for it, for the shopper who wants to know. Empty when one
