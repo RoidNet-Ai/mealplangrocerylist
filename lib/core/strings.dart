@@ -139,6 +139,10 @@ class S {
     'qty_title': 'Quantity',
     'qty_hint': 'What you actually need, in the same unit',
     'qty_reset': 'Back to the calculated amount',
+    'remove_from_list': 'Remove from this list',
+    'removed_items': 'Removed',
+    'fewer': 'Fewer',
+    'more': 'More',
   };
 
   static const Map<String, String> _ar = {
@@ -277,6 +281,10 @@ class S {
     'qty_title': 'الكمية',
     'qty_hint': 'ما تحتاجه فعلًا، بالوحدة نفسها',
     'qty_reset': 'ارجع للكمية المحسوبة',
+    'remove_from_list': 'أزل من هذه القائمة',
+    'removed_items': 'أزلت',
+    'fewer': 'أقل',
+    'more': 'أكثر',
   };
 
   String digits(Object value) => rtl

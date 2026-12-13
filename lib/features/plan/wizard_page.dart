@@ -68,6 +68,8 @@ class _PlanWizardPageState extends State<PlanWizardPage> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
+          // Named for a screen reader: an icon alone announces nothing.
+          tooltip: s.t('back'),
           icon: const Icon(Icons.arrow_back),
           onPressed: _back,
         ),
@@ -205,11 +207,13 @@ class _StepperQuestion extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             _RoundButton(
+              tooltip: AppScope.of(context).s.t('fewer'),
               icon: Icons.remove,
               onPressed: value > min ? () => onChanged(value - 1) : null,
             ),
             CountPill(text: AppScope.of(context).s.digits(value), large: true),
             _RoundButton(
+              tooltip: AppScope.of(context).s.t('more'),
               icon: Icons.add,
               onPressed: value < max ? () => onChanged(value + 1) : null,
             ),
@@ -222,14 +226,22 @@ class _StepperQuestion extends StatelessWidget {
 }
 
 class _RoundButton extends StatelessWidget {
-  const _RoundButton({required this.icon, this.onPressed});
+  const _RoundButton({
+    required this.icon,
+    required this.tooltip,
+    this.onPressed,
+  });
 
   final IconData icon;
+
+  /// An icon alone announces nothing to a screen reader.
+  final String tooltip;
   final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
     return IconButton.filledTonal(
+      tooltip: tooltip,
       iconSize: 32,
       padding: const EdgeInsets.all(16),
       icon: Icon(icon),

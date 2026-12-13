@@ -266,6 +266,7 @@ class _ServingsStepper extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         IconButton.filledTonal(
+          tooltip: AppScope.of(context).s.t('fewer'),
           icon: const Icon(Icons.remove),
           onPressed: servings > 1 ? () => onChanged(servings - 1) : null,
         ),
@@ -274,6 +275,7 @@ class _ServingsStepper extends StatelessWidget {
           child: CountPill(text: AppScope.of(context).s.digits(servings)),
         ),
         IconButton.filledTonal(
+          tooltip: AppScope.of(context).s.t('more'),
           icon: const Icon(Icons.add),
           onPressed: servings < 20 ? () => onChanged(servings + 1) : null,
         ),

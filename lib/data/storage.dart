@@ -20,7 +20,6 @@ class Storage {
   static Future<Storage> load() async =>
       Storage(await SharedPreferences.getInstance());
 
-
   /// Cooking timers are stored by their end time, not by a tick count, so a
   /// locked screen or a step change cannot restart them.
   String? timerEnd(String key) => _prefs.getString(key);
@@ -54,6 +53,15 @@ class Storage {
 
   /// Amounts the shopper corrected for this trip, by ingredient. A list that
   /// says 1.2 kg when the family eats 2 kg is a list they stop trusting.
+  /// Ingredients the shopper took off this trip's list: they have it, they do
+  /// not want it, or they are swapping it. Reversible from the list itself.
+  Set<String> removedFor(String planId) =>
+      (_prefs.getStringList('removed:$planId') ?? []).toSet();
+
+  Future<void> setRemoved(String planId, Set<String> ids) async {
+    await _prefs.setStringList('removed:$planId', ids.toList());
+  }
+
   Map<String, double> qtyOverrides(String planId) {
     final raw = _prefs.getString('qty:$planId');
     if (raw == null) return {};

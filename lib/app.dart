@@ -39,6 +39,16 @@ class AppState extends ChangeNotifier {
   Set<String> checkedFor(Plan plan) =>
       storage.checkedFor(plan.createdAt.toIso8601String());
   List<Map<String, dynamic>> get savedPlans => _saved;
+  Set<String> removedFor(Plan plan) =>
+      storage.removedFor(plan.createdAt.toIso8601String());
+
+  Future<void> toggleRemoved(Plan plan, String ingredientId) async {
+    final removed = removedFor(plan);
+    if (!removed.remove(ingredientId)) removed.add(ingredientId);
+    await storage.setRemoved(plan.createdAt.toIso8601String(), removed);
+    notifyListeners();
+  }
+
   Map<String, double> qtyOverridesFor(Plan plan) =>
       storage.qtyOverrides(plan.createdAt.toIso8601String());
   Set<String> extrasFor(Plan plan) =>

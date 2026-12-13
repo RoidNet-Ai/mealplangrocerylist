@@ -25,6 +25,7 @@ class _GroceryPageState extends State<GroceryPage> {
     final lines = app.planner.groceryList(plan);
     final checked = app.checkedFor(plan);
     final overrides = app.qtyOverridesFor(plan);
+    final removed = app.removedFor(plan);
     // One row per ingredient. A spice two recipes want in different units used
     // to appear as two rows sharing one checkbox: tick one, both filled, and
     // the shopper could not tell whether that was one purchase or two. The
@@ -43,6 +44,7 @@ class _GroceryPageState extends State<GroceryPage> {
     }
     final byAisle = <String, List<GroceryRow>>{};
     for (final row in rows) {
+      if (removed.contains(row.ingredientId)) continue;
       if (_onlyLeft && checked.contains(row.ingredientId)) continue;
       final aisle = app.repo.ingredient(row.ingredientId).aisle;
       byAisle.putIfAbsent(aisle, () => []).add(row);
@@ -60,7 +62,10 @@ class _GroceryPageState extends State<GroceryPage> {
         ? extrasAll.where((e) => !checked.contains('extra:$e')).toList()
         : extrasAll;
     final picked =
-        rows.where((r) => checked.contains(r.ingredientId)).length +
+        rows
+            .where((r) => !removed.contains(r.ingredientId))
+            .where((r) => checked.contains(r.ingredientId))
+            .length +
         extrasAll.where((e) => checked.contains('extra:$e')).length;
     final recent = app.recentItems
         .where((r) => !extrasAll.contains(r))
@@ -92,7 +97,7 @@ class _GroceryPageState extends State<GroceryPage> {
                   child: Text(
                     s.f('picked', [
                       '$picked',
-                      '${rows.length + extrasAll.length}',
+                      '${rows.where((r) => !removed.contains(r.ingredientId)).length + extrasAll.length}',
                     ]),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
@@ -209,6 +214,25 @@ class _GroceryPageState extends State<GroceryPage> {
                   ),
               const SizedBox(height: 16),
             ],
+            if (rows.any((r) => removed.contains(r.ingredientId))) ...[
+              _SectionHeader(title: s.t('removed_items')),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (final row in rows)
+                    if (removed.contains(row.ingredientId))
+                      ActionChip(
+                        label: Text(
+                          app.repo.ingredient(row.ingredientId).name(s.code),
+                        ),
+                        onPressed: () =>
+                            app.toggleRemoved(plan, row.ingredientId),
+                      ),
+                ],
+              ),
+              const SizedBox(height: 12),
+            ],
             for (final entry in byAisle.entries) ...[
               _SectionHeader(title: s.aisle(entry.key)),
               for (final row in entry.value)
@@ -218,6 +242,18 @@ class _GroceryPageState extends State<GroceryPage> {
                   controlAffinity: ListTileControlAffinity.leading,
                   title: Text(
                     app.repo.ingredient(row.ingredientId).name(s.code),
+                  ),
+                  secondary: PopupMenuButton<String>(
+                    tooltip: s.t('qty_title'),
+                    icon: const Icon(Icons.more_vert, size: 18),
+                    onSelected: (_) =>
+                        app.toggleRemoved(plan, row.ingredientId),
+                    itemBuilder: (ctx) => [
+                      PopupMenuItem(
+                        value: 'remove',
+                        child: Text(s.t('remove_from_list')),
+                      ),
+                    ],
                   ),
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
