@@ -1,5 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'device_wait.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mealplangrocerylist/app.dart';
@@ -128,7 +130,7 @@ void main() {
     await shot('01-home');
 
     await tester.tap(find.text('خطّط وجبات الأسبوع'));
-    await tester.pumpAndSettle();
+    await until(tester, find.text('التالي'));
     await shot('02-wizard-people');
 
     for (var i = 0; i < 3; i++) {
@@ -138,7 +140,9 @@ void main() {
     await shot('03-wizard-diet');
 
     await tester.tap(find.text('جهّز خطة الأسبوع'));
-    await tester.pumpAndSettle(const Duration(seconds: 1));
+    // Generating a plan writes it to the device before the plan screen can
+    // render it, so wait for the screen instead of for a settle.
+    await until(tester, find.text('قائمة التسوق'));
     await shot('04-plan');
     expectStatusBarContrast();
 
@@ -159,7 +163,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.byType(Card).first);
-    await tester.pumpAndSettle();
+    await until(tester, find.text('ابدأ الطهي'));
     await shot('06-recipe');
 
     // The servings count sits between the two buttons: it has to read as a
@@ -181,7 +185,7 @@ void main() {
     await shot('06c-servings-twelve');
 
     await tester.tap(find.text('ابدأ الطهي'));
-    await tester.pumpAndSettle();
+    await until(tester, find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key as ValueKey<String>).value.startsWith('step-dot-')));
     await shot('07-cook');
 
     // Jump straight to the last step by tapping its bar, the way a cook
@@ -218,7 +222,7 @@ void main() {
 
     await tester.ensureVisible(find.text('الوصفات'));
     await tester.tap(find.text('الوصفات'));
-    await tester.pumpAndSettle();
+    await until(tester, find.text('٥٣ وصفة'));
     // The library is content, so it gets a frame of its own before the search
     // narrows it: the kitchens and the dish names are what a reader judges.
     await shot('07e-recipes-library');
@@ -247,7 +251,7 @@ void main() {
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
     await tester.tap(find.text('زربيان باللحم'));
-    await tester.pumpAndSettle();
+    await until(tester, find.text('ابدأ الطهي'));
     await shot('07g-recipes-yemeni');
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
@@ -274,9 +278,9 @@ void main() {
       );
     }
     await tester.tap(find.text('كبة بالصينية'));
-    await tester.pumpAndSettle();
+    await until(tester, find.text('ابدأ الطهي'));
     await tester.tap(find.text('ابدأ الطهي'));
-    await tester.pumpAndSettle();
+    await until(tester, find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key as ValueKey<String>).value.startsWith('step-dot-')));
 
     final bars = find.byWidgetPredicate(
       (w) =>
