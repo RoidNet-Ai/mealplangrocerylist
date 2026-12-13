@@ -292,15 +292,6 @@ class _GroceryPageState extends State<GroceryPage> {
                     ],
                   ),
                 ),
-                if (!identical(row, entry.value.last))
-                  Divider(
-                    height: 1,
-                    thickness: 1,
-                    indent: 12,
-                    endIndent: 12,
-                    color: Theme.of(context).colorScheme.outlineVariant
-                        .withValues(alpha: 0.6),
-                  ),
               ],
               const SizedBox(height: 12),
             ],
@@ -562,8 +553,8 @@ class _SectionHeader extends StatelessWidget {
           if (rule)
             Divider(
               height: 1,
-              thickness: 1,
-              color: Theme.of(context).colorScheme.outlineVariant,
+              thickness: 1.2,
+              color: Theme.of(context).colorScheme.outline,
             ),
         ],
       ),

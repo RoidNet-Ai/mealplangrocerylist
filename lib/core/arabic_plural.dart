@@ -27,9 +27,13 @@ String arCount(
   required String many,
   String? other,
 }) {
+  // One and two are the numbers themselves, never a remainder: 101 is not one
+  // and 102 is not a dual. The few and many forms do follow the last two
+  // digits, so 103 takes the plural and 111 the singular.
   if (n == 1) return one;
   if (n == 2) return two;
-  if (n >= 3 && n <= 10) return '${arDigits(n)} $few';
-  if (n >= 11 && n <= 99) return '${arDigits(n)} $many';
+  final rest = n % 100;
+  if (rest >= 3 && rest <= 10) return '${arDigits(n)} $few';
+  if (rest >= 11 && rest <= 99) return '${arDigits(n)} $many';
   return '${arDigits(n)} ${other ?? many}';
 }

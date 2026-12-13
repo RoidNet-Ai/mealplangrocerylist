@@ -143,6 +143,11 @@ void main() {
     await tester.drag(find.byType(ListView).first, const Offset(0, -560));
     await tester.pumpAndSettle();
     await shot('05b-grocery-aisles');
+    // The end of the list, so the last row can be seen whole above the action
+    // bar rather than assumed to be reachable.
+    await tester.drag(find.byType(ListView).first, const Offset(0, -2000));
+    await tester.pumpAndSettle();
+    await shot('05c-grocery-end');
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 

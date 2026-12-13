@@ -26,6 +26,13 @@ void main() {
     expect(minutes(99), '٩٩ دقيقة');
     expect(minutes(100), '١٠٠ دقيقة');
     expect(minutes(0), '٠ دقيقة');
+    // Only the number one is one. A remainder of one after a hundred is not,
+    // and neither is a remainder of two: 101 takes the singular that follows
+    // eleven and up, and 102 is not a dual.
+    expect(minutes(101), '١٠١ دقيقة');
+    expect(minutes(102), '١٠٢ دقيقة');
+    expect(minutes(103), '١٠٣ دقائق');
+    expect(minutes(111), '١١١ دقيقة');
   });
 
   test('a lone one is a word, not a bare stroke', () {
