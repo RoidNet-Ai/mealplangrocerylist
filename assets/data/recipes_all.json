@@ -6199,5 +6199,329 @@
       "en": "Check the thickest piece of lamb with a food thermometer: it should reach at least 71°C before serving.",
       "ar": "افحص أسمك قطعة لحم بميزان حرارة الطعام: يجب أن تصل إلى ٧١°م قبل التقديم."
     }
+  },
+  {
+    "id": "shish_barak",
+    "name": {
+      "en": "Shish barak",
+      "ar": "شيش برك"
+    },
+    "desc": {
+      "en": "Small beef dumplings simmered in a garlicky yogurt sauce, finished with ghee and pine nuts.",
+      "ar": "أقراص عجين صغيرة بحشوة لحم تُطهى في صلصة لبن بالثوم، ويُزيّنها السمن والصنوبر."
+    },
+    "cuisine": "levantine",
+    "tags": [
+      "beef",
+      "yogurt",
+      "comfort",
+      "batch"
+    ],
+    "baseServings": 4,
+    "covers": 1,
+    "prepMin": 40,
+    "cookMin": 30,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "id": "flour",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "id": "salt",
+        "qty": 2,
+        "unit": "tsp"
+      },
+      {
+        "id": "beef_mince",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "id": "onion",
+        "qty": 1,
+        "unit": "piece"
+      },
+      {
+        "id": "black_pepper",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "cinnamon",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "yogurt",
+        "qty": 800,
+        "unit": "g"
+      },
+      {
+        "id": "garlic",
+        "qty": 3,
+        "unit": "clove"
+      },
+      {
+        "id": "cilantro",
+        "qty": 1,
+        "unit": "bunch"
+      },
+      {
+        "id": "ghee",
+        "qty": 3,
+        "unit": "tbsp"
+      },
+      {
+        "id": "pine_nuts",
+        "qty": 20,
+        "unit": "g"
+      }
+    ],
+    "steps": {
+      "en": [
+        "Mix the 400 g flour and 1 tsp salt with about 200 ml warm water until it comes together, then knead 8 minutes until smooth. Cover and rest 20 minutes.",
+        "Fry the chopped onion in 1 tbsp ghee for 5 minutes, add the mince, black pepper, cinnamon and 1 tsp salt, and cook until no pink is left, about 8 minutes. Cool it before filling.",
+        "Roll the dough 2 mm thin, cut 7 cm rounds, put a teaspoon of filling on each, fold over and pinch the edge shut. Curve each one into a crescent.",
+        "Bake the crescents at 200°C for 12 minutes, until they hold their shape and are barely coloured. They finish in the sauce, so do not brown them.",
+        "Whisk the yogurt with 1 tbsp flour and 1 tsp salt in a heavy pot and set it over the lowest heat. Stir in one direction for 10 minutes until it thickens; it must not boil.",
+        "Fry the crushed garlic and chopped cilantro in 1 tbsp ghee for a minute and stir it in. Slide the crescents into the sauce, simmer 8 minutes, and serve with pine nuts fried in the last of the ghee."
+      ],
+      "ar": [
+        "اخلط ٤٠٠ غ طحين وملعقة صغيرة ملح مع نحو ٢٠٠ مل ماء فاتر حتى يتجمع العجين، ثم اعجنه ٨ دقائق حتى يملس. غطّه واتركه ٢٠ دقيقة.",
+        "اقلِ البصل المفروم في ملعقة سمن كبيرة ٥ دقائق، ثم أضف اللحمة المفرومة والفلفل الأسود والقرفة وملعقة صغيرة ملح، واطهها حتى يزول اللون الوردي نحو ٨ دقائق. برّدها قبل الحشو.",
+        "افرد العجين بسماكة ٢ ملم، وقطّعه دوائر ٧ سم، وضع ملعقة صغيرة حشوة في كل واحدة، واطوِها واقفل الحافة بالضغط. احنِ كل واحدة على شكل هلال.",
+        "اخبز الأهلة على ٢٠٠°م لمدة ١٢ دقيقة حتى تتماسك ويقلّ لونها. ستكمل نضجها في الصلصة، فلا تحمّرها.",
+        "اخفق اللبن مع ملعقة كبيرة طحين وملعقة صغيرة ملح في قدر ثقيل، وضعه على أخفض نار. حرّك باتجاه واحد ١٠ دقائق حتى يثخن، ولا تدعه يغلي.",
+        "اقلِ الثوم المهروس والكزبرة المفرومة في ملعقة سمن كبيرة دقيقة ثم أضفها إلى اللبن. أنزل الأهلة في الصلصة واتركها ٨ دقائق، وقدّمها مع الصنوبر المقلي ببقية السمن."
+      ]
+    },
+    "tips": {
+      "en": "Yogurt splits when it boils. Keep the heat low, stir one way, and if it does split, stir in a slurry of a tablespoon of flour and a little cold water.",
+      "ar": "اللبن يتفكك إذا غلى. أبقِ النار هادئة وحرّك باتجاه واحد، وإن تفكك أضف خليط ملعقة طحين وقليل من الماء البارد."
+    },
+    "leftover": {
+      "en": "Keeps 2 days chilled. Reheat gently with a splash of water; a hard boil turns the sauce grainy.",
+      "ar": "يبقى يومين في الثلاجة. سخّنه على نار هادئة مع قليل من الماء؛ الغليان القوي يجعل الصلصة حبيبية."
+    },
+    "allergens": [
+      "gluten",
+      "dairy"
+    ],
+    "cookSafety": {
+      "en": "Check the largest piece of beef with a food thermometer: it should reach at least 71°C before serving.",
+      "ar": "افحص أكبر قطعة لحم بميزان حرارة الطعام: يجب أن تصل إلى ٧١°م قبل التقديم."
+    }
+  },
+  {
+    "id": "balaleet",
+    "name": {
+      "en": "Balaleet",
+      "ar": "بلاليط"
+    },
+    "desc": {
+      "en": "Sweet cardamom vermicelli under a thin folded omelette, a Gulf breakfast.",
+      "ar": "شعيرية حلوة بالهيل تحت أومليت رقيق مطوي، من فطور الخليج."
+    },
+    "cuisine": "gulf",
+    "tags": [
+      "breakfast",
+      "eggs",
+      "quick"
+    ],
+    "baseServings": 4,
+    "covers": 1,
+    "prepMin": 10,
+    "cookMin": 20,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "id": "vermicelli",
+        "qty": 250,
+        "unit": "g"
+      },
+      {
+        "id": "ghee",
+        "qty": 3,
+        "unit": "tbsp"
+      },
+      {
+        "id": "sugar",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "id": "cardamom",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "saffron",
+        "qty": 1,
+        "unit": "pinch"
+      },
+      {
+        "id": "eggs",
+        "qty": 4,
+        "unit": "piece"
+      },
+      {
+        "id": "salt",
+        "qty": 1,
+        "unit": "pinch"
+      },
+      {
+        "id": "butter",
+        "qty": 1,
+        "unit": "tbsp"
+      },
+      {
+        "id": "almonds",
+        "qty": 30,
+        "unit": "g"
+      }
+    ],
+    "steps": {
+      "en": [
+        "Break the vermicelli into short lengths and toast them in 2 tbsp ghee over medium heat for 5 minutes, until golden and nutty. Stir constantly; they burn in seconds.",
+        "Add 500 ml water, the sugar, cardamom and saffron, and simmer 10 minutes until the vermicelli is soft and almost all the liquid is gone.",
+        "Beat the eggs with a pinch of salt. Melt the butter in a wide non-stick pan over low heat.",
+        "Pour in the eggs and leave them 3 minutes without stirring, until the base sets and the top is still soft.",
+        "Fold the omelette in half in the pan and slide it onto a plate. Cut it into portions.",
+        "Toast the almonds in the dry pan for 2 minutes. Pile the vermicelli on plates, lay the omelette on top and scatter the almonds over."
+      ],
+      "ar": [
+        "اكسر الشعيرية إلى قطع قصيرة وحمّصها في ملعقتين سمن كبيرتين على نار وسط ٥ دقائق حتى تصفرّ وتفوح رائحتها. حرّك دون توقف؛ تحترق في ثوانٍ.",
+        "أضف ٥٠٠ مل ماء والسكر والهيل والزعفران، واتركها ١٠ دقائق حتى تلين الشعيرية ويبقى القليل من السائل.",
+        "اخفق البيض مع رشة ملح. أذب الزبدة في مقلاة واسعة غير لاصقة على نار هادئة.",
+        "اسكب البيض واتركه ٣ دقائق دون تحريك حتى يتماسك القاع ويبقى السطح طريًا.",
+        "اطوِ الأومليت نصفين في المقلاة ثم انقله إلى طبق، وقطّعه حصصًا.",
+        "حمّص اللوز في المقلاة الجافة دقيقتين. اكوّم الشعيرية في الأطباق، وضع الأومليت فوقها، وانثر اللوز."
+      ]
+    },
+    "tips": {
+      "en": "Balaleet is sweet by design. Halve the sugar if you want it as an everyday breakfast rather than a treat.",
+      "ar": "البلاليط حلو بطبيعته. أنقص السكر إلى النصف إن أردته فطورًا يوميًا لا حلوى."
+    },
+    "leftover": {
+      "en": "The noodles keep a day chilled; cook the omelette fresh, since a reheated one turns rubbery.",
+      "ar": "تبقى الشعيرية يومًا في الثلاجة؛ أما الأومليت فاطهه طازجًا لأن تسخينه يجعله مطاطيًا."
+    },
+    "allergens": [
+      "gluten",
+      "eggs",
+      "dairy",
+      "nuts"
+    ],
+    "cookSafety": {
+      "en": "Eggs are safe when both white and yolk are set; if you serve them loose, use eggs you would eat raw.",
+      "ar": "البيض آمن عندما يتماسك البياض والصفار؛ وإن قدّمته طريًا فاستخدم بيضًا تأكله نيئًا."
+    }
+  },
+  {
+    "id": "muhammara",
+    "name": {
+      "en": "Muhammara",
+      "ar": "محمرة"
+    },
+    "desc": {
+      "en": "Roasted red pepper and walnut spread sharpened with pomegranate molasses.",
+      "ar": "عجينة فليفلة مشوية وجوز، يحدّها دبس الرمان."
+    },
+    "cuisine": "levantine",
+    "tags": [
+      "vegetarian",
+      "bread",
+      "quick"
+    ],
+    "baseServings": 6,
+    "covers": 2,
+    "prepMin": 15,
+    "cookMin": 25,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "id": "bell_pepper",
+        "qty": 3,
+        "unit": "piece"
+      },
+      {
+        "id": "walnuts",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "id": "pita_bread",
+        "qty": 1,
+        "unit": "piece"
+      },
+      {
+        "id": "pomegranate_molasses",
+        "qty": 2,
+        "unit": "tbsp"
+      },
+      {
+        "id": "cumin",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "chili_flakes",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "garlic",
+        "qty": 2,
+        "unit": "clove"
+      },
+      {
+        "id": "olive_oil",
+        "qty": 4,
+        "unit": "tbsp"
+      },
+      {
+        "id": "lemon",
+        "qty": 1,
+        "unit": "piece"
+      },
+      {
+        "id": "salt",
+        "qty": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": {
+      "en": [
+        "Roast the peppers at 220°C for 25 minutes, turning once, until the skin blisters and blackens in patches.",
+        "Put them in a bowl and cover it for 10 minutes, then peel off the skin and discard the seeds and stem.",
+        "Toast the walnuts in a dry pan for 4 minutes, until they smell nutty. Take them out before they darken, or the spread turns bitter.",
+        "Tear the pita into pieces and toast it in the same pan for 3 minutes until crisp, then crush it into coarse crumbs.",
+        "Blend the peppers, walnuts, crumbs, garlic, cumin, chili flakes, molasses, lemon juice and salt to a coarse paste, then pour in the olive oil while the machine runs.",
+        "Rest it 30 minutes before serving, so the bread soaks and the molasses loses its sharp edge. Serve with bread and a little olive oil on top."
+      ],
+      "ar": [
+        "اشوِ الفليفلة على ٢٢٠°م لمدة ٢٥ دقيقة مع تقليبها مرة، حتى يتقرح جلدها ويسودّ في مواضع.",
+        "ضعها في وعاء وغطّه ١٠ دقائق، ثم انزع الجلد وتخلّص من البذور والعنق.",
+        "حمّص الجوز في مقلاة جافة ٤ دقائق حتى تفوح رائحته. أخرجه قبل أن يغمق لونه وإلا صارت العجينة مرة.",
+        "قطّع الخبز ومرّقه في المقلاة نفسها ٣ دقائق حتى يقرمش، ثم اسحقه سحقًا خشنًا.",
+        "اخلط الفليفلة والجوز والبقسماط والثوم والكمون والشطة والدبس وعصير الليمون والملح حتى تتكون عجينة خشنة، ثم اسكب زيت الزيتون أثناء الخلط.",
+        "اتركها ٣٠ دقيقة قبل التقديم حتى يتشرّب الخبز ويهدأ حدّة الدبس. قدّمها مع الخبز وقليل من زيت الزيتون على الوجه."
+      ]
+    },
+    "tips": {
+      "en": "Coarse is the point: blended smooth it becomes a dip and loses the walnut texture that makes it muhammara.",
+      "ar": "الخشونة هي المقصد: إذا خُلطت ناعمة صارت غموسًا وفقدت قوام الجوز الذي يميّز المحمرة."
+    },
+    "leftover": {
+      "en": "Keeps 5 days chilled under a film of olive oil. Stir before serving.",
+      "ar": "تبقى ٥ أيام في الثلاجة تحت طبقة من زيت الزيتون. حرّكها قبل التقديم."
+    },
+    "allergens": [
+      "nuts",
+      "gluten"
+    ],
+    "cookSafety": null
   }
 ]
