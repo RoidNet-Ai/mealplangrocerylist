@@ -241,6 +241,11 @@ void main() {
     // this pass and has four now.
     await tester.enterText(find.byType(TextField).first, 'زربيان');
     await tester.pumpAndSettle();
+    // The keyboard takes half the screen and the list builds only what it
+    // shows, so a card can be missing from the tree rather than merely
+    // off-screen. Dismiss the keyboard before looking for a dish by name.
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
     await tester.tap(find.text('زربيان باللحم'));
     await tester.pumpAndSettle();
     await shot('07g-recipes-yemeni');
@@ -248,6 +253,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, 'كبة');
     await tester.pumpAndSettle();
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    expect(
+      find.text('كبة بالصينية'),
+      findsWidgets,
+      reason: 'the searched dish is not in the list the screen built',
+    );
     await tester.tap(find.text('كبة بالصينية'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('ابدأ الطهي'));
