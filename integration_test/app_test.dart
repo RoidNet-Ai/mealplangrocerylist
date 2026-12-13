@@ -251,15 +251,28 @@ void main() {
     await shot('07g-recipes-yemeni');
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
+    // Typing straight after a pop loses the text on a device: the keyboard is
+    // requested while the incoming route is still being served, the platform
+    // drops the request, and the field never receives what was typed. Focus the
+    // field with a tap, let the frame settle, and only then type.
+    await tester.tap(find.byType(TextField).first);
+    await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, 'كبة');
     await tester.pumpAndSettle();
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
-    expect(
-      find.text('كبة بالصينية'),
-      findsWidgets,
-      reason: 'the searched dish is not in the list the screen built',
-    );
+    if (find.text('كبة بالصينية').evaluate().isEmpty) {
+      // Evidence in the log rather than another dispatch: what the list built
+      // and what the field holds when the dish is missing.
+      final cards = tester
+          .widgetList<ListTile>(find.byType(ListTile))
+          .map((t) => (t.title as Text?)?.data ?? '?')
+          .toList();
+      fail(
+        'search كبة did not build كبة بالصينية. cards=$cards '
+        'fields=${find.byType(TextField).evaluate().length}',
+      );
+    }
     await tester.tap(find.text('كبة بالصينية'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('ابدأ الطهي'));
