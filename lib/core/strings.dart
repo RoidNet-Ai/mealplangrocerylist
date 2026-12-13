@@ -1,5 +1,9 @@
 import 'arabic_plural.dart';
 
+/// The languages this app ships a string table for. The app declares exactly
+/// these to the framework, so a language cannot be offered without a table.
+const kLocales = ['en', 'ar'];
+
 /// All UI text in English and Arabic. Recipe content lives in assets/data.
 class S {
   const S(this.code);
@@ -344,11 +348,16 @@ class S {
   /// Every Arabic string, for the spelling guard in the tests.
   static Map<String, String> get bank => _ar;
 
+  /// The tables, keyed by the code the app declares. One map, so the list of
+  /// languages and the strings behind them cannot drift apart: a test checks
+  /// kTables.keys against kLocales.
+  static const Map<String, Map<String, String>> tables = {'en': _en, 'ar': _ar};
+
   /// Every string in one language. Used by the punctuation sweep, which has
   /// to read the real table rather than guess at the source text.
-  static Map<String, String> all(String code) => code == 'ar' ? _ar : _en;
+  static Map<String, String> all(String code) => tables[code] ?? _en;
 
-  String t(String key) => (code == 'ar' ? _ar : _en)[key] ?? _en[key] ?? key;
+  String t(String key) => tables[code]?[key] ?? _en[key] ?? key;
 
   /// Replaces %1, %2, %3 placeholders in order.
   String f(String key, List<String> values) {

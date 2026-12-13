@@ -64,11 +64,11 @@ void main() {
 
     // Leaving the cook screen and coming back reads the stored end time, not
     // a counter that starts over with the widget.
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     for (var i = 0; i < 3; i++) {
       if (find.text('الوصفات').evaluate().isNotEmpty) break;
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
     }
     await openCook(tester);

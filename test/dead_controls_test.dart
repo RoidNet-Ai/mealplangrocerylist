@@ -111,7 +111,7 @@ void main() {
 
     for (var i = 0; i < 4; i++) {
       if (find.text('الوصفات').evaluate().isNotEmpty) break;
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
     }
     await tester.tap(find.text('الوصفات'));

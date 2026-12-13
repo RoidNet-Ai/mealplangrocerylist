@@ -208,6 +208,17 @@ class _MealPlanAppState extends State<MealPlanApp> {
             theme: AppTheme.light(arabic: s.rtl),
             darkTheme: AppTheme.dark(arabic: s.rtl),
             themeMode: ThemeMode.system,
+            // The languages this app carries. It ships a string table for
+            // every code in kLocales and nothing else, so the declaration is
+            // read from kLocales rather than typed twice; a test compares the
+            // two and fails if a table is added without a line here.
+            supportedLocales: [for (final c in kLocales) Locale(c)],
+            locale: Locale(s.code),
+            // The framework's own strings in the same language: the date
+            // picker's buttons, the back button tooltip, the semantics labels.
+            // Direction alone was solved here, which is why the app looked
+            // right until the framework spoke.
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
             builder: (context, child) => Directionality(
               textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
               child: child!,
