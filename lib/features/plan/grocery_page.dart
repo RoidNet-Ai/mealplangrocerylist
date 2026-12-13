@@ -218,7 +218,25 @@ class _GroceryPageState extends State<GroceryPage> {
                   title: Text(
                     app.repo.ingredient(row.ingredientId).name(s.code),
                   ),
-                  subtitle: Text(s.digits(row.amounts(arabic: s.rtl))),
+                  subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(s.digits(row.totals(arabic: s.rtl))),
+                      if (row
+                          .breakdown(
+                            (id) => app.repo.recipe(id)?.name(s.code) ?? '',
+                          )
+                          .isNotEmpty)
+                        Text(
+                          s.digits(
+                            row.breakdown(
+                              (id) => app.repo.recipe(id)?.name(s.code) ?? '',
+                            ),
+                          ),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                    ],
+                  ),
                 ),
               const SizedBox(height: 12),
             ],
@@ -380,7 +398,7 @@ class _GroceryPageState extends State<GroceryPage> {
         buffer.writeln('[${s.aisle(aisle)}]');
       }
       buffer.writeln(
-        '- ${info.name(s.code)}: ${s.digits(row.amounts(arabic: s.rtl))}',
+        '- ${info.name(s.code)}: ${s.digits(row.totals(arabic: s.rtl))}',
       );
     }
     return buffer.toString();
@@ -424,7 +442,30 @@ class GroceryRow {
   final String ingredientId;
   final List<GroceryLine> lines;
 
-  String amounts({required bool arabic}) => lines
-      .map((l) => Planner.formatQty(l.qty, l.unit, arabic: arabic))
-      .join(' + ');
+  /// What to buy, not what each recipe asked for: lines that share a unit are
+  /// summed, so two teaspoons and one teaspoon read as three, not as a sum the
+  /// shopper has to do in the aisle. Units that cannot be added stay separate.
+  String totals({required bool arabic}) {
+    final byUnit = <String, double>{};
+    for (final line in lines) {
+      byUnit[line.unit] = (byUnit[line.unit] ?? 0) + line.qty;
+    }
+    return byUnit.entries
+        .map((e) => Planner.formatQty(e.value, e.key, arabic: arabic))
+        .join(' + ');
+  }
+
+  /// Who asked for it, for the shopper who wants to know. Empty when one
+  /// recipe needs the whole amount, because then there is nothing to explain.
+  String breakdown(String Function(String recipeId) nameOf) {
+    if (lines.length < 2) return '';
+    final names = <String>[];
+    for (final line in lines) {
+      for (final id in line.recipeIds) {
+        final name = nameOf(id);
+        if (name.isNotEmpty && !names.contains(name)) names.add(name);
+      }
+    }
+    return names.join('، ');
+  }
 }

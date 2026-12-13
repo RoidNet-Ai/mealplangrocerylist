@@ -392,7 +392,13 @@ class Planner {
       case 'tsp':
         return '${_trim(_roundTo(qty, 0.5))} ${arabic ? 'ملعقة صغيرة' : 'tsp'}';
       case 'pinch':
-        return arabic ? 'رشّة' : 'a pinch';
+        // A pinch has a count like anything else: three recipes that each want
+        // a pinch are three pinches, and "a pinch" for all three loses it.
+        final pinches = qty.ceil();
+        if (arabic) {
+          return pinches == 1 ? 'رشّة' : '${_arabicNum(pinches)} رشّات';
+        }
+        return pinches == 1 ? 'a pinch' : '$pinches pinches';
       default:
         return '${_trim(qty)} $unit';
     }
@@ -409,3 +415,11 @@ class Planner {
     return value.toStringAsFixed(1);
   }
 }
+
+const _numerals = '٠١٢٣٤٥٦٧٨٩';
+
+/// Arabic-Indic numerals for the labels this file builds itself.
+String _arabicNum(int value) => '$value'.split('').map((d) {
+  final digit = int.tryParse(d);
+  return digit == null ? d : _numerals[digit];
+}).join();

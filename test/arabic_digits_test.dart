@@ -71,7 +71,7 @@ void main() {
             continue;
           }
           // Wrapped in the converter: safe by construction.
-          if (RegExp(r'[dD]igits\(').hasMatch(literal) ||
+          if (RegExp(r'[dD]igits\(|[nN]um\(').hasMatch(literal) ||
               literal.contains('number(')) {
             continue;
           }
