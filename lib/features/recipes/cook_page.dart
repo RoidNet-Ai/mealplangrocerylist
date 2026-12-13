@@ -131,22 +131,28 @@ class _CookPageState extends State<CookPage> {
                               key: ValueKey('step-dot-$i'),
                               behavior: HitTestBehavior.opaque,
                               onTap: () => _pages.jumpToPage(i),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 8,
-                                ),
-                                child: Container(
-                                  height: 6,
-                                  margin: const EdgeInsets.symmetric(
-                                    horizontal: 2,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(3),
-                                    color: i <= _index
-                                        ? Theme.of(context).colorScheme.primary
-                                        : Theme.of(context)
-                                              .colorScheme
-                                              .surfaceContainerHighest,
+                              // The bar stays 6 px tall so the row of steps
+                              // reads as one line, but the thing a finger has
+                              // to hit is the whole 48 px strip around it. At
+                              // the stove a 22 px target is a miss.
+                              child: SizedBox(
+                                height: 48,
+                                child: Center(
+                                  child: Container(
+                                    height: 6,
+                                    margin: const EdgeInsets.symmetric(
+                                      horizontal: 2,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(3),
+                                      color: i <= _index
+                                          ? Theme.of(context)
+                                                .colorScheme
+                                                .primary
+                                          : Theme.of(context)
+                                                .colorScheme
+                                                .surfaceContainerHighest,
+                                    ),
                                   ),
                                 ),
                               ),
