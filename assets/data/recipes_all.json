@@ -5938,5 +5938,234 @@
       "en": "Check the largest piece of beef with a food thermometer: it should reach at least 71°C before serving.",
       "ar": "افحص أكبر قطعة لحم بميزان حرارة الطعام: يجب أن تصل إلى ٧١°م قبل التقديم."
     }
+  },
+  {
+    "id": "tmen_bagilla",
+    "name": {
+      "en": "Iraqi rice with white beans and dill",
+      "ar": "تمن بقيلة"
+    },
+    "desc": {
+      "en": "Short-grain rice steamed with white beans, dill and a dried lime, the everyday Iraqi pot.",
+      "ar": "تمن حبة قصيرة على البخار مع الفاصولياء البيضاء والشبت ولومي، قدر عراقي يومي."
+    },
+    "cuisine": "iraqi",
+    "tags": [
+      "rice",
+      "vegetarian",
+      "budget",
+      "one-pot",
+      "batch"
+    ],
+    "baseServings": 6,
+    "covers": 2,
+    "prepMin": 15,
+    "cookMin": 45,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "id": "short_rice",
+        "qty": 500,
+        "unit": "g"
+      },
+      {
+        "id": "white_beans_dry",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "id": "dill",
+        "qty": 1,
+        "unit": "bunch"
+      },
+      {
+        "id": "onion",
+        "qty": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "ghee",
+        "qty": 3,
+        "unit": "tbsp"
+      },
+      {
+        "id": "dried_lime",
+        "qty": 1,
+        "unit": "piece"
+      },
+      {
+        "id": "black_pepper",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "salt",
+        "qty": 2,
+        "unit": "tsp"
+      }
+    ],
+    "steps": {
+      "en": [
+        "Soak the beans overnight, then boil them 25 minutes until they give under a fingernail but still hold their shape. Drain them.",
+        "Rinse the rice in warm water until the water runs clear, then soak it 20 minutes and drain it well.",
+        "Melt the ghee in a wide pot and fry the chopped onion 8 minutes, until it is gold at the edges.",
+        "Stir in the beans, the chopped dill, the pierced dried lime, salt and pepper, then fold in the rice so it is coated in the ghee.",
+        "Pour in hot water to 1 cm above the rice, bring it to a boil, then cover and cook on the lowest heat 20 minutes without stirring.",
+        "Take it off the heat, lay a clean cloth under the lid and leave it 10 minutes, then fluff it with a fork and serve."
+      ],
+      "ar": [
+        "انقع الفاصولياء ليلة كاملة ثم اسلقها ٢٥ دقيقة حتى تلين تحت الظفر وتظل محتفظة بشكلها. صفّها.",
+        "اغسل التمن بماء دافئ حتى يصفو الماء، ثم انقعه ٢٠ دقيقة وصفّه جيدًا.",
+        "أذب السمنة في قدر واسع واقلِ البصل المفروم ٨ دقائق حتى يذهب لونه إلى الذهبي عند الأطراف.",
+        "أضف الفاصولياء والشبت المفروم واللومي المثقوب والملح والفلفل، ثم قلّب التمن فيه حتى يتغلف بالسمنة.",
+        "اسكب ماءً ساخنًا حتى يرتفع سنتيمترًا واحدًا فوق التمن، واتركه يغلي ثم غطِّ القدر واطهُ على أقل نار ٢٠ دقيقة دون تحريك.",
+        "ارفعه عن النار وضع قماشة نظيفة تحت الغطاء واتركه ١٠ دقائق، ثم فتّته بالشوكة وقدّمه."
+      ]
+    },
+    "tips": {
+      "en": "Fry the onion until its edges are gold, not pale: that colour is most of the flavour in a pot this plain.",
+      "ar": "اقلِ البصل حتى تذهب أطرافه إلى الذهبي لا أن يبقى باهتًا: ذلك اللون هو معظم طعم قدر بهذه البساطة."
+    },
+    "leftover": {
+      "en": "Keeps two days. Reheat with a splash of water in a covered pot, not in the microwave, which dries the rice.",
+      "ar": "يبقى يومين. سخّنه مع قليل من الماء في قدر مغطى لا في الميكروويف الذي يجفف التمن."
+    },
+    "allergens": [
+      "dairy"
+    ],
+    "cookSafety": {
+      "en": "The beans must be fully soft before serving: a firm bean stays hard in the stomach. Taste one, not the pot.",
+      "ar": "يجب أن تلين الفاصولياء تمامًا قبل التقديم: الحبة الصلبة تبقى ثقيلة على المعدة. تذوق واحدة لا القدر كله."
+    }
+  },
+  {
+    "id": "zurbian",
+    "name": {
+      "en": "Yemeni lamb zurbian",
+      "ar": "زربيان باللحم"
+    },
+    "desc": {
+      "en": "Lamb and potato under saffron rice, cooked in one pot and served with cold yogurt.",
+      "ar": "لحم وبطاطس تحت تمن بالزعفران، يُطهى في قدر واحد ويُقدّم مع لبن بارد."
+    },
+    "cuisine": "yemeni",
+    "tags": [
+      "lamb",
+      "rice",
+      "one-pot",
+      "batch",
+      "comfort"
+    ],
+    "baseServings": 6,
+    "covers": 2,
+    "prepMin": 25,
+    "cookMin": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "id": "lamb_shoulder",
+        "qty": 800,
+        "unit": "g"
+      },
+      {
+        "id": "basmati_rice",
+        "qty": 500,
+        "unit": "g"
+      },
+      {
+        "id": "potato",
+        "qty": 3,
+        "unit": "piece"
+      },
+      {
+        "id": "yogurt",
+        "qty": 300,
+        "unit": "g"
+      },
+      {
+        "id": "ghee",
+        "qty": 4,
+        "unit": "tbsp"
+      },
+      {
+        "id": "onion",
+        "qty": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "cardamom",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "cinnamon",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "turmeric",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "dried_lime",
+        "qty": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "saffron",
+        "qty": 1,
+        "unit": "pinch"
+      },
+      {
+        "id": "sultanas",
+        "qty": 50,
+        "unit": "g"
+      },
+      {
+        "id": "almonds",
+        "qty": 50,
+        "unit": "g"
+      },
+      {
+        "id": "salt",
+        "qty": 2,
+        "unit": "tsp"
+      }
+    ],
+    "steps": {
+      "en": [
+        "Soak the rice 20 minutes and drain it. Put the saffron in 3 tbsp of warm water.",
+        "Brown the lamb in 2 tbsp of the ghee in a heavy pot, 8 minutes, then add the onion and cook 6 minutes more.",
+        "Add the cardamom, cinnamon, turmeric, pierced dried limes and salt, cover with water and simmer 40 minutes, until the lamb is tender.",
+        "Cut the potato into thick rounds and fry them in the rest of the ghee until pale gold on both sides.",
+        "Lift the lamb out, lay the potato in the broth, put the lamb back on top and scatter the drained rice over it. Pour in the saffron water and enough hot broth to reach 1 cm above the rice.",
+        "Cover and cook on the lowest heat 25 minutes, then rest 10 minutes off the heat. Fry the sultanas and almonds in a dry pan and scatter them over. Serve the yogurt cold on the side."
+      ],
+      "ar": [
+        "انقع التمن ٢٠ دقيقة وصفّه. ضع الزعفران في ٣ ملاعق ماء دافئ.",
+        "حمّر اللحم في ملعقتين من السمنة في قدر ثقيل ٨ دقائق، ثم أضف البصل واطهُ ٦ دقائق أخرى.",
+        "أضف الهيل والقرفة والكركم واللومي المثقوب والملح، وغطِّ اللحم بالماء واطهُ ٤٠ دقيقة حتى يلين.",
+        "قطّع البطاطس حلقات سميكة واقلِها في بقية السمنة حتى تصفرّ من الجهتين.",
+        "أخرج اللحم ورتب البطاطس في المرقة وأعد اللحم فوقها ووزّع التمن المصفى فوق الكل. اسكب ماء الزعفران وما يكفي من المرقة الساخنة حتى يرتفع سنتيمترًا فوق التمن.",
+        "غطِّ القدر واطهُ على أقل نار ٢٥ دقيقة ثم اتركه ١٠ دقائق بعيدًا عن النار. حمّص الزبيب واللوز في مقلاة جافة ورشّه على الوجه. قدّم اللبن باردًا على حدة."
+      ]
+    },
+    "tips": {
+      "en": "Keep the heat at the lowest setting once the rice goes in. Zurbian catches at the bottom faster than maqluba because the potato sits directly on the flame.",
+      "ar": "أبقِ النار على أخفض درجة بعد وضع التمن. الزربيان يلتصق بالقاع أسرع من المقلوبة لأن البطاطس تلامس النار مباشرة."
+    },
+    "leftover": {
+      "en": "Reheat covered at 180°C for 15 minutes with a splash of water. Keep the yogurt out until the plate is hot.",
+      "ar": "سخّنه مغطى على ١٨٠° ١٥ دقيقة مع قليل من الماء. أبقِ اللبن بعيدًا حتى يسخن الطبق."
+    },
+    "allergens": [
+      "dairy",
+      "nuts"
+    ],
+    "cookSafety": {
+      "en": "Check the thickest piece of lamb with a food thermometer: it should reach at least 71°C before serving.",
+      "ar": "افحص أسمك قطعة لحم بميزان حرارة الطعام: يجب أن تصل إلى ٧١°م قبل التقديم."
+    }
   }
 ]
