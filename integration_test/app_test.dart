@@ -138,6 +138,11 @@ void main() {
     await tester.tap(find.text('قائمة التسوق'));
     await tester.pumpAndSettle();
     await shot('05-grocery');
+    // The pantry block fills the first screen, so the aisle headers and their
+    // rules are only in view once the list is scrolled. Keep that frame too.
+    await tester.drag(find.byType(ListView).first, const Offset(0, -560));
+    await tester.pumpAndSettle();
+    await shot('05b-grocery-aisles');
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
