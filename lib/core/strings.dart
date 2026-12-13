@@ -322,6 +322,12 @@ class S {
         )
       : '$n min';
 
+  /// How many recipes the list is showing. The noun agrees with the number,
+  /// so 53 takes the singular and 5 would take the plural.
+  String recipeCount(int n) => rtl
+      ? arCount(n, one: 'وصفة واحدة', two: 'وصفتان', few: 'وصفات', many: 'وصفة')
+      : '$n ${n == 1 ? 'recipe' : 'recipes'}';
+
   /// What a saved plan asks of you, in one line: how much shopping it is.
   String basketLine(int n) => rtl
       ? '${arCount(n, one: 'صنف واحد', two: 'صنفان', few: 'أصناف', many: 'صنفًا')} للتسوق'

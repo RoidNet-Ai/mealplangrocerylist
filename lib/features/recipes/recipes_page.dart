@@ -81,6 +81,21 @@ class _RecipesPageState extends State<RecipesPage> {
                 ],
               ),
             ),
+            // The size of the library, on the screen. It is the number the
+            // store listing claims, and the walk asserts it, so a data file
+            // that loses dishes is caught by a phone run and not only by the
+            // copy gate.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  s.recipeCount(recipes.length),
+                  key: const ValueKey('recipe-count'),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            ),
             const SizedBox(height: 8),
             Expanded(
               child: recipes.isEmpty

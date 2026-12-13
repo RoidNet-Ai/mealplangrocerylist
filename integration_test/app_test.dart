@@ -222,12 +222,30 @@ void main() {
     // The library is content, so it gets a frame of its own before the search
     // narrows it: the kitchens and the dish names are what a reader judges.
     await shot('07e-recipes-library');
+    // The library states its own size. 53 is the number the store copy claims,
+    // and the copy gate keeps the copy and the data in step, so a data file
+    // that loses dishes fails here on a phone as well as there.
+    expect(
+      find.text('٥٣ وصفة'),
+      findsOneWidget,
+      reason: 'the library is not the size the listing claims',
+    );
     // The library's first screen is all one kitchen, because that is the order
     // the file is in. Search for a dish from one of the newer kitchens so the
     // frame shows the label actually changing, not just a longer list.
     await tester.enterText(find.byType(TextField).first, 'كشري');
     await tester.pumpAndSettle();
     await shot('07f-recipes-egyptian');
+    // A dish from the last content pass, so the newest kitchens are seen on a
+    // phone and not only in the library list. Yemeni had two dishes before
+    // this pass and has four now.
+    await tester.enterText(find.byType(TextField).first, 'زربيان');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('زربيان باللحم'));
+    await tester.pumpAndSettle();
+    await shot('07g-recipes-yemeni');
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, 'كبة');
     await tester.pumpAndSettle();
     await tester.tap(find.text('كبة بالصينية'));

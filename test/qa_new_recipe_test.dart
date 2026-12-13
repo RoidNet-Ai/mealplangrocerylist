@@ -61,6 +61,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('الوصفات'));
     await tester.pumpAndSettle();
+    await shot('/downloads/meal-library-count.png');
     // The library is long now, so the search field is the honest way in.
     await tester.enterText(find.byType(TextField).first, 'فحسة');
     await tester.pumpAndSettle();
