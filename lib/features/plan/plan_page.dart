@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
+import '../../core/strings.dart';
 import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/planner.dart';
@@ -129,6 +130,18 @@ class PlanPage extends StatelessWidget {
                         : TextDirection.ltr,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
+                  // What the person would otherwise have to work out: a kitchen
+                  // with four dishes cannot fill a seven-night week, and the
+                  // planner quietly reaches into other kitchens. Saying so is
+                  // the difference between a plan and a surprise.
+                  if (_kitchenShortfall(plan, s) case final short?)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        short,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ),
                   const SizedBox(height: 12),
                   ...rows,
                 ],
@@ -189,6 +202,20 @@ class PlanPage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The line about a kitchen that could not fill the week, or null when it did.
+String? _kitchenShortfall(Plan plan, S s) {
+  if (plan.packId.isEmpty) return null;
+  final pots = plan.cookingSlots.length;
+  final fromKitchen =
+      plan.cookingSlots.where((slot) => slot.recipe.cuisine == plan.packId).length;
+  if (fromKitchen >= pots) return null;
+  return s.f('kitchen_short', [
+    s.digits(fromKitchen),
+    s.digits(pots),
+    s.t('pack_${plan.packId}'),
+  ]);
 }
 
 class _PotCard extends StatelessWidget {

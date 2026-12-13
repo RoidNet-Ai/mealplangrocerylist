@@ -118,14 +118,13 @@ class _PlanWizardPageState extends State<PlanWizardPage> {
       2 => _ChoiceQuestion(
         title: s.t('step_kitchen'),
         hint: s.t('step_kitchen_hint'),
+        // Every kitchen the library actually carries. The wizard offered two
+        // of the seven for a while, so Egyptian, Turkish, North African, Iraqi
+        // and Yemeni food could be reached only by picking Mixed and hoping.
+        // A test holds this list to the cuisines in the data.
         options: [
-          _Option(
-            'levantine',
-            s.t('pack_levantine'),
-            Icons.local_dining_outlined,
-          ),
-          _Option('gulf', s.t('pack_gulf'), Icons.rice_bowl_outlined),
-          _Option('none', s.t('pack_none'), Icons.shuffle),
+          for (final (id, icon) in _kitchens)
+            _Option(id, s.t('pack_$id'), icon),
         ],
         selected: _pack,
         onSelected: (v) => setState(() => _pack = v),
@@ -149,6 +148,19 @@ class _PlanWizardPageState extends State<PlanWizardPage> {
     };
   }
 }
+
+/// The kitchens a person can pick, in the order they are offered, and the icon
+/// each one carries. The ids are the cuisine values in assets/data.
+const _kitchens = <(String, IconData)>[
+  ('levantine', Icons.local_dining_outlined),
+  ('gulf', Icons.rice_bowl_outlined),
+  ('egyptian', Icons.soup_kitchen_outlined),
+  ('turkish', Icons.bakery_dining_outlined),
+  ('maghrebi', Icons.dinner_dining_outlined),
+  ('iraqi', Icons.set_meal_outlined),
+  ('yemeni', Icons.rice_bowl_outlined),
+  ('none', Icons.shuffle),
+];
 
 class _ProgressDots extends StatelessWidget {
   const _ProgressDots({required this.step, required this.total});
@@ -284,14 +296,23 @@ class _ChoiceQuestion extends StatelessWidget {
         const SizedBox(height: 8),
         Text(hint, style: theme.textTheme.bodyMedium),
         const SizedBox(height: 20),
-        for (final option in options) ...[
-          _OptionCard(
-            option: option,
-            selected: option.id == selected,
-            onTap: () => onSelected(option.id),
+        // Eight kitchens do not fit a phone screen, and a list that runs off
+        // the bottom hides the one a person came for.
+        Expanded(
+          child: ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              for (final option in options) ...[
+                _OptionCard(
+                  option: option,
+                  selected: option.id == selected,
+                  onTap: () => onSelected(option.id),
+                ),
+                const SizedBox(height: 10),
+              ],
+            ],
           ),
-          const SizedBox(height: 10),
-        ],
+        ),
       ],
     );
   }
