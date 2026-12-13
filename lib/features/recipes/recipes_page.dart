@@ -108,7 +108,7 @@ class _RecipesPageState extends State<RecipesPage> {
                             subtitle: Text(
                               '${s.minutes(recipe.totalMin)}، '
                               '${s.t(recipe.difficulty)}، '
-                              '${s.t(recipe.cuisine == 'gulf' ? 'pack_gulf' : 'pack_levantine')}',
+                              '${s.t('pack_${recipe.cuisine}')}',
                               // Starts with a numeral, so without a direction
                               // the line reads with the time on the wrong end.
                               textDirection: s.rtl

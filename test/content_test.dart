@@ -7,8 +7,8 @@ void main() {
   late ContentRepository repo;
   setUpAll(() async => repo = await ContentRepository.load());
 
-  test('library has at least 36 recipes, both cuisines present', () {
-    expect(repo.recipes.length, greaterThanOrEqualTo(36));
+  test('library has at least 45 recipes, both core cuisines present', () {
+    expect(repo.recipes.length, greaterThanOrEqualTo(45));
     expect(repo.recipes.where((r) => r.cuisine == 'levantine'), isNotEmpty);
     expect(repo.recipes.where((r) => r.cuisine == 'gulf'), isNotEmpty);
     expect(

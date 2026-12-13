@@ -142,6 +142,14 @@ void main() {
     await shot('04-plan');
     expectStatusBarContrast();
 
+    // The library is content, so it gets a frame of its own: the kitchens and
+    // the dish names are what a reader judges first.
+    await tester.tap(find.text('الوصفات'));
+    await tester.pumpAndSettle();
+    await shot('04b-recipes');
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('قائمة التسوق'));
     await tester.pumpAndSettle();
     await shot('05-grocery');
