@@ -142,14 +142,6 @@ void main() {
     await shot('04-plan');
     expectStatusBarContrast();
 
-    // The library is content, so it gets a frame of its own: the kitchens and
-    // the dish names are what a reader judges first.
-    await tester.tap(find.text('الوصفات'));
-    await tester.pumpAndSettle();
-    await shot('04b-recipes');
-    await tester.tap(find.byType(BackButton));
-    await tester.pumpAndSettle();
-
     await tester.tap(find.text('قائمة التسوق'));
     await tester.pumpAndSettle();
     await shot('05-grocery');
@@ -227,6 +219,9 @@ void main() {
     await tester.ensureVisible(find.text('الوصفات'));
     await tester.tap(find.text('الوصفات'));
     await tester.pumpAndSettle();
+    // The library is content, so it gets a frame of its own before the search
+    // narrows it: the kitchens and the dish names are what a reader judges.
+    await shot('07e-recipes-library');
     await tester.enterText(find.byType(TextField).first, 'كبة');
     await tester.pumpAndSettle();
     await tester.tap(find.text('كبة بالصينية'));
