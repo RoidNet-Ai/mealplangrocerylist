@@ -185,5 +185,27 @@ void main() {
     await tester.pumpAndSettle();
     check('grocery');
     checkIcons('grocery');
+
+    // The screens where a cook actually taps things.
+    // Drop the tree first: re-pumping the same widget keeps the route stack.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(MealPlanApp(storage: storage, repo: repo));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('الوصفات').first);
+    await tester.pumpAndSettle();
+    checkIcons('recipes');
+    final recipe = find.textContaining('مقلوبة').first;
+    if (recipe.evaluate().isNotEmpty) {
+      await tester.tap(recipe);
+      await tester.pumpAndSettle();
+      checkIcons('recipe');
+      final start = find.text('ابدأ الطهي');
+      if (start.evaluate().isNotEmpty) {
+        await tester.tap(start);
+        await tester.pumpAndSettle();
+        checkIcons('cook');
+      }
+    }
   });
 }
