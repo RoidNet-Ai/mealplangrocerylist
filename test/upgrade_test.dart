@@ -17,8 +17,13 @@ class TestOffers implements StoreOffers {
 }
 
 void main() {
+  // The prompt used to open on the last onboarding step. It does not any more,
+  // and the flag keeps the sheet shut even when the store would resolve an
+  // offer, so the outcome is the same whichever adapter is wired. The sheet
+  // itself is still exercised: with the flag off it must not draw, and it must
+  // not even ask the store.
   for (final available in [false, true]) {
-    testWidgets('optional final onboarding offer; available=$available', (
+    testWidgets('the purchase prompt stays shut; offer available=$available', (
       tester,
     ) async {
       final offers = TestOffers(
@@ -47,17 +52,11 @@ void main() {
       expect(offers.reads, 0);
       await tester.tap(find.text('Check item'));
       await tester.pumpAndSettle();
-      expect(offers.reads, 1);
-      if (available) {
-        expect(find.text('Unlock TEST'), findsOneWidget);
-        await tester.tap(find.text('Continue free'));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('Check item'));
-        await tester.pumpAndSettle();
-        expect(offers.reads, 1);
-      }
       expect(find.text(IapConfig.titleEn), findsNothing);
+      expect(find.text('Unlock TEST'), findsNothing);
+      expect(find.text('Continue free'), findsNothing);
       expect(find.text('Check item'), findsOneWidget);
+      expect(offers.reads, 0);
     });
   }
 }

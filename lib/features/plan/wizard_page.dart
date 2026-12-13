@@ -53,8 +53,9 @@ class _PlanWizardPageState extends State<PlanWizardPage> {
     final first = !app.storage.completedIntro && app.plan == null;
     await app.setPlan(plan);
     if (first) {
+      // No purchase prompt at the end of onboarding: nothing in this build is
+      // held back behind a payment, so there is nothing to offer here.
       await app.storage.finishIntro();
-      if (mounted) await app.upgrade.finishOnboarding(context, ar: app.s.rtl);
     }
     if (!mounted) return;
     Navigator.of(

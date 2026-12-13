@@ -27,7 +27,13 @@ class UpgradeOffer {
   final Future<bool> Function() restore;
 }
 
-/// Final onboarding step and explicit taps on real locked features only.
+/// The purchase sheet, and the two ways it could ever be reached.
+///
+/// Nothing in this build is held back and no store product exists, so no
+/// prompt may be shown: onboarding no longer calls this at all, and
+/// [IapConfig.promptEnabled] stops both entry points even if something calls
+/// them. The sheet itself is kept for the day a real product and a real gated
+/// feature exist together.
 class UpgradePrompt {
   UpgradePrompt(this.store);
   final StoreOffers store;
@@ -48,6 +54,8 @@ class UpgradePrompt {
       _show(context, ar: ar);
 
   Future<void> _show(BuildContext context, {required bool ar}) async {
+    // The one lock both entry points pass through. Off until a product exists.
+    if (!IapConfig.promptEnabled) return;
     if (_checking) return;
     _checking = true;
     UpgradeOffer? offer;

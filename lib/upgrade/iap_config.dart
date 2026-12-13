@@ -9,6 +9,15 @@
 /// line is bound to the library by test/upgrade_claim_test.dart, so adding or
 /// removing a recipe fails until this sentence is updated with it.
 abstract final class IapConfig {
+  /// Whether any purchase prompt may be shown.
+  ///
+  /// False, and it stays false until a store product exists AND something in
+  /// the app is actually held back behind it. Nothing is gated today and
+  /// NoStoreOffers.find() returns null, so a prompt could only advertise a
+  /// tier that does not exist. Onboarding no longer opens one at all; this
+  /// flag is the second lock, and test/no_paid_tier_test.dart fails if it is
+  /// turned on while the shipped adapter is still the stub.
+  static const bool promptEnabled = false;
   static const lifetimeId = 'meal_pack_lifetime';
   static const entitlementId = 'pro';
   static const titleEn = 'Meal Planner Plus';
