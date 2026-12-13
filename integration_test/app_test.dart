@@ -222,6 +222,12 @@ void main() {
     // The library is content, so it gets a frame of its own before the search
     // narrows it: the kitchens and the dish names are what a reader judges.
     await shot('07e-recipes-library');
+    // The library's first screen is all one kitchen, because that is the order
+    // the file is in. Search for a dish from one of the newer kitchens so the
+    // frame shows the label actually changing, not just a longer list.
+    await tester.enterText(find.byType(TextField).first, 'كشري');
+    await tester.pumpAndSettle();
+    await shot('07f-recipes-egyptian');
     await tester.enterText(find.byType(TextField).first, 'كبة');
     await tester.pumpAndSettle();
     await tester.tap(find.text('كبة بالصينية'));
