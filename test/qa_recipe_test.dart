@@ -12,6 +12,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   testWidgets('qa recipe shot', (tester) async {
+    // Render-only: the font paths below exist on this machine, not in CI.
+    if (Platform.environment['QA_SHOTS'] != '1') return;
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
