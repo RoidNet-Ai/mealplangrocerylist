@@ -6523,5 +6523,526 @@
       "gluten"
     ],
     "cookSafety": null
+  },
+  {
+    "id": "sfiha",
+    "name": {
+      "en": "Sfiha",
+      "ar": "صفيحة"
+    },
+    "desc": {
+      "en": "Open meat pies on a thin tray of dough, sharpened with tomato and pomegranate molasses.",
+      "ar": "أقراص لحم مفتوحة على عجين رقيق، يحدّها الطماطم ودبس الرمان."
+    },
+    "cuisine": "levantine",
+    "tags": [
+      "beef",
+      "bread",
+      "batch"
+    ],
+    "baseServings": 6,
+    "covers": 1,
+    "prepMin": 30,
+    "cookMin": 20,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "id": "flour",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "id": "yeast",
+        "qty": 7,
+        "unit": "g"
+      },
+      {
+        "id": "sugar",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "salt",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "beef_mince",
+        "qty": 500,
+        "unit": "g"
+      },
+      {
+        "id": "tomato",
+        "qty": 3,
+        "unit": "piece"
+      },
+      {
+        "id": "onion",
+        "qty": 1,
+        "unit": "piece"
+      },
+      {
+        "id": "tomato_paste",
+        "qty": 1,
+        "unit": "tbsp"
+      },
+      {
+        "id": "pomegranate_molasses",
+        "qty": 1,
+        "unit": "tbsp"
+      },
+      {
+        "id": "seven_spice",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "olive_oil",
+        "qty": 3,
+        "unit": "tbsp"
+      },
+      {
+        "id": "pine_nuts",
+        "qty": 30,
+        "unit": "g"
+      }
+    ],
+    "steps": {
+      "en": [
+        "Mix the flour, yeast, sugar and 1 tsp salt with 250 ml warm water and knead 8 minutes. Cover and leave 1 hour, until doubled.",
+        "Chop the tomatoes and onion small and drain them in a sieve for 10 minutes, pressing the water out: wet filling makes a soggy base.",
+        "Mix the drained vegetables with the mince, tomato paste, pomegranate molasses, seven spice, 1 tsp salt and the pine nuts.",
+        "Divide the dough into 12 balls and roll each into a thin oval. Lay them on oiled trays.",
+        "Spread the filling thinly over each, leaving a rim, and press it flat with the back of a spoon.",
+        "Bake at 220°C for 15 to 18 minutes, until the edges are golden and the meat is cooked through."
+      ],
+      "ar": [
+        "اخلط الطحين والخميرة والسكر وملعقة صغيرة ملح مع ٢٥٠ مل ماء فاتر واعجن ٨ دقائق. غطّه واتركه ساعة حتى يتضاعف.",
+        "افرم الطماطم والبصل فرمًا ناعمًا وصفّهما في مصفاة ١٠ دقائق مع الضغط لإخراج الماء: الحشوة المبللة تجعل القاعدة طرية.",
+        "اخلط الخضار المصفاة مع اللحمة المفرومة ومعجون الطماطم ودبس الرمان والبهارات السبع وملعقة صغيرة ملح والصنوبر.",
+        "اقسم العجين إلى ١٢ كرة وافرد كل واحدة بيضاويًا رقيقًا، ورتبها في صواني مدهونة.",
+        "افرد الحشوة عليها رقيقة مع ترك حافة، واضغطها بالظهر الملعقة حتى تتسطح.",
+        "اخبزها على ٢٢٠°م من ١٥ إلى ١٨ دقيقة حتى تصفرّ الحواف وينضج اللحم."
+      ]
+    },
+    "tips": {
+      "en": "Drain the filling properly; a spoonful of water in the mix turns the middle of every pie limp.",
+      "ar": "صفِّ الحشوة جيدًا؛ ملعقة ماء في الخليط تجعل وسط كل قرص طريًا."
+    },
+    "leftover": {
+      "en": "Keeps 2 days chilled and reheats well in a hot oven for 5 minutes; the microwave softens the pastry.",
+      "ar": "تبقى يومين في الثلاجة وتُسخَّن جيدًا في فرن ساخن ٥ دقائق؛ الميكروويف يطري العجين."
+    },
+    "allergens": [
+      "gluten",
+      "nuts"
+    ],
+    "cookSafety": {
+      "en": "Check the largest piece of beef with a food thermometer: it should reach at least 71°C before serving.",
+      "ar": "افحص أكبر قطعة لحم بميزان حرارة الطعام: يجب أن تصل إلى ٧١°م قبل التقديم."
+    }
+  },
+  {
+    "id": "fattoush",
+    "name": {
+      "en": "Fattoush",
+      "ar": "فتوش"
+    },
+    "desc": {
+      "en": "Crisp summer salad with toasted pita and sumac, dressed at the table.",
+      "ar": "سلطة صيفية مقرمشة مع خبز محمّص وسمّاق، تُتبَّل على المائدة."
+    },
+    "cuisine": "levantine",
+    "tags": [
+      "vegetarian",
+      "quick",
+      "green"
+    ],
+    "baseServings": 4,
+    "covers": 1,
+    "prepMin": 20,
+    "cookMin": 8,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "id": "lettuce",
+        "qty": 1,
+        "unit": "piece"
+      },
+      {
+        "id": "tomato",
+        "qty": 3,
+        "unit": "piece"
+      },
+      {
+        "id": "cucumber",
+        "qty": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "spring_onion",
+        "qty": 4,
+        "unit": "piece"
+      },
+      {
+        "id": "parsley",
+        "qty": 1,
+        "unit": "bunch"
+      },
+      {
+        "id": "mint_fresh",
+        "qty": 1,
+        "unit": "bunch"
+      },
+      {
+        "id": "pita_bread",
+        "qty": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "sumac",
+        "qty": 2,
+        "unit": "tsp"
+      },
+      {
+        "id": "olive_oil",
+        "qty": 4,
+        "unit": "tbsp"
+      },
+      {
+        "id": "lemon",
+        "qty": 1,
+        "unit": "piece"
+      },
+      {
+        "id": "salt",
+        "qty": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": {
+      "en": [
+        "Tear the pita into bite-sized pieces and toast them in a dry pan or a hot oven for 8 minutes, until they are dry and crisp.",
+        "Wash and dry the lettuce well, then tear it into a bowl: a wet leaf keeps the dressing off.",
+        "Cut the tomatoes into wedges and the cucumber into thick half-moons. Slice the spring onions.",
+        "Chop the parsley and mint coarsely and add them with the vegetables.",
+        "Whisk the lemon juice, olive oil, sumac and salt in a cup and taste it: it should be sharp.",
+        "Add the bread just before serving and toss everything with the dressing at the table."
+      ],
+      "ar": [
+        "قطّع الخبز إلى قطع صغيرة وحمّصه في مقلاة جافة أو فرن ساخن ٨ دقائق حتى يجف ويقرمش.",
+        "اغسل الخس وجففه جيدًا ثم قطّعه بيدك في وعاء: الورقة المبللة تمنع الصلصة من الالتصاق.",
+        "قطّع الطماطم إلى أنصاف والخيار إلى شرائح سميكة، واشرح البصل الأخضر.",
+        "افرم البقدونس والنعناع فرمًا خشنًا وأضفهما إلى الخضار.",
+        "اخفق عصير الليمون وزيت الزيتون والسمّاق والملح في كوب وتذوّق: يجب أن يكون حادًا.",
+        "أضف الخبز قبل التقديم مباشرة وقلّب الكل مع الصلصة على المائدة."
+      ]
+    },
+    "tips": {
+      "en": "Everything can be prepared an hour ahead except the bread: pita in dressing softens in minutes.",
+      "ar": "يمكن تحضير كل شيء قبل ساعة إلا الخبز: الخبز في الصلصة يطرى في دقائق."
+    },
+    "leftover": {
+      "en": "Does not keep. Make it in the bowl you will serve it in and finish it.",
+      "ar": "لا يبقى. حضّره في وعاء التقديم نفسه وأنهِه."
+    },
+    "allergens": [
+      "gluten"
+    ],
+    "cookSafety": null
+  },
+  {
+    "id": "luqaimat",
+    "name": {
+      "en": "Luqaimat",
+      "ar": "لقيمات"
+    },
+    "desc": {
+      "en": "Crisp little yeast dumplings, fried and drowned in date syrup.",
+      "ar": "كرات صغيرة هشة بالخميرة، تُقلى وتُغرق في دبس التمر."
+    },
+    "cuisine": "gulf",
+    "tags": [
+      "breakfast",
+      "quick"
+    ],
+    "baseServings": 6,
+    "covers": 1,
+    "prepMin": 15,
+    "cookMin": 20,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "id": "flour",
+        "qty": 300,
+        "unit": "g"
+      },
+      {
+        "id": "yeast",
+        "qty": 7,
+        "unit": "g"
+      },
+      {
+        "id": "sugar",
+        "qty": 1,
+        "unit": "tbsp"
+      },
+      {
+        "id": "cardamom",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "saffron",
+        "qty": 1,
+        "unit": "pinch"
+      },
+      {
+        "id": "salt",
+        "qty": 1,
+        "unit": "pinch"
+      },
+      {
+        "id": "yogurt",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "id": "vegetable_oil",
+        "qty": 1,
+        "unit": "ml"
+      },
+      {
+        "id": "date_syrup",
+        "qty": 100,
+        "unit": "ml"
+      },
+      {
+        "id": "sesame",
+        "qty": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": {
+      "en": [
+        "Mix the flour, yeast, sugar, cardamom, saffron and salt with the yogurt and 200 ml warm water into a thick, sticky batter.",
+        "Cover and leave 1 hour in a warm place, until it is bubbly and has risen.",
+        "Heat the oil for frying to 170°C in a deep pan, no more than half full.",
+        "Drop spoonfuls of batter in with a second spoon, keeping your hands clear of the oil, and fry 4 minutes until deep gold.",
+        "Lift them out onto a rack, not paper: paper steams them and they lose their crunch.",
+        "Warm the date syrup, pour it over the hot dumplings and scatter the sesame."
+      ],
+      "ar": [
+        "اخلط الطحين والخميرة والسكر والهيل والزعفران والملح مع اللبن و٢٠٠ مل ماء فاتر حتى تتكون عجينة ثخينة لزجة.",
+        "غطِّها واتركها ساعة في مكان دافئ حتى تنتفخ وتظهر فيها فقاعات.",
+        "سخّن زيت القلي إلى ١٧٠°م في قدر عميق، ولا تملأه أكثر من نصفه.",
+        "أنزل العجين بملعقة ثانية على شكل كرات، وأبعد يديك عن الزيت، واقلِ ٤ دقائق حتى تصفرّ غامقًا.",
+        "ارفعها على شبكة لا على ورق: الورق يبخّرها فتفقد قرمشتها.",
+        "سخّن دبس التمر واسكبه على الكرات الساخنة وانثر السمسم."
+      ]
+    },
+    "tips": {
+      "en": "The batter should be too sticky to shape: dropped from a spoon, not rolled by hand.",
+      "ar": "يجب أن تكون العجينة ألزج من أن تُشكَّل باليد: تُنزل بالملعقة لا تُكوَّر."
+    },
+    "leftover": {
+      "en": "Best in the first hour. Reheated they are bread, not luqaimat.",
+      "ar": "أفضلها في الساعة الأولى. تسخينها يجعلها خبزًا لا لقيمات."
+    },
+    "allergens": [
+      "gluten",
+      "dairy",
+      "sesame"
+    ],
+    "cookSafety": null
+  },
+  {
+    "id": "bessara",
+    "name": {
+      "en": "Bessara",
+      "ar": "بصارة"
+    },
+    "desc": {
+      "en": "Egyptian fava bean dip, cheap and filling, with fried onion and cumin.",
+      "ar": "غموس فول مصري رخيص ومشبع، مع بصل مقلي وكمون."
+    },
+    "cuisine": "egyptian",
+    "tags": [
+      "vegetarian",
+      "budget",
+      "breakfast"
+    ],
+    "baseServings": 4,
+    "covers": 2,
+    "prepMin": 10,
+    "cookMin": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "id": "fava_beans_dry",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "id": "onion",
+        "qty": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "garlic",
+        "qty": 4,
+        "unit": "clove"
+      },
+      {
+        "id": "cumin",
+        "qty": 2,
+        "unit": "tsp"
+      },
+      {
+        "id": "olive_oil",
+        "qty": 4,
+        "unit": "tbsp"
+      },
+      {
+        "id": "salt",
+        "qty": 2,
+        "unit": "tsp"
+      },
+      {
+        "id": "lemon",
+        "qty": 1,
+        "unit": "piece"
+      },
+      {
+        "id": "chili_flakes",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "pita_bread",
+        "qty": 2,
+        "unit": "piece"
+      }
+    ],
+    "steps": {
+      "en": [
+        "Soak the beans overnight in plenty of cold water, then drain them.",
+        "Boil them in fresh water for 10 minutes hard, then lower the heat and simmer 30 minutes until they mash easily.",
+        "Fry the sliced onions in 2 tbsp olive oil for 12 minutes, until dark and sweet, and keep half for the top.",
+        "Add the crushed garlic and cumin to the pan for a minute, then the drained beans and 1 tsp salt.",
+        "Mash or blend with enough of the cooking water to make a thick dip, then sharpen it with lemon juice.",
+        "Serve in a bowl with the reserved onion, chili flakes and a pour of olive oil, and bread alongside."
+      ],
+      "ar": [
+        "انقع الفول ليلة كاملة في ماء بارد كثير ثم صفّه.",
+        "اسلقه في ماء جديد ١٠ دقائق بقوة، ثم خفّف النار واتركه ٣٠ دقيقة حتى يسهل هرسه.",
+        "اقلِ البصل المشرّح في ملعقتين زيت زيتون ١٢ دقيقة حتى يغمق ويحلو، واحفظ نصفه للوجه.",
+        "أضف الثوم المهروس والكمون إلى المقلاة دقيقة، ثم الفول المصفى وملعقة صغيرة ملح.",
+        "اهرسه أو اخلطه بقليل من ماء السلق حتى يصير غموسًا ثخينًا، ثم حِدّه بعصير الليمون.",
+        "قدّمه في وعاء مع البصل المحفوظ والشطة ورشة زيت زيتون، والخبز إلى جانبه."
+      ]
+    },
+    "tips": {
+      "en": "Dried fava needs the hard ten minutes at the start, like every pulse; skipping it leaves the skins tough.",
+      "ar": "الفول اليابس يحتاج عشر دقائق قوية في البداية ككل البقول؛ تركها يبقي القشور قاسية."
+    },
+    "leftover": {
+      "en": "Keeps 3 days chilled and thickens; loosen it with water when reheating.",
+      "ar": "يبقى ٣ أيام في الثلاجة ويثخن؛ خففه بالماء عند التسخين."
+    },
+    "allergens": [
+      "gluten"
+    ],
+    "cookSafety": null
+  },
+  {
+    "id": "msemen",
+    "name": {
+      "en": "Msemen",
+      "ar": "مسمن"
+    },
+    "desc": {
+      "en": "Layered Moroccan flatbreads, folded like an envelope and cooked in a pan.",
+      "ar": "رقائق مغربية مطوية كالمظروف، تُطهى في المقلاة."
+    },
+    "cuisine": "maghrebi",
+    "tags": [
+      "bread",
+      "breakfast",
+      "batch"
+    ],
+    "baseServings": 6,
+    "covers": 1,
+    "prepMin": 30,
+    "cookMin": 20,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "id": "flour",
+        "qty": 500,
+        "unit": "g"
+      },
+      {
+        "id": "semolina",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "id": "salt",
+        "qty": 2,
+        "unit": "tsp"
+      },
+      {
+        "id": "yeast",
+        "qty": 3,
+        "unit": "g"
+      },
+      {
+        "id": "vegetable_oil",
+        "qty": 100,
+        "unit": "ml"
+      },
+      {
+        "id": "butter",
+        "qty": 50,
+        "unit": "g"
+      },
+      {
+        "id": "honey",
+        "qty": 3,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": {
+      "en": [
+        "Mix the flour, semolina, salt and yeast with 300 ml warm water into a soft dough, then knead 10 minutes.",
+        "Divide into 8 balls, coat each in oil and rest them covered for 20 minutes.",
+        "Oil the worktop and flatten a ball into a thin square with your palm, stretching it as thin as it will go without tearing.",
+        "Dot with butter, fold the square in three, then in three again, and set it aside while you shape the rest.",
+        "Flatten each folded square again to 5 mm and cook in a dry hot pan for 3 minutes a side, until it is spotted and crisp.",
+        "Brush with butter and serve warm with honey."
+      ],
+      "ar": [
+        "اخلط الطحين والسمولينا والملح والخميرة مع ٣٠٠ مل ماء فاتر حتى تتكون عجينة لينة، ثم اعجن ١٠ دقائق.",
+        "اقسمها إلى ٨ كرات، ودهّن كل واحدة بالزيت واتركها مغطاة ٢٠ دقيقة.",
+        "ادهن سطح العمل وافرد الكرة بمئة يدك إلى مربع رقيق، ومدّها ما استطعت دون أن تتمزق.",
+        "ضع الزبدة نقاطًا واطوِ المربع ثلاث طيات ثم ثلاثًا أخرى، وضعه جانبًا وأكمل البقية.",
+        "افرد كل مربع مطوي إلى ٥ ملم واطهه في مقلاة ساخنة جافة ٣ دقائق لكل وجه حتى ينقط ويقرمش.",
+        "ادهنه بالزبدة وقدّمه دافئًا مع العسل."
+      ]
+    },
+    "tips": {
+      "en": "The dough is easier to stretch when it is oily and rested; a tear now is a hole in the bread later.",
+      "ar": "العجين يتمدد أسهل وهو مدهون ومرتاح؛ التمزق الآن ثقب في الخبز لاحقًا."
+    },
+    "leftover": {
+      "en": "Keeps 2 days and refreshes in a dry pan for a minute; it firms up cold, which is expected.",
+      "ar": "يبقى يومين وينتعش في مقلاة جافة دقيقة؛ يتماسك باردًا وهذا طبيعي."
+    },
+    "allergens": [
+      "gluten",
+      "dairy"
+    ],
+    "cookSafety": null
   }
 ]
