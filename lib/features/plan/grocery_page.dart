@@ -234,12 +234,16 @@ class _GroceryPageState extends State<GroceryPage> {
               const SizedBox(height: 12),
             ],
             for (final entry in byAisle.entries) ...[
-              _SectionHeader(title: s.aisle(entry.key)),
-              for (final row in entry.value)
+              _SectionHeader(title: s.aisle(entry.key), rule: true),
+              for (final row in entry.value) ...[
                 CheckboxListTile(
                   value: checked.contains(row.ingredientId),
                   onChanged: (_) => app.toggleChecked(plan, row.ingredientId),
                   controlAffinity: ListTileControlAffinity.leading,
+                  contentPadding: const EdgeInsetsDirectional.only(
+                    start: 4,
+                    end: 4,
+                  ),
                   title: Text(
                     app.repo.ingredient(row.ingredientId).name(s.code),
                   ),
@@ -264,7 +268,7 @@ class _GroceryPageState extends State<GroceryPage> {
                         onPressed: () => editAmount(context, app, plan, row),
                         style: TextButton.styleFrom(
                           padding: EdgeInsets.zero,
-                          minimumSize: const Size(0, 26),
+                          minimumSize: const Size(0, 18),
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           visualDensity: VisualDensity.compact,
                         ),
@@ -288,6 +292,16 @@ class _GroceryPageState extends State<GroceryPage> {
                     ],
                   ),
                 ),
+                if (!identical(row, entry.value.last))
+                  Divider(
+                    height: 1,
+                    thickness: 1,
+                    indent: 12,
+                    endIndent: 12,
+                    color: Theme.of(context).colorScheme.outlineVariant
+                        .withValues(alpha: 0.6),
+                  ),
+              ],
               const SizedBox(height: 12),
             ],
           ],
@@ -519,10 +533,14 @@ class _GroceryPageState extends State<GroceryPage> {
 }
 
 class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({required this.title, this.subtitle});
+  const _SectionHeader({required this.title, this.subtitle, this.rule = false});
 
   final String title;
   final String? subtitle;
+
+  /// An aisle header draws a hairline under itself, so the eye can tell one
+  /// aisle from the next once the rows are tight.
+  final bool rule;
 
   @override
   Widget build(BuildContext context) {
@@ -539,6 +557,13 @@ class _SectionHeader extends StatelessWidget {
                 subtitle!,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
+            ),
+          if (rule) const SizedBox(height: 6),
+          if (rule)
+            Divider(
+              height: 1,
+              thickness: 1,
+              color: Theme.of(context).colorScheme.outlineVariant,
             ),
         ],
       ),
