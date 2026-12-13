@@ -5434,5 +5434,509 @@
       "en": "A thick porridge spits as it bubbles. Stir with a long spoon and keep your face back from the pot.",
       "ar": "العصيدة الثخينة تتناثر أثناء الغليان. حرّك بملعقة طويلة وأبعد وجهك عن القدر."
     }
+  },
+  {
+    "id": "reqaq_beef",
+    "name": {
+      "en": "Beef reqaq bake",
+      "ar": "رقاق باللحمة"
+    },
+    "desc": {
+      "en": "Paper-thin pastry sheets layered with spiced minced beef and tomato, baked until the edges crisp.",
+      "ar": "رقائق عجين رقيقة تُرتب مع لحم مفروم متبل وطماطم وتُخبز حتى تتقرمش الأطراف."
+    },
+    "cuisine": "egyptian",
+    "tags": [
+      "beef",
+      "baked",
+      "tray",
+      "batch",
+      "comfort"
+    ],
+    "baseServings": 6,
+    "covers": 2,
+    "prepMin": 30,
+    "cookMin": 40,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "id": "flour",
+        "qty": 300,
+        "unit": "g"
+      },
+      {
+        "id": "milk",
+        "qty": 200,
+        "unit": "ml"
+      },
+      {
+        "id": "ghee",
+        "qty": 50,
+        "unit": "g"
+      },
+      {
+        "id": "beef_mince",
+        "qty": 500,
+        "unit": "g"
+      },
+      {
+        "id": "onion",
+        "qty": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "tomato_paste",
+        "qty": 2,
+        "unit": "tbsp"
+      },
+      {
+        "id": "canned_tomatoes",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "id": "cinnamon",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "black_pepper",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "salt",
+        "qty": 2,
+        "unit": "tsp"
+      },
+      {
+        "id": "stock_cube",
+        "qty": 1,
+        "unit": "piece"
+      },
+      {
+        "id": "vegetable_oil",
+        "qty": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": {
+      "en": [
+        "Mix the flour, 1 tsp of the salt and the milk into a soft dough, adding water a spoon at a time if it stays dry. Rest it covered for 20 minutes.",
+        "Divide into 12 balls and roll each one on a floured surface until it is as thin as paper and almost see-through.",
+        "Fry the chopped onion in the oil until soft, add the mince and cook until no pink is left, then stir in the tomato paste, canned tomatoes, cinnamon, pepper and the crumbled stock cube. Simmer 10 minutes.",
+        "Brush a baking dish with the ghee and lay in four sheets, overlapping. Spread a third of the meat over them, then repeat twice.",
+        "Brush the top with what is left of the ghee and bake at 200°C for 25 to 30 minutes, until the top is deep gold.",
+        "Rest 10 minutes before cutting so the layers hold together."
+      ],
+      "ar": [
+        "اعجن الطحين مع ملعقة صغيرة من الملح والحليب حتى تتكون عجينة لينة، وأضف الماء ملعقة ملعقة إن بقيت جافة. اتركها مغطاة ٢٠ دقيقة.",
+        "اقسم العجينة إلى ١٢ كرة وافرد كل كرة على سطح مرشوش بالطحين حتى تصبح رقيقة كالورق تكاد تشف.",
+        "اقلِ البصل المفروم في الزيت حتى يلين، أضف اللحم المفروم وقلّبه حتى يختفي لونه الوردي، ثم أضف معجون الطماطم والطماطم المعلبة والقرفة والفلفل ومكعب المرق المفتت. اتركه ١٠ دقائق.",
+        "ادهن صينية بالدهن الحيواني ورتب فيها أربع رقائق متداخلة، ثم افرد ثلث الحشوة فوقها، وكرر ذلك مرتين.",
+        "ادهن الوجه بما بقي من الدهن واخبزها على ٢٠٠° من ٢٥ إلى ٣٠ دقيقة حتى يصبح الوجه ذهبيًا غامقًا.",
+        "اتركها ١٠ دقائق قبل التقطيع حتى تثبت الطبقات."
+      ]
+    },
+    "tips": {
+      "en": "Patch any torn sheet with a small piece of another and press it down: a gap lets the meat dry out in the oven.",
+      "ar": "أصلح أي رقاقة تمزقت بقطعة صغيرة من رقاقة أخرى واضغط عليها: الفتحة تجعل اللحم يجف في الفرن."
+    },
+    "leftover": {
+      "en": "Reheat it covered at 180°C for 12 minutes. A microwave softens the top and loses the crisp edge.",
+      "ar": "سخّنه مغطى على ١٨٠° ١٢ دقيقة. الميكروويف يلين الوجه ويفقد قرمشته."
+    },
+    "allergens": [
+      "gluten",
+      "dairy"
+    ],
+    "cookSafety": {
+      "en": "Before serving, check the middle with a food thermometer: it should reach at least 74°C.",
+      "ar": "قبل التقديم، افحص الوسط بميزان حرارة الطعام: يجب أن يصل إلى ٧٤°م على الأقل."
+    }
+  },
+  {
+    "id": "karniyarik",
+    "name": {
+      "en": "Karniyarik stuffed aubergines",
+      "ar": "كرنيا ريك بالباذنجان"
+    },
+    "desc": {
+      "en": "Aubergines hollowed out, filled with minced beef, tomato and pepper, and baked in a little sauce.",
+      "ar": "باذنجان يُفرّغ ويُحشى بلحم مفروم وطماطم وفلفل ثم يُخبز في قليل من الصلصة."
+    },
+    "cuisine": "turkish",
+    "tags": [
+      "beef",
+      "tray",
+      "baked",
+      "stuffed",
+      "batch"
+    ],
+    "baseServings": 6,
+    "covers": 2,
+    "prepMin": 30,
+    "cookMin": 45,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "id": "eggplant",
+        "qty": 6,
+        "unit": "piece"
+      },
+      {
+        "id": "beef_mince",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "id": "onion",
+        "qty": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "garlic",
+        "qty": 3,
+        "unit": "clove"
+      },
+      {
+        "id": "tomato",
+        "qty": 3,
+        "unit": "piece"
+      },
+      {
+        "id": "bell_pepper",
+        "qty": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "tomato_paste",
+        "qty": 1,
+        "unit": "tbsp"
+      },
+      {
+        "id": "canned_tomatoes",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "id": "parsley",
+        "qty": 1,
+        "unit": "bunch"
+      },
+      {
+        "id": "olive_oil",
+        "qty": 4,
+        "unit": "tbsp"
+      },
+      {
+        "id": "paprika",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "black_pepper",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "salt",
+        "qty": 2,
+        "unit": "tsp"
+      }
+    ],
+    "steps": {
+      "en": [
+        "Cut a slit down the length of each aubergine without cutting through it, then fry them in the olive oil until the skin softens, about 8 minutes, turning once.",
+        "Lift them onto kitchen paper. When cool enough to handle, open the slit and scoop out some of the flesh, leaving a wall thick enough to hold the filling.",
+        "Chop the scooped flesh and fry it with the onion for 6 minutes, then add the garlic, paprika and pepper for 1 minute.",
+        "Add the mince and cook until no pink is left, then the tomato paste, the chopped tomato, canned tomatoes, salt and pepper. Simmer 12 minutes and stir in the chopped parsley.",
+        "Fill each aubergine, lay them in a dish, pour the rest of the sauce around them and add 100 ml of hot water.",
+        "Bake at 190°C for 30 minutes, until the tops brown. Rest 10 minutes before serving."
+      ],
+      "ar": [
+        "اشقّ كل حبة باذنجان طوليًا دون أن تقطعها، ثم اقلِها في زيت الزيتون حتى تلين القشرة، نحو ٨ دقائق مع تقليبها مرة.",
+        "ارفعها على ورق مطبخ. حين تبرد بما يكفي، افتح الشق وافرغ بعض اللب واترك جدارًا سميكًا يحمل الحشوة.",
+        "افرم اللب الذي أفرغته واقلِه مع البصل ٦ دقائق، ثم أضف الثوم والبابريكا والفلفل دقيقة.",
+        "أضف اللحم المفروم وقلّبه حتى يختفي لونه الوردي، ثم معجون الطماطم والطماطم المفرومة والمعلبة والملح والفلفل. اتركه ١٢ دقيقة ثم أضف البقدونس المفروم.",
+        "احشُ كل حبة باذنجان ورتبها في صينية، واسكب بقية الصلصة حولها وأضف ١٠٠ مل ماء ساخن.",
+        "اخبزها على ١٩٠° ٣٠ دقيقة حتى يتحمر الوجه. اتركها ١٠ دقائق قبل التقديم."
+      ]
+    },
+    "tips": {
+      "en": "Salting the aubergines for 15 minutes before frying pulls out water and stops them turning to mush.",
+      "ar": "تمليح الباذنجان ١٥ دقيقة قبل القلي يسحب ماءه ويمنعه من أن يصبح طريًا أكثر من اللازم."
+    },
+    "leftover": {
+      "en": "Keeps two days in the fridge. Reheat covered at 180°C for 15 minutes; uncovered, the filling dries out.",
+      "ar": "يبقى يومين في الثلاجة. سخّنه مغطى على ١٨٠° ١٥ دقيقة؛ بلا غطاء تجف الحشوة."
+    },
+    "allergens": [],
+    "cookSafety": {
+      "en": "Before serving, check the thickest part of the filling with a food thermometer: it should reach at least 74°C.",
+      "ar": "قبل التقديم، افحص أسمك جزء من الحشوة بميزان حرارة الطعام: يجب أن يصل إلى ٧٤°م على الأقل."
+    }
+  },
+  {
+    "id": "couscous_khudra",
+    "name": {
+      "en": "Couscous with seven vegetables",
+      "ar": "كسكس بالخضر"
+    },
+    "desc": {
+      "en": "Steamed couscous with lamb, carrot, pumpkin and chickpeas in a light spiced broth.",
+      "ar": "كسكس على البخار مع لحم وجزر وقرع وحمص في مرقة خفيفة بالبهارات."
+    },
+    "cuisine": "maghrebi",
+    "tags": [
+      "lamb",
+      "stew",
+      "grain",
+      "batch",
+      "comfort"
+    ],
+    "baseServings": 6,
+    "covers": 2,
+    "prepMin": 20,
+    "cookMin": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "id": "couscous",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "id": "lamb_shoulder",
+        "qty": 600,
+        "unit": "g"
+      },
+      {
+        "id": "chickpeas_dry",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "id": "onion",
+        "qty": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "carrot",
+        "qty": 3,
+        "unit": "piece"
+      },
+      {
+        "id": "zucchini",
+        "qty": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "pumpkin",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "id": "tomato_paste",
+        "qty": 2,
+        "unit": "tbsp"
+      },
+      {
+        "id": "cumin",
+        "qty": 2,
+        "unit": "tsp"
+      },
+      {
+        "id": "coriander_ground",
+        "qty": 2,
+        "unit": "tsp"
+      },
+      {
+        "id": "turmeric",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "chili_flakes",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "olive_oil",
+        "qty": 3,
+        "unit": "tbsp"
+      },
+      {
+        "id": "salt",
+        "qty": 2,
+        "unit": "tsp"
+      },
+      {
+        "id": "cilantro",
+        "qty": 1,
+        "unit": "bunch"
+      }
+    ],
+    "steps": {
+      "en": [
+        "Soak the chickpeas overnight in cold water. A can works too: add it in the last 10 minutes instead.",
+        "Brown the lamb in the olive oil in a heavy pot, 6 minutes, then add the chopped onion and cook 5 minutes more.",
+        "Stir in the tomato paste, cumin, coriander, turmeric, chili flakes and salt, cover with 1.5 litres of water and simmer 40 minutes.",
+        "Add the carrot and chickpeas and cook 10 minutes, then the pumpkin and zucchini and cook 8 minutes more, until the lamb gives way under a fork.",
+        "Steam the couscous over the broth for the time on its packet, then fluff it with a fork and a spoon of olive oil so no clumps remain.",
+        "Pile the couscous on a wide plate, make a hollow in the middle, spoon the meat and vegetables in and ladle broth over. Scatter the coriander."
+      ],
+      "ar": [
+        "انقع الحمص ليلة كاملة في ماء بارد. يمكن استخدام الحمص المعلب: أضفه في آخر ١٠ دقائق بدلًا من ذلك.",
+        "حمّر اللحم في زيت الزيتون في قدر ثقيل ٦ دقائق، ثم أضف البصل المفروم واطهُ ٥ دقائق أخرى.",
+        "أضف معجون الطماطم والكمون والكزبرة والكركم والشطة والملح، وغطِّ اللحم بـ١٫٥ لتر ماء واطهُ ٤٠ دقيقة.",
+        "أضف الجزر والحمص واطهُ ١٠ دقائق، ثم القرع والكوسا واطهُ ٨ دقائق أخرى حتى يذوب اللحم تحت الشوكة.",
+        "بخّر الكسكس فوق المرقة للمدة المكتوبة على عبوته، ثم فتّته بالشوكة وبملعقة زيت زيتون حتى لا تبقى كتل.",
+        "كوّم الكسكس في صحن واسع واعمل حفرة في وسطه، ضع اللحم والخضر فيها واسكب المرقة فوقها. رشّ الكزبرة."
+      ]
+    },
+    "tips": {
+      "en": "Couscous steams rather than boils: sitting it in water turns it into a paste.",
+      "ar": "الكسكس يُبخّر ولا يُسلق: تركه في الماء يحوله إلى عجين."
+    },
+    "leftover": {
+      "en": "Keep the grain and the broth apart. Mixed, the couscous swells overnight and the plate turns heavy.",
+      "ar": "احفظ الكسكس والمرقة منفصلين. مختلطان ينتفخ الكسكس ليلًا ويثقل الطبق."
+    },
+    "allergens": [
+      "gluten"
+    ],
+    "cookSafety": {
+      "en": "Check the thickest piece of lamb with a food thermometer: it should reach at least 71°C before serving.",
+      "ar": "افحص أسمك قطعة لحم بميزان حرارة الطعام: يجب أن تصل إلى ٧١°م قبل التقديم."
+    }
+  },
+  {
+    "id": "fahsa",
+    "name": {
+      "en": "Yemeni beef fahsa",
+      "ar": "فحسة باللحم"
+    },
+    "desc": {
+      "en": "Beef simmered until it falls apart, finished with fenugreek and coriander and served bubbling with bread.",
+      "ar": "لحم يُطهى حتى يتفتت ثم يُنهى بالحلبة والكزبرة ويُقدّم يغلي مع الخبز."
+    },
+    "cuisine": "yemeni",
+    "tags": [
+      "beef",
+      "stew",
+      "comfort",
+      "batch"
+    ],
+    "baseServings": 4,
+    "covers": 2,
+    "prepMin": 15,
+    "cookMin": 90,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "id": "beef_cubes",
+        "qty": 800,
+        "unit": "g"
+      },
+      {
+        "id": "ghee",
+        "qty": 3,
+        "unit": "tbsp"
+      },
+      {
+        "id": "onion",
+        "qty": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "garlic",
+        "qty": 4,
+        "unit": "clove"
+      },
+      {
+        "id": "fenugreek",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "cumin",
+        "qty": 2,
+        "unit": "tsp"
+      },
+      {
+        "id": "coriander_ground",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "cardamom",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "dried_lime",
+        "qty": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "tomato",
+        "qty": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "chili",
+        "qty": 1,
+        "unit": "piece"
+      },
+      {
+        "id": "salt",
+        "qty": 2,
+        "unit": "tsp"
+      },
+      {
+        "id": "cilantro",
+        "qty": 1,
+        "unit": "bunch"
+      },
+      {
+        "id": "taboon_bread",
+        "qty": 4,
+        "unit": "piece"
+      }
+    ],
+    "steps": {
+      "en": [
+        "Melt the ghee in a heavy pot and brown the beef on all sides in two batches, so the pieces sear instead of steaming.",
+        "Add the onion and cook 8 minutes, then the garlic, cumin, coriander, cardamom, pierced dried limes, chopped tomato and chili. Stir 2 minutes.",
+        "Cover with 1 litre of hot water, bring to a bare simmer, cover and cook 70 to 80 minutes, until a piece breaks under a spoon.",
+        "Soak the fenugreek in 3 tbsp of warm water for 10 minutes, then whisk it to a pale foam.",
+        "Stir the foam into the pot, add the salt and simmer 5 minutes uncovered, until the broth coats a spoon.",
+        "Serve in the pot it cooked in, with the bread torn around it and the coriander scattered on top."
+      ],
+      "ar": [
+        "أذب الدهن الحيواني في قدر ثقيل وحمّر اللحم من كل جهة على دفعتين حتى يتحمر بدل أن يخرج ماؤه.",
+        "أضف البصل واطهُ ٨ دقائق، ثم الثوم والكمون والكزبرة والهيل والليمون الأسود المثقوب والطماطم المفرومة والفلفل الحار. حرّك دقيقتين.",
+        "غطِّ اللحم بلتر ماء ساخن واتركه على نار هادئة جدًا مغطى ٧٠ إلى ٨٠ دقيقة حتى يتفتت تحت الملعقة.",
+        "انقع الحلبة في ٣ ملاعق ماء دافئ ١٠ دقائق ثم اخفقها حتى تصير رغوة باهتة.",
+        "أضف الرغوة إلى القدر مع الملح واطهُ ٥ دقائق بلا غطاء حتى تغلف المرقة الملعقة.",
+        "قدّمه في القدر الذي طهى فيه مع الخبز الممزق حوله والكزبرة مرشوشة على الوجه."
+      ]
+    },
+    "tips": {
+      "en": "Whisk the fenugreek hard: the foam is what gives fahsa its look, and a weak whisk leaves it flat.",
+      "ar": "اخفق الحلبة بقوة: الرغوة هي ما يعطي الفحسة شكلها، والخفق الضعيف يتركها مسطحة."
+    },
+    "leftover": {
+      "en": "Reheat gently with a splash of water. Boiling it hard breaks the foam and turns the broth grainy.",
+      "ar": "سخّنه بهدوء مع قليل من الماء. الغليان القوي يكسر الرغوة ويجعل المرقة حبيبية."
+    },
+    "allergens": [
+      "gluten"
+    ],
+    "cookSafety": {
+      "en": "Check the largest piece of beef with a food thermometer: it should reach at least 71°C before serving.",
+      "ar": "افحص أكبر قطعة لحم بميزان حرارة الطعام: يجب أن تصل إلى ٧١°م قبل التقديم."
+    }
   }
 ]
