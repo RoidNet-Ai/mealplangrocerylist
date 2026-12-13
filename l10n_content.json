@@ -1,0 +1,48 @@
+{
+ "locales": [
+  "en",
+  "ar"
+ ],
+ "min_coverage": 1.0,
+ "sources": [
+  {
+   "kind": "json",
+   "path": "assets/data/recipes_all.json",
+   "neutral": [
+    "id",
+    "minutes",
+    "servings",
+    "ingredients",
+    "steps",
+    "tags"
+   ],
+   "fields": [
+    {
+     "name": "name",
+     "style": "map"
+    },
+    {
+     "name": "desc",
+     "style": "map"
+    }
+   ]
+  },
+  {
+   "kind": "json",
+   "path": "assets/data/ingredients.json",
+   "neutral": [
+    "aisle"
+   ],
+   "fields": [
+    {
+     "name": "ingredient",
+     "style": "sidecar",
+     "keys": {
+      "en": "en",
+      "ar": "ar"
+     }
+    }
+   ]
+  }
+ ]
+}
