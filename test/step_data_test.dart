@@ -78,6 +78,26 @@ void main() {
     expect(stepDurations('قطّع الدجاجة إلى ثماني قطع.', arabic: true), isEmpty);
   });
 
+  test('durations written as Arabic words are read from a fixed table', () {
+    int? one(String text) {
+      final list = stepDurations(text, arabic: true);
+      return list.isEmpty ? null : list.first.seconds;
+    }
+
+    expect(one('حمّص الصنوبر في مقلاة جافة دقيقتين.'), 120);
+    expect(one('اتركه خمس دقائق ثم اقلبه.'), 300);
+    expect(one('اتركه عشر دقائق.'), 600);
+    expect(one('اتركه ربع ساعة.'), 900);
+    expect(one('اتركه نصف ساعة.'), 1800);
+    expect(one('اتركه ساعة كاملة.'), 3600);
+    expect(one('اتركه ساعتين.'), 7200);
+    expect(one('اتركه دقيقة واحدة.'), 60);
+    // "نصف ساعة" must not also count as a whole hour.
+    expect(stepDurations('اتركه نصف ساعة.', arabic: true).length, 1);
+    // A phrase that is not on the table stays silent.
+    expect(one('اتركه حتى ينضج تمامًا.'), isNull);
+  });
+
   test('a timer reads from the wall clock, so it survives a rebuild', () {
     final end = DateTime(2026, 12, 13, 4, 30);
     final decoded = decodeTimerEnd(encodeTimerEnd(end));

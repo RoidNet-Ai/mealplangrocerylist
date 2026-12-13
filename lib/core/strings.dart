@@ -291,6 +291,10 @@ class S {
   /// Every Arabic string, for the spelling guard in the tests.
   static Map<String, String> get bank => _ar;
 
+  /// Every string in one language. Used by the punctuation sweep, which has
+  /// to read the real table rather than guess at the source text.
+  static Map<String, String> all(String code) => code == 'ar' ? _ar : _en;
+
   String t(String key) => (code == 'ar' ? _ar : _en)[key] ?? _en[key] ?? key;
 
   /// Replaces %1, %2, %3 placeholders in order.

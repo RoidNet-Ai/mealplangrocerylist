@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'dart:ui' as ui;
+
+import 'package:material_ui/material_ui.dart';
 
 /// What a cook step actually names, read from the sentence the cook is
 /// looking at. Deliberately conservative: a cooking app that shows a wrong
@@ -119,9 +122,36 @@ final _latinDuration = RegExp(
   r'(\d+(?:\.\d+)?)\s*(hours?|hrs?|h|minutes?|mins?|seconds?|secs?)\b',
   caseSensitive: false,
 );
-final _arabicDuration = RegExp(
+final _arabicDigitDuration = RegExp(
   r'([\u0660-\u0669\d]+(?:[.,][\u0660-\u0669\d]+)?)\s*(ساعات|ساعة|دقائق|دقيقة|ثوان|ثانية)',
 );
+
+/// Arabic writes durations in words far more often than in digits, and this
+/// is a fixed table rather than an inference: every entry is a phrase a cook
+/// can point at. Anything not on the list produces no timer at all.
+const _arabicWordDurations = <String, int>{
+  'نصف دقيقة': 30,
+  'دقيقة': 60,
+  'دقيقتين': 120,
+  'دقيقتان': 120,
+  'ثلاث دقائق': 180,
+  'ثلاثة دقائق': 180,
+  'أربع دقائق': 240,
+  'اربع دقائق': 240,
+  'خمس دقائق': 300,
+  'ست دقائق': 360,
+  'سبع دقائق': 420,
+  'ثماني دقائق': 480,
+  'ثمان دقائق': 480,
+  'تسع دقائق': 540,
+  'عشر دقائق': 600,
+  'ربع ساعة': 900,
+  'نصف ساعة': 1800,
+  'ساعة': 3600,
+  'ساعتين': 7200,
+  'ثلاث ساعات': 10800,
+  'أربع ساعات': 14400,
+};
 
 int _toInt(String raw) {
   final western = raw.replaceAllMapped(
@@ -131,14 +161,14 @@ int _toInt(String raw) {
   return int.tryParse(RegExp(r'^\d+').firstMatch(western)?.group(0) ?? '') ?? 0;
 }
 
-/// Every duration the step names, in order, without duplicates. A step that
-/// asks for two waits gets two timers, and neither starts on its own.
+/// Every duration the step names, in the order it appears. A step that asks
+/// for two waits gets two timers, and neither starts on its own.
 List<StepDuration> stepDurations(String step, {required bool arabic}) {
-  final out = <StepDuration>[];
-  void add(int seconds) {
+  final found = <({int at, int len, int seconds})>[];
+
+  void add(int at, int len, int seconds) {
     if (seconds <= 0 || seconds > 24 * 3600) return;
-    if (out.any((d) => d.seconds == seconds)) return;
-    out.add(StepDuration(seconds: seconds, label: _label(seconds, arabic)));
+    found.add((at: at, len: len, seconds: seconds));
   }
 
   for (final m in _latinDuration.allMatches(step)) {
@@ -149,9 +179,9 @@ List<StepDuration> stepDurations(String step, {required bool arabic}) {
         : unit.startsWith('m')
         ? (value * 60).round()
         : value.round();
-    add(seconds);
+    add(m.start, m.end - m.start, seconds);
   }
-  for (final m in _arabicDuration.allMatches(step)) {
+  for (final m in _arabicDigitDuration.allMatches(step)) {
     final value = _toInt(m.group(1)!);
     final unit = m.group(2)!;
     final seconds = unit.startsWith('سا')
@@ -159,7 +189,37 @@ List<StepDuration> stepDurations(String step, {required bool arabic}) {
         : unit.startsWith('ثو')
         ? value
         : value * 60;
-    add(seconds);
+    add(m.start, m.end - m.start, seconds);
+  }
+  // Words, from a fixed table. Longest phrase first, so a phrase that sits
+  // inside a longer one is recognised as the longer one.
+  final phrases = _arabicWordDurations.keys.toList()
+    ..sort((a, b) => b.length.compareTo(a.length));
+  for (final phrase in phrases) {
+    var from = 0;
+    while (true) {
+      final at = step.indexOf(phrase, from);
+      if (at < 0) break;
+      add(at, phrase.length, _arabicWordDurations[phrase]!);
+      from = at + phrase.length;
+    }
+  }
+
+  found.sort((a, b) => a.at.compareTo(b.at));
+  final out = <StepDuration>[];
+  for (final f in found) {
+    // A phrase covered by a longer phrase is the same wait, not a second one:
+    // "ساعة" inside "نصف ساعة" must not add an hour.
+    final covered = found.any(
+      (g) =>
+          !identical(g, f) &&
+          g.len > f.len &&
+          g.at <= f.at &&
+          g.at + g.len >= f.at + f.len,
+    );
+    if (covered) continue;
+    if (out.any((d) => d.seconds == f.seconds)) continue;
+    out.add(StepDuration(seconds: f.seconds, label: _label(f.seconds, arabic)));
   }
   return out;
 }
@@ -199,4 +259,40 @@ String clock(int seconds) {
   final m = seconds ~/ 60;
   final s = seconds % 60;
   return '$m:${s.toString().padLeft(2, '0')}';
+}
+
+/// Cuts a line at a word boundary, never inside one. Flutter's own ellipsis
+/// lands wherever the glyph count runs out, which turns "زيتون" into "زيتو…"
+/// and makes a careful screen look unfinished.
+String clipAtWord(
+  String text,
+  TextStyle style, {
+  required double maxWidth,
+  required int maxLines,
+}) {
+  bool fits(String candidate) {
+    final painter = TextPainter(
+      text: TextSpan(text: candidate, style: style),
+      textDirection: ui.TextDirection.rtl,
+      maxLines: maxLines,
+    )..layout(maxWidth: maxWidth);
+    final ok = !painter.didExceedMaxLines;
+    painter.dispose();
+    return ok;
+  }
+
+  if (fits(text)) return text;
+  final words = text.split(' ');
+  var low = 0;
+  var high = words.length;
+  while (low < high) {
+    final mid = (low + high + 1) ~/ 2;
+    if (fits('${words.take(mid).join(' ')}…')) {
+      low = mid;
+    } else {
+      high = mid - 1;
+    }
+  }
+  if (low == 0) return '${words.first}…';
+  return '${words.take(low).join(' ')}…';
 }

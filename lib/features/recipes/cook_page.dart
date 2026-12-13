@@ -250,90 +250,94 @@ class _StepBody extends StatelessWidget {
     );
     final timers = stepDurations(step, arabic: s.rtl);
 
+    // What goes in, what to do, how long: one block that sits together and
+    // centres as a group, so the chips belong to the sentence between them
+    // instead of drifting to the ends of the screen. The next step and the
+    // button stay pinned below.
     return Column(
       children: [
-        SizedBox(
-          height: 62,
-          child: uses.isEmpty
-              ? null
-              : SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 8,
-                  ),
-                  child: Row(
-                    children: [
-                      for (final use in uses)
-                        Container(
-                          margin: const EdgeInsetsDirectional.only(end: 8),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.surfaceContainerHighest,
-                            borderRadius: BorderRadius.circular(999),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(use.name, style: theme.textTheme.bodySmall),
-                              const SizedBox(width: 8),
-                              Text(
-                                use.amount,
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-        ),
         Expanded(
           child: Center(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
-              child: Text(
-                s.digits(step),
-                textAlign: TextAlign.center,
-                style: theme.textTheme.headlineSmall?.copyWith(height: 1.45),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (uses.isNotEmpty) ...[
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final use in uses)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: theme.colorScheme.surfaceContainerHighest,
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  use.name,
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                                const SizedBox(width: 8),
+                                Text(
+                                  use.amount,
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                  ],
+                  Text(
+                    s.digits(step),
+                    textAlign: TextAlign.center,
+                    // Big enough to read from a countertop with wet hands.
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontSize: 30,
+                      height: 1.4,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  if (timers.isNotEmpty) ...[
+                    const SizedBox(height: 20),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (var i = 0; i < timers.length; i++)
+                          _StepTimer(
+                            storage: storage,
+                            storageKey: timerKey(recipe.id, index, i),
+                            duration: timers[i].seconds,
+                            label: timers[i].label,
+                          ),
+                      ],
+                    ),
+                  ],
+                ],
               ),
             ),
           ),
         ),
         SizedBox(
           height: 58,
-          child: timers.isEmpty
-              ? null
-              : SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      for (var i = 0; i < timers.length; i++)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                          child: _StepTimer(
-                            storage: storage,
-                            storageKey: timerKey(recipe.id, index, i),
-                            duration: timers[i].seconds,
-                            label: timers[i].label,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-        ),
-        SizedBox(
-          height: 46,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Icon(
                   next == null
@@ -344,15 +348,25 @@ class _StepBody extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(
-                    next == null
-                        ? s.t('last_step')
-                        : '${s.t('next_up')}: ${next!}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                      final style = theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                        height: 1.3,
+                      );
+                      return Text(
+                        clipAtWord(
+                          next == null
+                              ? s.t('last_step')
+                              : '${s.t('next_up')}: ${next!}',
+                          style ?? const TextStyle(),
+                          maxWidth: box.maxWidth,
+                          maxLines: 2,
+                        ),
+                        maxLines: 2,
+                        style: style,
+                      );
+                    },
                   ),
                 ),
               ],
