@@ -13,8 +13,11 @@ void main() {
   // A single number and its unit (٥٠٠ غ) has nothing to swap with, so it is
   // not this defect. Two numbers in one line are, because their order is what
   // the reader gets wrong.
+  // A decimal or thousands separator joins one number, it does not separate two. ١٫١ كغ is a
+  // single quantity, and counting ٫ as a separator made this gate fail on it, which is a false
+  // positive: there is no order for the reader to get wrong in a single decimal.
   final hasTwoNumbers = RegExp(
-    r'[\u0660-\u0669]+\s*[^\u0660-\u0669\s][^\u0660-\u0669]*[\u0660-\u0669]+',
+    r'[\u0660-\u0669]+\s*[^\u0660-\u0669\s\u066B\u066C][^\u0660-\u0669]*[\u0660-\u0669]+',
   );
 
   testWidgets(
@@ -31,10 +34,14 @@ void main() {
       await tester.pumpAndSettle();
 
       final offenders = <String>[];
+      // The denominator: a matcher that matches nothing passes silently, so the gate says how many
+      // digit-leading lines it actually looked at.
+      var examined = 0;
       void check(String where) {
         for (final w in tester.widgetList<Text>(find.byType(Text))) {
           final data = w.data ?? '';
           if (!startsWithDigit.hasMatch(data)) continue;
+          examined++;
           if (!hasTwoNumbers.hasMatch(data)) continue;
           if (w.textDirection == TextDirection.rtl) continue;
           offenders.add('$where: $data');
@@ -65,6 +72,12 @@ void main() {
       await tester.pumpAndSettle();
       check('grocery');
 
+      expect(
+        examined,
+        greaterThan(0),
+        reason: 'no Arabic line starting with a digit was examined at all: the matcher saw nothing, '
+            'so a pass here would mean nothing',
+      );
       expect(offenders, isEmpty, reason: offenders.join('\n'));
     },
   );
