@@ -20,6 +20,19 @@ class Storage {
   static Future<Storage> load() async =>
       Storage(await SharedPreferences.getInstance());
 
+
+  /// Cooking timers are stored by their end time, not by a tick count, so a
+  /// locked screen or a step change cannot restart them.
+  String? timerEnd(String key) => _prefs.getString(key);
+
+  Future<void> setTimerEnd(String key, String? value) async {
+    if (value == null) {
+      await _prefs.remove(key);
+    } else {
+      await _prefs.setString(key, value);
+    }
+  }
+
   bool get completedIntro => _prefs.getBool('completed_intro') ?? false;
   Future<void> finishIntro() async {
     await _prefs.setBool('completed_intro', true);

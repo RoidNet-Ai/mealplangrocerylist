@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
 import '../../data/models.dart';
 import '../../data/planner.dart';
+import '../../data/storage.dart';
+import 'step_data.dart';
 
 /// One step per screen, in large type, for standing at the stove.
 class CookPage extends StatefulWidget {
@@ -159,18 +163,13 @@ class _CookPageState extends State<CookPage> {
                 controller: _pages,
                 itemCount: steps.length,
                 onPageChanged: (i) => setState(() => _index = i),
-                // Centred vertically: the line a cook is reading sits where
-                // their eyes rest, not up under the header.
-                itemBuilder: (context, i) => Center(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
-                    child: Text(
-                      s.digits(steps[i]),
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(height: 1.45),
-                    ),
-                  ),
+                itemBuilder: (context, i) => _StepBody(
+                  index: i,
+                  step: steps[i],
+                  next: i < last ? steps[i + 1] : null,
+                  servings: widget.servings ?? widget.recipe.baseServings,
+                  recipe: widget.recipe,
+                  storage: AppScope.of(context).storage,
                 ),
               ),
             ),
@@ -204,6 +203,295 @@ class _CookPageState extends State<CookPage> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One step, with the two things a cook needs beside it and nothing else.
+/// Every slot has a fixed height, so the instruction line does not jump up
+/// and down as the cook advances through steps that carry different extras.
+class _StepBody extends StatelessWidget {
+  const _StepBody({
+    required this.index,
+    required this.step,
+    required this.next,
+    required this.servings,
+    required this.recipe,
+    required this.storage,
+  });
+
+  final int index;
+  final String step;
+  final String? next;
+  final int servings;
+  final Recipe recipe;
+  final Storage storage;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final s = app.s;
+    final theme = Theme.of(context);
+    final factor = servings / recipe.baseServings;
+
+    final uses = stepIngredients(
+      step: step,
+      ingredients: [
+        for (final item in recipe.ingredients)
+          (
+            name: app.repo.ingredient(item.ingredientId).name(s.code),
+            amount: s.digits(
+              Planner.formatQty(item.qty * factor, item.unit, arabic: s.rtl),
+            ),
+          ),
+      ],
+    );
+    final timers = stepDurations(step, arabic: s.rtl);
+
+    return Column(
+      children: [
+        SizedBox(
+          height: 62,
+          child: uses.isEmpty
+              ? null
+              : SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 8,
+                  ),
+                  child: Row(
+                    children: [
+                      for (final use in uses)
+                        Container(
+                          margin: const EdgeInsetsDirectional.only(end: 8),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.surfaceContainerHighest,
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(use.name, style: theme.textTheme.bodySmall),
+                              const SizedBox(width: 8),
+                              Text(
+                                use.amount,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+        ),
+        Expanded(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+              child: Text(
+                s.digits(step),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.headlineSmall?.copyWith(height: 1.45),
+              ),
+            ),
+          ),
+        ),
+        SizedBox(
+          height: 58,
+          child: timers.isEmpty
+              ? null
+              : SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (var i = 0; i < timers.length; i++)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: _StepTimer(
+                            storage: storage,
+                            storageKey: timerKey(recipe.id, index, i),
+                            duration: timers[i].seconds,
+                            label: timers[i].label,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+        ),
+        SizedBox(
+          height: 46,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Row(
+              children: [
+                Icon(
+                  next == null
+                      ? Icons.flag_outlined
+                      : Icons.subdirectory_arrow_left,
+                  size: 16,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    next == null
+                        ? s.t('last_step')
+                        : '${s.t('next_up')}: ${next!}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// A countdown that keeps the end time, not a tick count, so it survives the
+/// screen locking and the cook paging to another step and back. It never
+/// starts on its own: a timer you did not ask for is a timer you distrust.
+class _StepTimer extends StatefulWidget {
+  const _StepTimer({
+    required this.storage,
+    required this.storageKey,
+    required this.duration,
+    required this.label,
+  });
+
+  final Storage storage;
+  final String storageKey;
+  final int duration;
+  final String label;
+
+  @override
+  State<_StepTimer> createState() => _StepTimerState();
+}
+
+class _StepTimerState extends State<_StepTimer> {
+  Timer? _ticker;
+  DateTime? _end;
+  int _left = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _end = decodeTimerEnd(widget.storage.timerEnd(widget.storageKey));
+    _left = _remaining();
+    if (_left > 0) _startTicker();
+  }
+
+  int _remaining() {
+    final end = _end;
+    if (end == null) return 0;
+    final left = end.difference(stepTimerClock()).inSeconds;
+    return left > 0 ? left : 0;
+  }
+
+  void _startTicker() {
+    _ticker?.cancel();
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+      final left = _remaining();
+      setState(() => _left = left);
+      if (left <= 0) _ticker?.cancel();
+    });
+  }
+
+  Future<void> _start() async {
+    final end = stepTimerClock().add(Duration(seconds: widget.duration));
+    await widget.storage.setTimerEnd(widget.storageKey, encodeTimerEnd(end));
+    if (!mounted) return;
+    setState(() {
+      _end = end;
+      _left = widget.duration;
+    });
+    _startTicker();
+  }
+
+  Future<void> _stop() async {
+    _ticker?.cancel();
+    await widget.storage.setTimerEnd(widget.storageKey, null);
+    if (!mounted) return;
+    setState(() {
+      _end = null;
+      _left = 0;
+    });
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context).s;
+    final theme = Theme.of(context);
+    final running = _left > 0;
+    final finished = _end != null && _left == 0;
+    final label = running
+        ? s.digits(clock(_left))
+        : finished
+        ? s.t('timer_done')
+        : s.digits(widget.label);
+    return Semantics(
+      button: true,
+      label: running ? s.t('timer_stop') : s.t('timer_start'),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(999),
+        onTap: running ? _stop : _start,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(
+              color: running
+                  ? theme.colorScheme.primary
+                  : theme.colorScheme.outlineVariant,
+            ),
+            color: running
+                ? theme.colorScheme.primary.withValues(alpha: 0.08)
+                : null,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                running
+                    ? Icons.timer_off_outlined
+                    : finished
+                    ? Icons.refresh
+                    : Icons.timer_outlined,
+                size: 18,
+                color: running ? theme.colorScheme.primary : null,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                label,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontWeight: running ? FontWeight.w700 : FontWeight.w500,
+                  color: running ? theme.colorScheme.primary : null,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
