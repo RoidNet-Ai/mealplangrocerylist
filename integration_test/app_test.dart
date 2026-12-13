@@ -222,15 +222,15 @@ void main() {
 
     await tester.ensureVisible(find.text('الوصفات'));
     await tester.tap(find.text('الوصفات'));
-    await until(tester, find.text('٩٦ وصفة'));
+    await until(tester, find.text('١٠٣ وصفة'));
     // The library is content, so it gets a frame of its own before the search
     // narrows it: the kitchens and the dish names are what a reader judges.
     await shot('07e-recipes-library');
-    // The library states its own size. 96 is the number the store copy claims,
+    // The library states its own size. 103 is the number the store copy claims,
     // and the copy gate keeps the copy and the data in step, so a data file
     // that loses dishes fails here on a phone as well as there.
     expect(
-      find.text('٩٦ وصفة'),
+      find.text('١٠٣ وصفة'),
       findsOneWidget,
       reason: 'the library is not the size the listing claims',
     );

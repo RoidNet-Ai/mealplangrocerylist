@@ -5,7 +5,7 @@ week's dinners plus one grocery list scaled to your table. Leftover nights are
 planned in: a pot that feeds two nights is cooked once and counted twice.
 
 - Flutter, Material 3, EN + AR with full RTL.
-- 96 original recipes written for this app, 593 steps,
+- 103 original recipes written for this app, 632 steps,
   every one bilingual, beginner-level method, tips and leftover notes.
 - Levantine and Gulf pantry packs, plus 18 substitution cards (no tahini, no
   sumac, no loomi, no ghee, stretching meat stews, and more).

@@ -53,9 +53,9 @@ void main() {
     }
 
     for (final (query, name, file) in [
-      ('مسگوف', 'مسگوف', '/downloads/new-masgouf.png'),
-      ('عدس بالمعكرونة', 'عدس بالمعكرونة', '/downloads/new-lentil-pasta.png'),
-      ('بنت الصحن', 'بنت الصحن', '/downloads/new-bint-al-sahn.png'),
+      ('شوربة فريكة', 'شوربة فريكة', '/downloads/new-freekeh-soup.png'),
+      ('فليفلة محشية', 'فليفلة محشية', '/downloads/new-stuffed-peppers.png'),
+      ('حمص باللحمة', 'حمص باللحمة', '/downloads/new-hummus-mince.png'),
     ]) {
       // A fresh app per dish: the search field and the pushed page are state,
       // and reusing them across dishes is how the second frame came out empty.
