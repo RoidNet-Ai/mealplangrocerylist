@@ -96,6 +96,24 @@ class SavedPlansPage extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
+                        const SizedBox(height: 6),
+                        // What opening this plan costs you, in one line. A
+                        // card with a date and three dish names does not say
+                        // whether the week is a small shop or a big one.
+                        Text(
+                          s.basketLine(
+                            app.planner
+                                .groceryList(plan)
+                                .map((line) => line.ingredientId)
+                                .toSet()
+                                .length,
+                          ),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: Theme.of(context).colorScheme.primary,
+                              ),
+                        ),
                       ],
                     ),
                     trailing: PopupMenuButton<String>(

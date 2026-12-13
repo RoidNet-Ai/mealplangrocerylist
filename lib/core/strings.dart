@@ -308,6 +308,11 @@ class S {
         )
       : '$n min';
 
+  /// What a saved plan asks of you, in one line: how much shopping it is.
+  String basketLine(int n) => rtl
+      ? '${arCount(n, one: 'صنف واحد', two: 'صنفان', few: 'أصناف', many: 'صنفًا')} للتسوق'
+      : '$n ${n == 1 ? 'item' : 'items'} to buy';
+
   String weekSummary(int meals, int people) {
     if (!rtl) return f('week_summary', ['$meals', '$people']);
     if (meals >= 3 && meals <= 10 && people >= 3 && people <= 10) {
