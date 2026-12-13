@@ -201,7 +201,7 @@ class S {
     'pack_levantine_eg': 'مسخّن وفتوش',
     'pack_gulf_eg': 'كبسة ولقيمات',
     'pack_egyptian_eg': 'كشري وبسبوسة',
-    'pack_turkish_eg': 'منمن وكيسير',
+    'pack_turkish_eg': 'منمن وكسير',
     'pack_maghrebi_eg': 'طاجين الدجاج وحريرة',
     'pack_iraqi_eg': 'مسگوف ودولمة',
     'pack_yemeni_eg': 'سلتة وبنت الصحن',

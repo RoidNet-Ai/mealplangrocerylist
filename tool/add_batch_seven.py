@@ -77,7 +77,7 @@ R(
 
 R(
   id='kisir',
-  name={'en': 'Kisir', 'ar': 'كيسير'},
+  name={'en': 'Kisir', 'ar': 'كسير'},
   desc={'en': 'Turkish bulgur salad with tomato paste, pomegranate molasses and a lot of parsley, scooped into lettuce leaves.',
         'ar': 'سلطة برغل تركية بمعجون الطماطم ودبس الرمان والبقدونس الكثير، تُؤخذ بأوراق الخس.'},
   cuisine='turkish', tags=['no-cook', 'grain', 'vegetarian', 'quick', 'budget'], baseServings=4, covers=1,
