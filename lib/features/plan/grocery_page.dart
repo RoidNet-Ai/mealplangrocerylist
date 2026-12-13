@@ -24,11 +24,27 @@ class _GroceryPageState extends State<GroceryPage> {
     final s = app.s;
     final lines = app.planner.groceryList(plan);
     final checked = app.checkedFor(plan);
-    final byAisle = <String, List<GroceryLine>>{};
+    // One row per ingredient. A spice two recipes want in different units used
+    // to appear as two rows sharing one checkbox: tick one, both filled, and
+    // the shopper could not tell whether that was one purchase or two. The
+    // amounts belong on one line, because the decision is one.
+    final rows = <GroceryRow>[];
+    final byIngredient = <String, GroceryRow>{};
     for (final line in lines) {
-      if (_onlyLeft && checked.contains(line.ingredientId)) continue;
-      final aisle = app.repo.ingredient(line.ingredientId).aisle;
-      byAisle.putIfAbsent(aisle, () => []).add(line);
+      final row = byIngredient[line.ingredientId];
+      if (row == null) {
+        final fresh = GroceryRow(line.ingredientId, [line]);
+        byIngredient[line.ingredientId] = fresh;
+        rows.add(fresh);
+      } else {
+        row.lines.add(line);
+      }
+    }
+    final byAisle = <String, List<GroceryRow>>{};
+    for (final row in rows) {
+      if (_onlyLeft && checked.contains(row.ingredientId)) continue;
+      final aisle = app.repo.ingredient(row.ingredientId).aisle;
+      byAisle.putIfAbsent(aisle, () => []).add(row);
     }
     final pack = app.repo.packs.where((p) => p.id == plan.packId).firstOrNull;
     final staples = pack == null
@@ -43,7 +59,7 @@ class _GroceryPageState extends State<GroceryPage> {
         ? extrasAll.where((e) => !checked.contains('extra:$e')).toList()
         : extrasAll;
     final picked =
-        lines.where((l) => checked.contains(l.ingredientId)).length +
+        rows.where((r) => checked.contains(r.ingredientId)).length +
         extrasAll.where((e) => checked.contains('extra:$e')).length;
     final recent = app.recentItems
         .where((r) => !extrasAll.contains(r))
@@ -75,7 +91,7 @@ class _GroceryPageState extends State<GroceryPage> {
                   child: Text(
                     s.f('picked', [
                       '$picked',
-                      '${lines.length + extrasAll.length}',
+                      '${rows.length + extrasAll.length}',
                     ]),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
@@ -194,19 +210,15 @@ class _GroceryPageState extends State<GroceryPage> {
             ],
             for (final entry in byAisle.entries) ...[
               _SectionHeader(title: s.aisle(entry.key)),
-              for (final line in entry.value)
+              for (final row in entry.value)
                 CheckboxListTile(
-                  value: checked.contains(line.ingredientId),
-                  onChanged: (_) => app.toggleChecked(plan, line.ingredientId),
+                  value: checked.contains(row.ingredientId),
+                  onChanged: (_) => app.toggleChecked(plan, row.ingredientId),
                   controlAffinity: ListTileControlAffinity.leading,
                   title: Text(
-                    app.repo.ingredient(line.ingredientId).name(s.code),
+                    app.repo.ingredient(row.ingredientId).name(s.code),
                   ),
-                  subtitle: Text(
-                    s.digits(
-                      Planner.formatQty(line.qty, line.unit, arabic: s.rtl),
-                    ),
-                  ),
+                  subtitle: Text(s.digits(row.amounts(arabic: s.rtl))),
                 ),
               const SizedBox(height: 12),
             ],
@@ -351,15 +363,24 @@ class _GroceryPageState extends State<GroceryPage> {
       }
     }
     String? aisle;
+    final byIngredient = <String, GroceryRow>{};
     for (final line in lines) {
-      final info = app.repo.ingredient(line.ingredientId);
+      byIngredient
+          .putIfAbsent(
+            line.ingredientId,
+            () => GroceryRow(line.ingredientId, []),
+          )
+          .lines
+          .add(line);
+    }
+    for (final row in byIngredient.values) {
+      final info = app.repo.ingredient(row.ingredientId);
       if (info.aisle != aisle) {
         aisle = info.aisle;
         buffer.writeln('[${s.aisle(aisle)}]');
       }
       buffer.writeln(
-        '- ${info.name(s.code)}: '
-        '${s.digits(Planner.formatQty(line.qty, line.unit, arabic: s.rtl))}',
+        '- ${info.name(s.code)}: ${s.digits(row.amounts(arabic: s.rtl))}',
       );
     }
     return buffer.toString();
@@ -392,4 +413,18 @@ class _SectionHeader extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Every amount one ingredient is needed in, for this plan. One row per
+/// ingredient, so a spice measured in pinches by one recipe and spoons by
+/// another still gets a single line and a single checkbox.
+class GroceryRow {
+  GroceryRow(this.ingredientId, this.lines);
+
+  final String ingredientId;
+  final List<GroceryLine> lines;
+
+  String amounts({required bool arabic}) => lines
+      .map((l) => Planner.formatQty(l.qty, l.unit, arabic: arabic))
+      .join(' + ');
 }
