@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import '../core/arabic_plural.dart';
+
 import 'models.dart';
 import 'repository.dart';
 
@@ -403,7 +405,13 @@ class Planner {
         // a pinch are three pinches, and "a pinch" for all three loses it.
         final pinches = qty.ceil();
         if (arabic) {
-          return pinches == 1 ? 'رشّة' : '${_arabicNum(pinches)} رشّات';
+          return arCount(
+            pinches,
+            one: 'رشّة واحدة',
+            two: 'رشّتان',
+            few: 'رشّات',
+            many: 'رشّة',
+          );
         }
         return pinches == 1 ? 'a pinch' : '$pinches pinches';
       default:
@@ -422,11 +430,3 @@ class Planner {
     return value.toStringAsFixed(1);
   }
 }
-
-const _numerals = '٠١٢٣٤٥٦٧٨٩';
-
-/// Arabic-Indic numerals for the labels this file builds itself.
-String _arabicNum(int value) => '$value'.split('').map((d) {
-  final digit = int.tryParse(d);
-  return digit == null ? d : _numerals[digit];
-}).join();

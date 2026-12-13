@@ -1,3 +1,5 @@
+import 'arabic_plural.dart';
+
 /// All UI text in English and Arabic. Recipe content lives in assets/data.
 class S {
   const S(this.code);
@@ -293,6 +295,18 @@ class S {
           (m) => '٠١٢٣٤٥٦٧٨٩'[int.parse(m[0]!)],
         )
       : value.toString();
+
+  /// Minutes as a phrase, with the noun agreeing with the number: دقيقة واحدة,
+  /// دقيقتان, ٤ دقائق, ١١ دقيقة.
+  String minutes(int n) => rtl
+      ? arCount(
+          n,
+          one: 'دقيقة واحدة',
+          two: 'دقيقتان',
+          few: 'دقائق',
+          many: 'دقيقة',
+        )
+      : '$n min';
 
   String weekSummary(int meals, int people) {
     if (!rtl) return f('week_summary', ['$meals', '$people']);

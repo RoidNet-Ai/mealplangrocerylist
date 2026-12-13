@@ -59,10 +59,7 @@ class PlanPage extends StatelessWidget {
                               s.f('serves', [s.digits(recipe.baseServings)]),
                             ),
                             const SizedBox(width: 12),
-                            Text(
-                              '${s.digits(recipe.totalMin)} '
-                              '${s.code == 'ar' ? 'دقيقة' : 'min'}',
-                            ),
+                            Text(s.minutes(recipe.totalMin)),
                           ],
                         ),
                         trailing: const Icon(Icons.swap_horiz),
@@ -242,7 +239,7 @@ class _PotCard extends StatelessWidget {
                         // read as an Arabic-Indic zero, and a bar as a one.
                         const SizedBox(width: 12),
                         Text(
-                          '${s.digits(recipe.totalMin)} ${s.code == 'ar' ? 'دقيقة' : 'min'}',
+                          s.minutes(recipe.totalMin),
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ],

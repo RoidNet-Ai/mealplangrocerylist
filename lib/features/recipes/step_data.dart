@@ -1,4 +1,7 @@
 import 'dart:convert';
+
+import '../../core/arabic_plural.dart';
+
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
@@ -227,21 +230,29 @@ List<StepDuration> stepDurations(String step, {required bool arabic}) {
 String _label(int seconds, bool arabic) {
   // The digits are converted here, not by the caller: a duration label that
   // leaves this function with Latin numerals is a bug waiting for the first
-  // screen that forgets to wrap it.
+  // screen that forgets to wrap it. The noun agrees with the number, so two
+  // minutes is دقيقتان and four is ٤ دقائق, not ٤ دقيقة.
   if (seconds % 3600 == 0) {
     final h = seconds ~/ 3600;
-    return arabic ? '${_arabicDigits(h)} ساعة' : '$h h';
+    if (!arabic) return '$h h';
+    return arCount(
+      h,
+      one: 'ساعة واحدة',
+      two: 'ساعتان',
+      few: 'ساعات',
+      many: 'ساعة',
+    );
   }
   final m = (seconds / 60).round();
-  return arabic ? '${_arabicDigits(m)} دقيقة' : '$m min';
+  if (!arabic) return '$m min';
+  return arCount(
+    m,
+    one: 'دقيقة واحدة',
+    two: 'دقيقتان',
+    few: 'دقائق',
+    many: 'دقيقة',
+  );
 }
-
-const _arabicNumerals = '٠١٢٣٤٥٦٧٨٩';
-
-String _arabicDigits(int value) => '$value'.split('').map((d) {
-  final digit = int.tryParse(d);
-  return digit == null ? d : _arabicNumerals[digit];
-}).join();
 
 /// The clock the timers read. Overridable so a test can move time without
 /// waiting for it, which is the only way to watch a countdown tick.
