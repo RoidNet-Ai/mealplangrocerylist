@@ -595,7 +595,11 @@
       "en": "Divide into shallow containers before chilling. Reheat your portion with a splash of water if the stew has thickened.",
       "ar": "قسّم الباقي في أوعية ضحلة قبل تبريده. عند تسخين حصتك، أضف قليلًا من الماء إذا ازداد قوام المرق كثافة."
     },
-    "allergens": []
+    "allergens": [],
+    "cookSafety": {
+      "en": "Check the largest piece of beef with a food thermometer: it should reach at least 71°C before serving.",
+      "ar": "افحص أكبر قطعة لحم بميزان حرارة الطعام: يجب أن تصل إلى ٧١°م قبل التقديم."
+    }
   },
   {
     "id": "bamia",
@@ -710,7 +714,11 @@
     },
     "allergens": [
       "gluten"
-    ]
+    ],
+    "cookSafety": {
+      "en": "Check the thickest piece of lamb with a food thermometer: it should reach at least 71°C before serving.",
+      "ar": "افحص أسمك قطعة لحم بميزان حرارة الطعام: يجب أن تصل إلى ٧١°م قبل التقديم."
+    }
   },
   {
     "id": "mujadara",
@@ -1692,7 +1700,11 @@
     },
     "allergens": [
       "dairy"
-    ]
+    ],
+    "cookSafety": {
+      "en": "Check the thickest piece of lamb with a food thermometer: it should reach at least 71°C before serving.",
+      "ar": "افحص أسمك قطعة لحم بميزان حرارة الطعام: يجب أن تصل إلى ٧١°م قبل التقديم."
+    }
   },
   {
     "id": "shrimp_biryani",
@@ -1818,7 +1830,11 @@
     "allergens": [
       "dairy",
       "shellfish"
-    ]
+    ],
+    "cookSafety": {
+      "en": "Shrimp are done when they are opaque all the way through and curl: check the thickest one with a food thermometer and it should reach at least 63°C.",
+      "ar": "ينضج الجمبري عندما يصبح معتمًا من الداخل ويلتف قليلًا: افحص أسمكه بميزان حرارة الطعام فيجب أن يبلغ ٦٣°م على الأقل."
+    }
   },
   {
     "id": "harees",
@@ -2040,7 +2056,11 @@
     },
     "allergens": [
       "gluten"
-    ]
+    ],
+    "cookSafety": {
+      "en": "Check the thickest piece of lamb with a food thermometer: it should reach at least 71°C before serving.",
+      "ar": "افحص أسمك قطعة لحم بميزان حرارة الطعام: يجب أن تصل إلى ٧١°م قبل التقديم."
+    }
   },
   {
     "id": "salona_chicken",
@@ -2629,7 +2649,11 @@
     "allergens": [
       "eggs",
       "gluten"
-    ]
+    ],
+    "cookSafety": {
+      "en": "Eggs are safe when both white and yolk are set; if you serve them loose, use eggs you would eat raw.",
+      "ar": "البيض آمن عندما يتماسك البياض والصفار؛ وإن قدّمته طريًا فاستخدم بيضًا تأكله نيئًا."
+    }
   },
   {
     "id": "falafel_baked",
@@ -3447,7 +3471,11 @@
     "allergens": [
       "eggs",
       "gluten"
-    ]
+    ],
+    "cookSafety": {
+      "en": "Eggs are safe when both white and yolk are set; if you serve them loose, use eggs you would eat raw.",
+      "ar": "البيض آمن عندما يتماسك البياض والصفار؛ وإن قدّمته طريًا فاستخدم بيضًا تأكله نيئًا."
+    }
   },
   {
     "id": "tuna_bulgur_salad",
@@ -3559,7 +3587,11 @@
     "allergens": [
       "fish",
       "gluten"
-    ]
+    ],
+    "cookSafety": {
+      "en": "Canned tuna is already cooked, so the risk is the chill: keep the can cold until you open it, drain it well, and put the finished bowl back in the fridge within two hours.",
+      "ar": "التونة المعلبة مطهوة سلفًا، فالخطر في التبريد: أبقِ العلبة باردة حتى تفتحها، وصفّها جيدًا، وأعد الطبق إلى الثلاجة خلال ساعتين."
+    }
   },
   {
     "id": "chicken_mandi",
