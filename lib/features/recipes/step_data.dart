@@ -225,13 +225,23 @@ List<StepDuration> stepDurations(String step, {required bool arabic}) {
 }
 
 String _label(int seconds, bool arabic) {
+  // The digits are converted here, not by the caller: a duration label that
+  // leaves this function with Latin numerals is a bug waiting for the first
+  // screen that forgets to wrap it.
   if (seconds % 3600 == 0) {
     final h = seconds ~/ 3600;
-    return arabic ? '$h ساعة' : '$h h';
+    return arabic ? '${_arabicDigits(h)} ساعة' : '$h h';
   }
   final m = (seconds / 60).round();
-  return arabic ? '$m دقيقة' : '$m min';
+  return arabic ? '${_arabicDigits(m)} دقيقة' : '$m min';
 }
+
+const _arabicNumerals = '٠١٢٣٤٥٦٧٨٩';
+
+String _arabicDigits(int value) => '$value'.split('').map((d) {
+  final digit = int.tryParse(d);
+  return digit == null ? d : _arabicNumerals[digit];
+}).join();
 
 /// The clock the timers read. Overridable so a test can move time without
 /// waiting for it, which is the only way to watch a countdown tick.
