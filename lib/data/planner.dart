@@ -348,6 +348,13 @@ class Planner {
 
   /// Rounds a shopping quantity to something a person can buy or measure.
   static String formatQty(double qty, String unit, {bool arabic = false}) {
+    final text = _formatQty(qty, unit, arabic: arabic);
+    // Arabic puts a comma-like separator between the digits, not a full stop:
+    // ١.٢ reads as two sentences, ١٫٢ reads as one and a fifth.
+    return arabic ? text.replaceAll('.', '\u066B') : text;
+  }
+
+  static String _formatQty(double qty, String unit, {bool arabic = false}) {
     switch (unit) {
       case 'g':
         if (qty >= 1000) {

@@ -139,7 +139,9 @@ void main() {
     expect(Planner.formatQty(2500, 'ml'), '2.5 L');
     expect(Planner.formatQty(1.4, 'tsp'), '1.5 tsp');
     expect(Planner.formatQty(2.2, 'piece'), '3 pieces');
-    expect(Planner.formatQty(1200, 'g', arabic: true), '1.2 كغ');
+    // Arabic separates the digits with a comma, not a full stop.
+    expect(Planner.formatQty(1200, 'g', arabic: true), '1\u066B2 كغ');
+    expect(Planner.formatQty(1200, 'g'), '1.2 kg');
   });
 
   test('a pot can be swapped without losing its nights or the plan id', () {
