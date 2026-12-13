@@ -51,9 +51,19 @@ class PlanPage extends StatelessWidget {
                       final recipe = options[i];
                       return ListTile(
                         title: Text(recipe.name(s.code)),
-                        subtitle: Text(
-                          '${s.f('serves', [s.digits(recipe.baseServings)])} · '
-                          '${s.digits(recipe.totalMin)} ${s.code == 'ar' ? 'دقيقة' : 'min'}',
+                        // Same rule as the plan card: two numbers, so a gap
+                        // instead of a middot that reads as a digit.
+                        subtitle: Row(
+                          children: [
+                            Text(
+                              s.f('serves', [s.digits(recipe.baseServings)]),
+                            ),
+                            const SizedBox(width: 12),
+                            Text(
+                              '${s.digits(recipe.totalMin)} '
+                              '${s.code == 'ar' ? 'دقيقة' : 'min'}',
+                            ),
+                          ],
                         ),
                         trailing: const Icon(Icons.swap_horiz),
                         onTap: () => Navigator.of(ctx).pop(recipe),
@@ -220,10 +230,22 @@ class _PotCard extends StatelessWidget {
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 4),
-                    Text(
-                      '${s.f('serves', ['${slot.servings}'])}, '
-                      '${s.digits(recipe.totalMin)} ${s.code == 'ar' ? 'دقيقة' : 'min'}',
-                      style: Theme.of(context).textTheme.bodySmall,
+                    // Two numbers, so no comma and no middot between them:
+                    // a separator reads as a digit in Arabic.
+                    Row(
+                      children: [
+                        Text(
+                          s.f('serves', ['${slot.servings}']),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        // Space only, no mark: a dot between two numbers is
+                        // read as an Arabic-Indic zero, and a bar as a one.
+                        const SizedBox(width: 12),
+                        Text(
+                          '${s.digits(recipe.totalMin)} ${s.code == 'ar' ? 'دقيقة' : 'min'}',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
                     ),
                     if (slot.servings > slot.people) ...[
                       const SizedBox(height: 8),

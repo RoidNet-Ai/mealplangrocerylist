@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Warm kitchen palette: pomegranate red, olive green and paper cream, so the
@@ -10,6 +11,22 @@ class AppTheme {
   static const Color cream = Color(0xFFFBF5EC);
   static const Color ink = Color(0xFF2B2118);
   static const Color sand = Color(0xFFEFE3D0);
+
+  /// The status bar follows the surface it sits on. Left to itself Flutter
+  /// guesses the bar brightness from the AppBar colour and can draw white
+  /// icons on cream, so the icon brightness is pinned to the real background.
+  static SystemUiOverlayStyle overlayFor(Color surface) {
+    final dark = surface.computeLuminance() < 0.5;
+    return SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
+      statusBarBrightness: dark ? Brightness.dark : Brightness.light,
+      systemNavigationBarColor: surface,
+      systemNavigationBarIconBrightness: dark
+          ? Brightness.light
+          : Brightness.dark,
+    );
+  }
 
   static ThemeData light({required bool arabic}) {
     final scheme = ColorScheme.fromSeed(
@@ -69,6 +86,7 @@ class AppTheme {
       appBarTheme: AppBarTheme(
         backgroundColor: background,
         foregroundColor: ink,
+        systemOverlayStyle: overlayFor(background),
         elevation: 0,
         centerTitle: false,
         titleTextStyle: text.titleLarge?.copyWith(

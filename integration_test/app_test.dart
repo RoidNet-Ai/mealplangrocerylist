@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,11 +24,29 @@ void main() {
     await tester.pumpWidget(MealPlanApp(storage: storage, repo: repo));
     await tester.pumpAndSettle();
 
+    // On device the style Flutter hands the platform is what the OS draws
+    // with, so this is the status bar check a screenshot cannot show: the CI
+    // capture is the Flutter surface only, without the system bar.
+    void expectStatusBarContrast() {
+      final region = tester.widget<AnnotatedRegion<SystemUiOverlayStyle>>(
+        find.byType(AnnotatedRegion<SystemUiOverlayStyle>).first,
+      );
+      final bar = Theme.of(tester.element(find.byType(AppBar).first))
+          .appBarTheme
+          .backgroundColor!;
+      expect(
+        region.value.statusBarIconBrightness,
+        bar.computeLuminance() >= 0.5 ? Brightness.dark : Brightness.light,
+        reason: 'status bar icons would vanish on the app bar',
+      );
+    }
+
     Future<void> shot(String name) async {
       await tester.pumpAndSettle(const Duration(milliseconds: 400));
       await binding.takeScreenshot(name);
     }
 
+    expectStatusBarContrast();
     await shot('01-home');
 
     await tester.tap(find.text('خطّط وجبات الأسبوع'));
@@ -43,6 +62,7 @@ void main() {
     await tester.tap(find.text('جهّز خطة الأسبوع'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await shot('04-plan');
+    expectStatusBarContrast();
 
     await tester.tap(find.text('قائمة التسوق'));
     await tester.pumpAndSettle();
