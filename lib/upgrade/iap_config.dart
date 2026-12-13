@@ -23,10 +23,10 @@ abstract final class IapConfig {
   static const titleEn = 'Meal Planner Plus';
   static const titleAr = 'خطة الوجبات بلس';
   static const benefitEn =
-      'One payment for the whole app: 68 recipes with full steps, the week '
+      'One payment for the whole app: 75 recipes with full steps, the week '
       'planner with leftover nights planned in, and the grocery list scaled '
       'to your table.';
   static const benefitAr =
-      'دفعة واحدة للتطبيق كله: ٦٨ وصفة بخطواتها الكاملة، ومخطط الأسبوع مع '
+      'دفعة واحدة للتطبيق كله: ٧٥ وصفة بخطواتها الكاملة، ومخطط الأسبوع مع '
       'الوجبات المتبقية، وقائمة تسوق بمقادير تكفي مائدتك.';
 }
