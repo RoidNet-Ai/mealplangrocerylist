@@ -113,7 +113,9 @@ class _RecipePageState extends State<RecipePage> {
             const SizedBox(height: 20),
             _ServingsStepper(
               servings: _servings,
-              label: s.f('scaled', ['$_servings']),
+              // The pill beside the stepper already shows the count, so the
+              // label names it once instead of repeating the number.
+              label: s.t('servings_label'),
               onChanged: (value) => setState(() => _servings = value),
             ),
             const SizedBox(height: 16),

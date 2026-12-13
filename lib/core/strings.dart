@@ -106,6 +106,7 @@ class S {
     'medium': 'Medium',
     'hard': 'Needs patience',
     'scaled': 'Scaled for %1',
+    'servings_label': 'Servings',
     'pantry_title': 'Pantry packs',
     'pantry_sub':
         'What a working kitchen keeps, and what to use when you run out.',
@@ -234,6 +235,7 @@ class S {
     'medium': 'متوسط',
     'hard': 'يحتاج صبرًا',
     'scaled': 'عدد الحصص: %1',
+    'servings_label': 'عدد الحصص',
     'pantry_title': 'مؤونة المطبخ',
     'pantry_sub':
         'مكوّنات أساسية للمطبخ الشامي والخليجي، وبدائل لما لا يتوفّر منها.',
