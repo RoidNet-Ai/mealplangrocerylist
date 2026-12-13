@@ -53,6 +53,26 @@ void main() {
     }
   });
 
+  test('no recipe lists the same ingredient twice', () {
+    // An id twice in one recipe is a duplicated line on the grocery list, which
+    // the person has to notice and merge by hand. Two rows of the same thing in
+    // different units (400 g of flour for the dough, a tablespoon for the
+    // sauce) are the usual way it happens.
+    final repeats = <String>[];
+    for (final r in repo.recipes) {
+      final counts = <String, int>{};
+      for (final item in r.ingredients) {
+        counts[item.ingredientId] = (counts[item.ingredientId] ?? 0) + 1;
+      }
+      for (final entry in counts.entries) {
+        if (entry.value > 1) {
+          repeats.add('${r.id} lists ${entry.key} ${entry.value} times');
+        }
+      }
+    }
+    expect(repeats, isEmpty, reason: repeats.join('; '));
+  });
+
   test('pantry packs and substitution cards point at real ingredients', () {
     expect(repo.packs.length, 2);
     for (final pack in repo.packs) {
