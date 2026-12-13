@@ -1,3 +1,4 @@
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Waits for the screen a tap was supposed to reach, then returns.
@@ -22,5 +23,16 @@ Future<void> until(
     await tester.pump(step);
     if (finder.evaluate().isNotEmpty) return;
   }
-  fail('never appeared within ${timeout.inSeconds}s: $finder');
+  // What the screen does show, so the failure answers the question the finder
+  // raised. Without this a missing label costs another dispatch to explain.
+  final texts = tester
+      .widgetList<Text>(find.byType(Text))
+      .map((t) => t.data ?? '')
+      .where((d) => d.trim().isNotEmpty)
+      .take(40)
+      .toList();
+  fail(
+    'never appeared within ${timeout.inSeconds}s: $finder. '
+    'the screen shows: $texts',
+  );
 }

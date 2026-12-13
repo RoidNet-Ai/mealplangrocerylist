@@ -262,21 +262,12 @@ void main() {
     await tester.tap(find.byType(TextField).first);
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, 'كبة');
-    await tester.pumpAndSettle();
+    // One wait in this file: until() rather than a settle, so a search that
+    // never lands fails naming the dish it waited for and the labels the screen
+    // does show.
+    await until(tester, find.text('كبة بالصينية'));
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
-    if (find.text('كبة بالصينية').evaluate().isEmpty) {
-      // Evidence in the log rather than another dispatch: what the list built
-      // and what the field holds when the dish is missing.
-      final cards = tester
-          .widgetList<ListTile>(find.byType(ListTile))
-          .map((t) => (t.title as Text?)?.data ?? '?')
-          .toList();
-      fail(
-        'search كبة did not build كبة بالصينية. cards=$cards '
-        'fields=${find.byType(TextField).evaluate().length}',
-      );
-    }
     await tester.tap(find.text('كبة بالصينية'));
     await until(tester, find.text('ابدأ الطهي'));
     await tester.tap(find.text('ابدأ الطهي'));
