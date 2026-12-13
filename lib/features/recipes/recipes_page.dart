@@ -109,6 +109,11 @@ class _RecipesPageState extends State<RecipesPage> {
                               '${s.minutes(recipe.totalMin)}، '
                               '${s.t(recipe.difficulty)}، '
                               '${s.t(recipe.cuisine == 'gulf' ? 'pack_gulf' : 'pack_levantine')}',
+                              // Starts with a numeral, so without a direction
+                              // the line reads with the time on the wrong end.
+                              textDirection: s.rtl
+                                  ? TextDirection.rtl
+                                  : TextDirection.ltr,
                             ),
                             trailing: Icon(
                               app.favourites.contains(recipe.id)

@@ -122,6 +122,11 @@ class PlanPage extends StatelessWidget {
                 children: [
                   Text(
                     s.weekSummary(plan.dinners, plan.people),
+                    // Two numbers in one line, starting with a numeral: the
+                    // direction has to be stated or the pair can swap.
+                    textDirection: s.rtl
+                        ? TextDirection.rtl
+                        : TextDirection.ltr,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 12),
