@@ -16,7 +16,9 @@ void main() {
       markTestSkipped('needs QA_SHOTS=1; the emulator step takes these frames');
       return;
     }
-    tester.view.physicalSize = const Size(700, 560);
+    // A real phone's surface, not a small box: a long step fits here the way
+    // it fits on the device, so a frame that is cut means the app cut it.
+    tester.view.physicalSize = const Size(822, 1782);
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -46,15 +48,16 @@ void main() {
           key: key,
           child: Container(
             color: const Color(0xFFF6F1E7),
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
             alignment: Alignment.centerRight,
             child: Text(
               step,
               textAlign: TextAlign.right,
               style: const TextStyle(
                 fontFamily: 'Almarai',
-                fontSize: 26,
-                height: 1.6,
+                fontSize: 30,
+                height: 1.4,
+                fontWeight: FontWeight.w600,
                 color: Color(0xFF2C2A26),
               ),
             ),

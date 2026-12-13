@@ -178,6 +178,37 @@ void main() {
     await tester.tap(dots.last);
     await tester.pumpAndSettle();
     await shot('07b-cook-last-step');
+
+    // The step that carries ١٫٥: a cook reading it has to see the whole
+    // sentence, so walk the dots to it and keep the frame. The finder is the
+    // step body itself (the 30pt line), never any text on the screen: the
+    // next-step line quotes the following step and would match on its own.
+    // If the text is taller than the space the screen gives it, the step
+    // scrolls, so the bottom is dragged into view and kept as its own frame
+    // rather than trusted to fit.
+    final stepBodyWithDecimal = find.byWidgetPredicate(
+      (w) =>
+          w is Text &&
+          w.style?.fontSize == 30 &&
+          (w.data ?? '').contains('٫'),
+    );
+    var decimalStep = -1;
+    for (var i = 0; i < dots.evaluate().length; i++) {
+      if (stepBodyWithDecimal.evaluate().isNotEmpty) {
+        decimalStep = i;
+        break;
+      }
+      await tester.tap(dots.at(i));
+      await tester.pumpAndSettle();
+    }
+    expect(decimalStep, greaterThan(-1), reason: 'no step carried ١٫٥');
+    await shot('07c-cook-decimal-step');
+    final scroller = find.byType(SingleChildScrollView);
+    if (scroller.evaluate().isNotEmpty) {
+      await tester.drag(scroller.first, const Offset(0, -400));
+      await tester.pumpAndSettle();
+    }
+    await shot('07d-cook-decimal-bottom');
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tester.tap(find.byType(BackButton));
