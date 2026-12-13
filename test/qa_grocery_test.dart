@@ -97,6 +97,18 @@ void main() {
         await tester.pumpAndSettle();
       }
       await shot('grocery-${width.toInt()}-end');
+      // An ingredient taken off the list: it leaves the aisle and appears in
+      // the removed strip with a way back.
+      final app = AppScope.of(tester.element(find.byType(Scaffold).last));
+      final plan = app.plan!;
+      final line = app.planner.groceryList(plan).first;
+      await app.toggleRemoved(plan, line.ingredientId);
+      await tester.pumpAndSettle();
+      for (var i = 0; i < 3; i++) {
+        await tester.drag(find.byType(ListView).first, const Offset(0, 900));
+        await tester.pumpAndSettle();
+      }
+      await shot('grocery-${width.toInt()}-removed');
     });
   }
 }
