@@ -40,18 +40,29 @@ void main() {
   late ContentRepository repo;
   setUpAll(() async => repo = await ContentRepository.load());
 
-  test(
-    'the recipe count in the store copy is the recipe count in the data',
-    () {
-      final en = File(files['en']!).readAsStringSync();
-      final ar = File(files['ar']!).readAsStringSync();
-      expect(
-        fromClaim(en, 'original recipes', arabic: false),
-        repo.recipes.length,
-      );
-      expect(fromClaim(ar, 'وصفة أصلية', arabic: true), repo.recipes.length);
-    },
-  );
+  // The recipe line states a floor now, not an exact count: "over 100", the
+  // same shape the feature graphic paints. An exact figure in the copy, the
+  // paywall and two pictures has to be moved by hand every time a dish is
+  // added, and it is wrong the first time someone forgets. The floor is still a
+  // claim about the data, so it is still checked: both languages must state the
+  // same floor, and the bank must actually be above it.
+  test('the recipe claim in the store copy is a floor the data meets', () {
+    final en = File(files['en']!).readAsStringSync();
+    final ar = File(files['ar']!).readAsStringSync();
+    final enFloor = fromClaim(en, 'original recipes', arabic: false);
+    final arFloor = fromClaim(ar, 'وصفة أصلية', arabic: true);
+    expect(en, contains('over $enFloor original recipes'),
+        reason: 'the line no longer says it is a floor');
+    final arFloorDigits =
+        '$arFloor'.split('').map((c) => '٠١٢٣٤٥٦٧٨٩'[int.parse(c)]).join();
+    expect(ar, contains('أكثر من $arFloorDigits وصفة أصلية'),
+        reason: 'the Arabic line no longer says it is a floor');
+    expect(arFloor, enFloor,
+        reason: 'the two languages state different floors');
+    expect(repo.recipes.length, greaterThan(enFloor),
+        reason: 'the copy claims more than $enFloor recipes and the bank has '
+            '${repo.recipes.length}');
+  });
 
   test('the substitution count in the copy is the card count in the data', () {
     final en = File(files['en']!).readAsStringSync();

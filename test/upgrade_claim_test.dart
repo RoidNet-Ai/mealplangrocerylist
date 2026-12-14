@@ -31,12 +31,29 @@ void main() {
     return int.tryParse(digits);
   }
 
-  test('the English benefit names the recipe count the app ships', () {
-    expect(statedCount(IapConfig.benefitEn, 'recipes'), repo.recipes.length);
+  // The benefit states a floor, not an exact count: "over 100 recipes", the
+  // same shape the store copy and the feature graphic use. An exact figure in
+  // three places and two pictures is a promise to move all five on every
+  // content pass. The floor is still a claim about the app, so it is checked
+  // against the library in both languages.
+  test('the English benefit names a recipe floor the app meets', () {
+    final floor = statedCount(IapConfig.benefitEn, 'recipes');
+    expect(floor, isNotNull, reason: 'the benefit no longer names a count');
+    expect(IapConfig.benefitEn, contains('over $floor recipes'),
+        reason: 'the line no longer says it is a floor');
+    expect(repo.recipes.length, greaterThan(floor!),
+        reason: 'the benefit promises more than $floor recipes and the app has '
+            '${repo.recipes.length}');
   });
 
-  test('the Arabic benefit names the same count, in its own digits', () {
-    expect(statedCount(IapConfig.benefitAr, 'وصفة'), repo.recipes.length);
+  test('the Arabic benefit names the same floor, in its own digits', () {
+    final floor = statedCount(IapConfig.benefitAr, 'وصفة');
+    expect(floor, isNotNull);
+    expect(floor, statedCount(IapConfig.benefitEn, 'recipes'),
+        reason: 'the two languages promise different floors');
+    expect(IapConfig.benefitAr, contains('أكثر من'),
+        reason: 'the Arabic line no longer says it is a floor');
+    expect(repo.recipes.length, greaterThan(floor!));
     // The line must actually use Arabic-Indic digits; a Latin number in an
     // Arabic sentence is the mixed-system defect the rest of the app avoids.
     expect(RegExp('[0-9]').hasMatch(IapConfig.benefitAr), isFalse);
