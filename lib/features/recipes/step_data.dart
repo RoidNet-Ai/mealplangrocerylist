@@ -258,6 +258,11 @@ String _label(int seconds, bool arabic) {
 /// waiting for it, which is the only way to watch a countdown tick.
 DateTime Function() stepTimerClock = DateTime.now;
 
+/// What the app does when a countdown reaches zero with it open: a system alert
+/// and one buzz. A test overrides this to count alerts without mocking the
+/// whole platform channel, where the framework makes sounds of its own.
+void Function()? timerAlertHook;
+
 /// Timers are stored by wall clock, so a locked screen or a trip to another
 /// step does not restart them.
 String timerKey(String recipeId, int step, int durationIndex) =>

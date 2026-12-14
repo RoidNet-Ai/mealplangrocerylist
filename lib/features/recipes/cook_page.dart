@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
@@ -404,17 +405,45 @@ class _StepTimer extends StatefulWidget {
   State<_StepTimer> createState() => _StepTimerState();
 }
 
-class _StepTimerState extends State<_StepTimer> {
+class _StepTimerState extends State<_StepTimer> with WidgetsBindingObserver {
   Timer? _ticker;
   DateTime? _end;
   int _left = 0;
+  bool _announced = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _end = decodeTimerEnd(widget.storage.timerEnd(widget.storageKey));
     _left = _remaining();
     if (_left > 0) _startTicker();
+  }
+
+  /// A locked screen stops the ticker; it does not stop the clock. The end time
+  /// is what the timer counts from, so the moment the app comes back the chip
+  /// shows the truth rather than waiting up to a second for the next tick, or
+  /// showing the countdown it had when the screen went dark.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed || !mounted) return;
+    final left = _remaining();
+    setState(() => _left = left);
+    if (left > 0) _startTicker();
+  }
+
+  /// One sound and one buzz when the countdown reaches zero with the app open.
+  /// A timer nobody hears is a timer that burnt the onions.
+  void _announce() {
+    if (_announced || _end == null) return;
+    _announced = true;
+    final hook = timerAlertHook;
+    if (hook != null) {
+      hook();
+      return;
+    }
+    SystemSound.play(SystemSoundType.alert);
+    HapticFeedback.mediumImpact();
   }
 
   int _remaining() {
@@ -429,7 +458,10 @@ class _StepTimerState extends State<_StepTimer> {
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       final left = _remaining();
       setState(() => _left = left);
-      if (left <= 0) _ticker?.cancel();
+      if (left <= 0) {
+        _ticker?.cancel();
+        _announce();
+      }
     });
   }
 
@@ -440,6 +472,7 @@ class _StepTimerState extends State<_StepTimer> {
     setState(() {
       _end = end;
       _left = widget.duration;
+      _announced = false;
     });
     _startTicker();
   }
@@ -456,6 +489,7 @@ class _StepTimerState extends State<_StepTimer> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _ticker?.cancel();
     super.dispose();
   }
