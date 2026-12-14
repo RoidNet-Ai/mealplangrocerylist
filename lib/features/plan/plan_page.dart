@@ -280,7 +280,7 @@ class _PotCard extends StatelessWidget {
                         // wider than "Serves 3" and overflowed at 320 wide.
                         Flexible(
                           child: Text(
-                            s.f('serves', ['${slot.servings}']),
+                            s.f('serves', [s.digits(slot.servings)]),
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ),

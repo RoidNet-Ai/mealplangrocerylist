@@ -96,8 +96,13 @@ class _GroceryPageState extends State<GroceryPage> {
                 Expanded(
                   child: Text(
                     s.f('picked', [
-                      '$picked',
-                      '${rows.where((r) => !removed.contains(r.ingredientId)).length + extrasAll.length}',
+                      s.digits(picked),
+                      s.digits(
+                        rows
+                                .where((r) => !removed.contains(r.ingredientId))
+                                .length +
+                            extrasAll.length,
+                      ),
                     ]),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),

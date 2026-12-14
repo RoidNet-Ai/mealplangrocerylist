@@ -74,7 +74,9 @@ class _PlanWizardPageState extends State<PlanWizardPage> {
           icon: const Icon(Icons.arrow_back),
           onPressed: _back,
         ),
-        title: Text(s.f('step_counter', ['${_step + 1}', '$_steps'])),
+        title: Text(
+          s.f('step_counter', [s.digits(_step + 1), s.digits(_steps)]),
+        ),
       ),
       body: SafeArea(
         child: Padding(

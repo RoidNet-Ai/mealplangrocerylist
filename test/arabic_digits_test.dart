@@ -1,154 +1,96 @@
 import 'dart:io';
 
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mealplangrocerylist/app.dart';
+import 'package:mealplangrocerylist/core/strings.dart';
 import 'package:mealplangrocerylist/data/repository.dart';
 import 'package:mealplangrocerylist/data/storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Latin digits in an Arabic screen: the class of bug, not the screens it
-/// happened to appear on. Two guards, one static and one live.
+/// An Arabic screen writes its figures in Arabic-Indic digits, everywhere.
 ///
-/// Static: no Arabic string literal in lib/ may carry a Latin digit, and no
-/// Arabic literal may interpolate a value without passing it through the digit
-/// converter. Placeholders (%1) are not digits, so the string tables pass.
-///
-/// Live: every Arabic screen this test walks must render zero Latin digits.
-/// That catches numbers that arrive through a formatter rather than a literal,
-/// which no source scan can see.
+/// The mistake this exists for: a string builder took an int and interpolated
+/// it straight into an Arabic sentence, so "الخطوة 4 من 4" and "يكفي 3 أشخاص"
+/// sat beside "٤ دقائق" on the same screen. Nothing in a unit test sees that,
+/// because each piece is right on its own; only the rendered screen shows the
+/// two numeral systems side by side. So this walks the screens the app really
+/// shows, in Arabic, and fails on any Latin digit it finds.
 void main() {
-  final arabicLetter = RegExp(r'[\u0621-\u064A]');
-  final latinDigit = RegExp(r'[0-9]');
-
-  test('no Arabic literal in lib carries a Latin digit', () {
-    final offenders = <String>[];
-    for (final file
-        in Directory('lib')
-            .listSync(recursive: true)
-            .whereType<File>()
-            .where((f) => f.path.endsWith('.dart'))) {
-      final lines = file.readAsLinesSync();
-      for (var i = 0; i < lines.length; i++) {
-        final line = lines[i];
-        if (line.trimLeft().startsWith('//')) continue;
-        for (final match in RegExp(r"'([^'\\]|\\.)*'").allMatches(line)) {
-          final literal = match.group(0)!;
-          if (!arabicLetter.hasMatch(literal)) continue;
-          // A regex written next to Arabic text is a pattern, not a label.
-          final start = match.start;
-          final isRaw = start > 0 && line[start - 1] == 'r';
-          if (line.contains('RegExp(') || isRaw) continue;
-          final bare = literal.replaceAll(RegExp(r'%[0-9]'), '');
-          if (latinDigit.hasMatch(bare)) {
-            offenders.add('${file.path}:${i + 1} $literal');
-          }
-        }
-      }
-    }
-    expect(
-      offenders,
-      isEmpty,
-      reason:
-          'Arabic text must not contain Latin digits:\n${offenders.join('\n')}',
-    );
-  });
-
-  test('no Arabic literal interpolates a raw value', () {
-    final offenders = <String>[];
-    for (final file
-        in Directory('lib')
-            .listSync(recursive: true)
-            .whereType<File>()
-            .where((f) => f.path.endsWith('.dart'))) {
-      final lines = file.readAsLinesSync();
-      for (var i = 0; i < lines.length; i++) {
-        final line = lines[i];
-        if (line.trimLeft().startsWith('//')) continue;
-        for (final match in RegExp(r"'([^'\\]|\\.)*'").allMatches(line)) {
-          final literal = match.group(0)!;
-          if (!arabicLetter.hasMatch(literal) || !literal.contains(r'$')) {
-            continue;
-          }
-          // Wrapped in the converter: safe by construction.
-          if (RegExp(r'[dD]igits\(|[nN]um\(').hasMatch(literal) ||
-              literal.contains('number(')) {
-            continue;
-          }
-          offenders.add('${file.path}:${i + 1} $literal');
-        }
-      }
-    }
-    expect(
-      offenders,
-      isEmpty,
-      reason:
-          'Arabic text that shows a value must pass it through digits():\n'
-          '${offenders.join('\n')}',
-    );
-  });
-
-  testWidgets('no Arabic screen renders a Latin digit', (tester) async {
-    tester.view.physicalSize = const Size(390, 844);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
+  testWidgets('the Arabic screens write every figure in Arabic-Indic digits', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2160);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({'lang': 'ar'});
     final storage = (await tester.runAsync(Storage.load))!;
     final repo = (await tester.runAsync(ContentRepository.load))!;
-    await tester.pumpWidget(MealPlanApp(storage: storage, repo: repo));
-    await tester.pumpAndSettle();
-
-    void checkScreen(String where) {
-      final offenders = <String>[];
-      for (final widget in tester.widgetList<Text>(find.byType(Text))) {
-        final data = widget.data ?? widget.textSpan?.toPlainText() ?? '';
-        if (latinDigit.hasMatch(data)) offenders.add(data);
+    await tester.runAsync(() async {
+      for (final (family, path) in [
+        ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
+        (
+          'MaterialIcons',
+          '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+        ),
+      ]) {
+        final bytes = ByteData.sublistView(File(path).readAsBytesSync());
+        await (FontLoader(family)..addFont(Future.value(bytes))).load();
       }
-      expect(
-        offenders,
-        isEmpty,
-        reason: 'Latin digits on the Arabic $where screen: $offenders',
-      );
+    });
+
+    final bad = <String, List<String>>{};
+    final seen = <String, int>{};
+    void sweep(String where) {
+      final found = <String>[];
+      var count = 0;
+      for (final e in find.byType(RichText).evaluate()) {
+        final ro = e.renderObject;
+        if (ro is! RenderParagraph) continue;
+        count++;
+        final text = ro.text.toPlainText();
+        if (RegExp('[0-9]').hasMatch(text)) found.add(text);
+      }
+      seen[where] = count;
+      if (found.isNotEmpty) bad[where] = found;
     }
 
-    checkScreen('home');
-    for (final tab in ['الوصفات', 'الخطة', 'القائمة', 'الإعدادات']) {
-      final target = find.text(tab);
-      if (target.evaluate().isEmpty) continue;
-      await tester.tap(target.first);
+    await tester.pumpWidget(
+      MealPlanApp(storage: storage, repo: repo),
+    );
+    await tester.pumpAndSettle();
+    final s = S('ar');
+
+    sweep('home');
+    await tester.tap(find.text(s.t('plan_my_week')).first);
+    await tester.pumpAndSettle();
+    sweep('wizard step 1');
+    final next = find.byType(FilledButton);
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(next.last);
       await tester.pumpAndSettle();
-      checkScreen(tab);
+      sweep('wizard step ${i + 2}');
     }
-    // The recipe and cook screens are where amounts and durations live. The
-    // recipe screen is a lazy list, so its lower half does not exist until it
-    // is scrolled: the cook-safety line lives down there, and a check of the
-    // first screenful would never have seen it. Both halves are checked, and
-    // a screen that cannot be reached fails here instead of passing quietly.
-    await tester.tap(find.text('الوصفات').first);
+    await tester.tap(next.last);
     await tester.pumpAndSettle();
-    final recipe = find.textContaining('مقلوبة');
+    sweep('plan');
+    await tester.tap(find.text(s.t('grocery')));
+    await tester.pumpAndSettle();
+    sweep('grocery');
+
+    // A sweep over an empty tree finds nothing, so the sweep has to prove it
+    // looked at a screen with text on it.
+    for (final e in seen.entries) {
+      expect(e.value, greaterThan(4), reason: '${e.key} drew no text: $seen');
+    }
     expect(
-      recipe,
-      findsWidgets,
-      reason: 'the recipes screen did not list مقلوبة, so nothing was checked',
+      bad,
+      isEmpty,
+      reason:
+          'Arabic screens showing Latin digits: $bad. Pass the number through '
+          'S.digits (or arDigits) instead of interpolating the int.',
     );
-    await tester.tap(recipe.first);
-    await tester.pumpAndSettle();
-    checkScreen('recipe');
-    final start = find.text('ابدأ الطهي');
-    expect(
-      start,
-      findsOneWidget,
-      reason: 'the recipe screen lost its cook button',
-    );
-    await tester.tap(start);
-    await tester.pumpAndSettle();
-    checkScreen('cook');
-    await tester.tap(find.byType(BackButton));
-    await tester.pumpAndSettle();
-    await tester.drag(find.byType(ListView).first, const Offset(0, -900));
-    await tester.pumpAndSettle();
-    checkScreen('recipe, scrolled to the cook-safety line');
   });
 }

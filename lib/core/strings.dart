@@ -384,7 +384,11 @@ class S {
         : skipped == 1
         ? 'one night'
         : '$skipped nights';
-    return f('week_summary_skipped', ['$cooked', '$people', nights]);
+    return f('week_summary_skipped', [
+      digits(cooked),
+      digits(people),
+      nights,
+    ]);
   }
 
   String weekSummary(int meals, int people) {
@@ -392,7 +396,9 @@ class S {
     if (meals >= 3 && meals <= 10 && people >= 3 && people <= 10) {
       return '${digits(meals)} وجبات لـ ${digits(people)} أشخاص';
     }
-    return f('week_summary', ['$meals', '$people']);
+    return rtl
+        ? f('week_summary', [digits(meals), digits(people)])
+        : f('week_summary', ['$meals', '$people']);
   }
 
   /// Every Arabic string, for the spelling guard in the tests.
