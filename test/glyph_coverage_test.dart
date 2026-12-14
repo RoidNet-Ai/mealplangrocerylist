@@ -127,4 +127,29 @@ void main() {
     expect(characters, greaterThan(1000),
         reason: 'checked $strings strings and $characters characters');
   });
+
+  test('the check can fail: a face does not cover what it does not carry', () {
+    // Without these, a parser that read nothing and reported nothing would look
+    // exactly like a pass. These are the faces as they are: Noto Sans has no
+    // Arabic, so every Arabic string would be a wall of boxes if it ever fell
+    // back to that face alone; Almarai has no emoji; and Almarai does carry the
+    // two separators the quantity formatter writes, which is why ١٫٥ and ١٢٠٠
+    // with the Arabic separator draw as figures rather than boxes.
+    final noto = _Font('assets/fonts/NotoSans-Regular.ttf').codePoints;
+    final almarai = _Font('assets/fonts/Almarai-Regular.ttf').codePoints;
+    expect(noto.contains(0x627), isFalse,
+        reason: 'Noto Sans has no Arabic; if this holds the parser is reading '
+            'the cmap and the test above proves something');
+    expect(almarai.contains(0x1F600), isFalse, reason: 'no emoji in Almarai');
+    expect(almarai.contains(0x066B), isTrue,
+        reason: 'Almarai carries the Arabic decimal separator the app writes');
+    expect(almarai.contains(0x066C), isTrue,
+        reason: 'Almarai carries the Arabic thousands separator');
+    // The other direction: a parser that read nothing would satisfy every
+    // isFalse above, so these two prove it actually read the tables.
+    expect(almarai.contains(0x627), isTrue,
+        reason: 'Almarai draws Arabic; an empty read would fail here');
+    expect(noto.contains(0x41), isTrue,
+        reason: 'Noto Sans draws Latin; an empty read would fail here');
+  });
 }
