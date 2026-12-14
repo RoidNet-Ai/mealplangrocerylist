@@ -1,0 +1,115 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mealplangrocerylist/app.dart';
+import 'package:mealplangrocerylist/core/strings.dart';
+import 'package:mealplangrocerylist/data/repository.dart';
+import 'package:mealplangrocerylist/data/storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Store listing screenshots, rendered from the real app root at 1080 by 2160.
+///
+/// 2:1 is the tallest a Play listing screenshot may be, so this is 360 by 720
+/// at a pixel ratio of three: the shape of a phone, at a width a store page
+/// shows without scaling down.
+///   QA_SHOTS=1 flutter test test/qa_store_shots_test.dart
+void main() {
+  testWidgets('mealplan store shots', (tester) async {
+    if (Platform.environment['QA_SHOTS'] != '1') {
+      markTestSkipped('needs QA_SHOTS=1; the frames are taken locally');
+      return;
+    }
+    tester.view.physicalSize = const Size(1080, 2160);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({'lang': 'ar'});
+    final storage = (await tester.runAsync(Storage.load))!;
+    final repo = (await tester.runAsync(ContentRepository.load))!;
+    final key = GlobalKey();
+    await tester.runAsync(() async {
+      for (final (family, path) in [
+        ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
+        (
+          'MaterialIcons',
+          '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+        ),
+      ]) {
+        final bytes = ByteData.sublistView(File(path).readAsBytesSync());
+        await (FontLoader(family)..addFont(Future.value(bytes))).load();
+      }
+    });
+
+    final s = S('ar');
+    Future<void> shot(String name) async {
+      await tester.runAsync(() async {
+        final image =
+            await (key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary)
+                .toImage(pixelRatio: 3);
+        final data = (await image.toByteData(format: ui.ImageByteFormat.png))!;
+        File('/downloads/store-$name.png').writeAsBytesSync(
+          data.buffer.asUint8List(),
+        );
+        image.dispose();
+      });
+    }
+
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: key,
+        child: MealPlanApp(storage: storage, repo: repo),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await shot('01-home');
+
+    await tester.tap(find.text(s.t('recipes')));
+    await tester.pumpAndSettle();
+    await shot('02-recipes');
+
+    await tester.tap(find.text('مقلوبة دجاج').first);
+    await tester.pumpAndSettle();
+    await shot('03-recipe');
+
+    final start = find.text(s.t('cook_now'));
+    if (start.evaluate().isNotEmpty) {
+      await tester.tap(start.first);
+      await tester.pumpAndSettle();
+      await shot('04-cook');
+      await tester.tap(find.byType(BackButton).first);
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(find.byType(BackButton).first);
+    await tester.pumpAndSettle();
+
+    // Back to the home screen, wherever the cook flow left us.
+    for (var i = 0; i < 3; i++) {
+      if (find.text(s.t('plan_my_week')).evaluate().isNotEmpty) break;
+      final back = find.byType(BackButton);
+      if (back.evaluate().isEmpty) break;
+      await tester.tap(back.first);
+      await tester.pumpAndSettle();
+    }
+
+    // A built week, then the basket it makes.
+    await tester.tap(find.text(s.t('plan_my_week')).first);
+    await tester.pumpAndSettle();
+    final next = find.byType(FilledButton);
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(next.last);
+      await tester.pumpAndSettle();
+    }
+    await shot('05-wizard');
+    await tester.tap(next.last);
+    await tester.pumpAndSettle();
+    await shot('06-plan');
+
+    await tester.tap(find.text(s.t('grocery')));
+    await tester.pumpAndSettle();
+    await shot('07-grocery');
+  });
+}
