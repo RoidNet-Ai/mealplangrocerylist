@@ -119,11 +119,10 @@ jobs:
             # the walk starved the launcher, and the frame below would have had
             # the dialog in it. Send a dialog away and ask again; the check that
             # decides is the same one it always was.
-            for i in $(seq 1 30); do
-              if adb -s emulator-5554 shell dumpsys window | grep -q "mCurrentFocus.*mealplan"; then break; fi
-              if adb -s emulator-5554 shell dumpsys window | grep -q "Application Not Responding"; then adb -s emulator-5554 shell input keyevent 4; fi
-              sleep 2
-            done
+            # One line, because this runner gives every line its own shell: a
+            # loop split over lines is a syntax error there, which is how the
+            # first version of this failed.
+            for i in $(seq 1 30); do if adb -s emulator-5554 shell dumpsys window | grep -q "mCurrentFocus.*mealplan"; then break; fi; if adb -s emulator-5554 shell dumpsys window | grep -q "Application Not Responding"; then adb -s emulator-5554 shell input keyevent 4; fi; sleep 2; done
             if ! adb -s emulator-5554 shell dumpsys window | grep -q "mCurrentFocus.*mealplan"; then echo "::error::the app never came to the foreground, so the frame below would be whatever was on screen"; exit 1; fi
             # A splash is not blank and its clock moves, so two splash frames
             # are never byte-identical. This compares pixels on a grid instead.
