@@ -15,3 +15,5 @@ WHO IT IS FOR
 Families cooking the food they grew up with, from the Levant and the Gulf to Egypt, Turkey, North Africa, Iraq and Yemen, and anyone tired of deciding at 6pm. Recipes are written for beginners: temperatures, times, and what to do when it goes wrong.
 
 This app is a cooking planner. It is not medical, nutritional or dietary advice and it does not check allergies for you. Always cook meat, poultry, eggs and fish to safe internal temperatures, and read labels if anyone at the table has an allergy.
+
+Contains ads (Google AdMob).

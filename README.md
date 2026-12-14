@@ -11,8 +11,8 @@ planned in: a pot that feeds two nights is cooked once and counted twice.
   sumac, no loomi, no ghee, stretching meat stews, and more).
 - Local storage only: no account, no bank or health connection, no network
   calls. Plans, ticks and favourites live in `shared_preferences`.
-- No ads SDK and no Firebase in this build (no AdMob app IDs exist for the
-  package yet; shipping test IDs in a release path is not allowed).
+- No Firebase. A Google AdMob banner is wired with this app's own app id and banner
+  unit in `lib/core/ads/ad_config.dart`; no test id is used.
 
 ## Structure
 
