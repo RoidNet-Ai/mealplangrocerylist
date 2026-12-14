@@ -28,6 +28,10 @@ void main() {
     SharedPreferences.setMockInitialValues({'lang': 'ar'});
     final storage = (await tester.runAsync(Storage.load))!;
     final repo = (await tester.runAsync(ContentRepository.load))!;
+    // The icon font sits in the local Flutter cache and is not in the repo, so
+    // CI has no such file: loading it unconditionally made this test red on the
+    // runner while it passed here. The app's own font is in assets and always
+    // there. The sweep only reads text, so a missing icon font costs nothing.
     await tester.runAsync(() async {
       for (final (family, path) in [
         ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
@@ -36,6 +40,7 @@ void main() {
           '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
         ),
       ]) {
+        if (!File(path).existsSync()) continue;
         final bytes = ByteData.sublistView(File(path).readAsBytesSync());
         await (FontLoader(family)..addFont(Future.value(bytes))).load();
       }
