@@ -28,7 +28,8 @@ void main() {
     tester.view.physicalSize = const Size(1080, 2160);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues({'lang': 'ar'});
+    final lang = Platform.environment['SHOT_LANG'] ?? 'ar';
+    SharedPreferences.setMockInitialValues({'lang': lang});
     final storage = (await tester.runAsync(Storage.load))!;
     final repo = (await tester.runAsync(ContentRepository.load))!;
     final key = GlobalKey();
@@ -45,7 +46,7 @@ void main() {
       }
     });
 
-    final s = S('ar');
+    final s = S(lang);
 
     // Every frame starts and ends in a band of space: no letter sliced by the
     // app bar or the nav bar. Pages without a scrolling body have nothing to
@@ -73,7 +74,7 @@ void main() {
                     as RenderRepaintBoundary)
                 .toImage(pixelRatio: 3);
         final data = (await image.toByteData(format: ui.ImageByteFormat.png))!;
-        File('/downloads/store-$name.png').writeAsBytesSync(
+        File('/downloads/store-$lang-$name.png').writeAsBytesSync(
           data.buffer.asUint8List(),
         );
         image.dispose();
