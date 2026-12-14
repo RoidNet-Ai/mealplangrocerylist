@@ -10,9 +10,9 @@ class AppConfig {
       packageName.replaceFirst('com.roidnet.', '');
 
   static String get privacyPolicyUrl =>
-      'https://roidnet.com/links/app-privacy.html?utm_source=$packageSuffix';
+      'https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html?utm_source=$packageSuffix';
   static String get termsOfUseUrl =>
-      'https://roidnet.com/links/app-terms.html?utm_source=$packageSuffix';
+      'https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html?utm_source=$packageSuffix';
   static String get ourAppsUrl =>
       'https://roidnet.com/links/apps.html?utm_source=$packageSuffix';
   static String get whatsappChannelUrl =>
