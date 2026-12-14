@@ -107,6 +107,12 @@ jobs:
             # the app: one run failed here with the dialog filling the frame.
             # Error dialogs off is the runner's own switch, not a check of ours.
             adb -s emulator-5554 shell settings put global hide_error_dialogs 1
+            # That setting stops new dialogs; the launcher's dialog was already
+            # up, and an ANR dialog ignores back, which is why a minute of back
+            # presses left it exactly where it was. Its process is the launcher,
+            # so stop the launcher and the dialog goes with it; the home screen
+            # restarts by itself and the frame below is our app either way.
+            adb -s emulator-5554 shell am force-stop com.google.android.apps.nexuslauncher
             adb -s emulator-5554 shell am force-stop com.roidnet.mealplan.grocerylist || true
             # The launcher activity lives in the namespace package, not the
             # applicationId, so ask the device for the component. It has to be
