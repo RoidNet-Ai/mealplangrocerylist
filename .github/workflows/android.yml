@@ -102,6 +102,11 @@ jobs:
             # on-device assertions are the real proof, this frame is a bonus.
             set +e
             mkdir -p screenshots-full
+            # The launcher is starved on this software emulator and Android puts
+            # its "isn't responding" dialog over whatever is in front, which is
+            # the app: one run failed here with the dialog filling the frame.
+            # Error dialogs off is the runner's own switch, not a check of ours.
+            adb -s emulator-5554 shell settings put global hide_error_dialogs 1
             adb -s emulator-5554 shell am force-stop com.roidnet.mealplan.grocerylist || true
             # The launcher activity lives in the namespace package, not the
             # applicationId, so ask the device for the component. It has to be
@@ -121,8 +126,9 @@ jobs:
             # decides is the same one it always was.
             # One line, because this runner gives every line its own shell: a
             # loop split over lines is a syntax error there, which is how the
-            # first version of this failed.
-            for i in $(seq 1 30); do if adb -s emulator-5554 shell dumpsys window | grep -q "mCurrentFocus.*mealplan"; then break; fi; if adb -s emulator-5554 shell dumpsys window | grep -q "Application Not Responding"; then adb -s emulator-5554 shell input keyevent 4; fi; sleep 2; done
+            # first version of this failed. Back is sent only while the app is
+            # not the focused window, so it can only close what is over it.
+            for i in $(seq 1 30); do if adb -s emulator-5554 shell dumpsys window | grep -q "mCurrentFocus.*mealplan"; then break; fi; adb -s emulator-5554 shell input keyevent 4; sleep 2; done
             if ! adb -s emulator-5554 shell dumpsys window | grep -q "mCurrentFocus.*mealplan"; then echo "::error::the app never came to the foreground, so the frame below would be whatever was on screen"; exit 1; fi
             # A splash is not blank and its clock moves, so two splash frames
             # are never byte-identical. This compares pixels on a grid instead.
