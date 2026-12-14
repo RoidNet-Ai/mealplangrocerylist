@@ -139,7 +139,12 @@ jobs:
             # A splash is not blank and its clock moves, so two splash frames
             # are never byte-identical. This compares pixels on a grid instead.
             drawn=0
-            t0=$(date +%s); for i in $(seq 1 20); do adb -s emulator-5554 exec-out screencap -p > screenshots-full/candidate.png; if python3 tool/screenshot_guard.py screenshots-full/00-launch.png screenshots-full/candidate.png --min-diff 0.12; then echo "first drawn frame $(( $(date +%s) - t0 ))s after the launch frame, on iteration $i"; mv screenshots-full/candidate.png screenshots-full/00-fullscreen.png; drawn=1; break; fi; sleep 3; done
+            # Different from the launch frame AND big enough to be a drawn screen,
+            # both before the accept: the launch reference can be the launcher
+            # restarting rather than the splash, and then a splash passes the grid
+            # test. The other app hit exactly that and only the size check stood
+            # between the splash and the artifact.
+            t0=$(date +%s); for i in $(seq 1 20); do adb -s emulator-5554 exec-out screencap -p > screenshots-full/candidate.png; if python3 tool/screenshot_guard.py screenshots-full/00-launch.png screenshots-full/candidate.png --min-diff 0.12 && [ "$(stat -c%s screenshots-full/candidate.png)" -ge 40960 ]; then echo "first drawn frame $(( $(date +%s) - t0 ))s after the launch frame, on iteration $i"; mv screenshots-full/candidate.png screenshots-full/00-fullscreen.png; drawn=1; break; fi; sleep 3; done
             if [ "$drawn" -ne 1 ]; then echo "::error::the app never drew a screen: every frame for a minute was still the launch image"; exit 1; fi
             if [ "$(stat -c%s screenshots-full/00-fullscreen.png)" -lt 40960 ]; then echo "::error::the fullscreen frame is $(stat -c%s screenshots-full/00-fullscreen.png) bytes, too small to be a drawn screen"; exit 1; fi
             rm -f screenshots-full/candidate.png
