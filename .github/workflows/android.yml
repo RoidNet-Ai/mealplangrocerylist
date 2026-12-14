@@ -115,10 +115,13 @@ jobs:
             adb -s emulator-5554 exec-out screencap -p > screenshots-full/00-launch.png
             for i in $(seq 1 30); do adb -s emulator-5554 shell dumpsys window | grep -q "mCurrentFocus.*mealplan" && break; sleep 2; done
             if ! adb -s emulator-5554 shell dumpsys window | grep -q "mCurrentFocus.*mealplan"; then echo "::error::the app never came to the foreground, so the frame below would be whatever was on screen"; exit 1; fi
-            sleep 8
-            adb -s emulator-5554 exec-out screencap -p > screenshots-full/00-fullscreen.png
-            if cmp -s screenshots-full/00-launch.png screenshots-full/00-fullscreen.png; then echo "::error::the fullscreen capture is byte-identical to the launch frame, so it is the splash and not the screen"; exit 1; fi
+            # A splash is not blank and its clock moves, so two splash frames
+            # are never byte-identical. This compares pixels on a grid instead.
+            drawn=0
+            for i in $(seq 1 20); do adb -s emulator-5554 exec-out screencap -p > screenshots-full/candidate.png; if python3 tool/screenshot_guard.py screenshots-full/00-launch.png screenshots-full/candidate.png --min-diff 0.12; then mv screenshots-full/candidate.png screenshots-full/00-fullscreen.png; drawn=1; break; fi; sleep 3; done
+            if [ "$drawn" -ne 1 ]; then echo "::error::the app never drew a screen: every frame for a minute was still the launch image"; exit 1; fi
             if [ "$(stat -c%s screenshots-full/00-fullscreen.png)" -lt 40960 ]; then echo "::error::the fullscreen frame is $(stat -c%s screenshots-full/00-fullscreen.png) bytes, too small to be a drawn screen"; exit 1; fi
+            rm -f screenshots-full/candidate.png
             adb -s emulator-5554 shell dumpsys window | grep -m1 mCurrentFocus || true
             exit 0
       - uses: actions/upload-artifact@v4
