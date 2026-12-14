@@ -88,6 +88,39 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+
+    // The week is built before anything is shot: the first frame of a store
+    // listing is the one people see, and an empty state sells nothing. Home
+    // is shot last of the three, with the plan already on it.
+    await tester.tap(find.text(s.t('plan_my_week')).first);
+    await tester.pumpAndSettle();
+    final next = find.byType(FilledButton);
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(next.last);
+      await tester.pumpAndSettle();
+    }
+    await align('store-05-wizard');
+    await shot('05-wizard');
+    await tester.tap(next.last);
+    await tester.pumpAndSettle();
+    await align('store-06-plan');
+    await shot('06-plan');
+
+    // The basket the plan makes. The grocery tab lives on the plan screen, so
+    // it is shot here rather than from home.
+    await tester.tap(find.text(s.t('grocery')));
+    await tester.pumpAndSettle();
+    await align('store-07-grocery');
+    await shot('07-grocery');
+    for (var i = 0; i < 3; i++) {
+      final back = find.byType(BackButton);
+      if (back.evaluate().isEmpty) break;
+      await tester.tap(back.first);
+      await tester.pumpAndSettle();
+      if (find.text(s.t('recipes')).evaluate().isNotEmpty) break;
+    }
+
+    // Home, now carrying the week that was just built.
     await align('store-01-home');
     await shot('01-home');
 
@@ -115,31 +148,14 @@ void main() {
 
     // Back to the home screen, wherever the cook flow left us.
     for (var i = 0; i < 3; i++) {
-      if (find.text(s.t('plan_my_week')).evaluate().isNotEmpty) break;
+      if (find.text(s.t('plan_my_week')).evaluate().isNotEmpty ||
+          find.text(s.t('grocery')).evaluate().isNotEmpty) {
+        break;
+      }
       final back = find.byType(BackButton);
       if (back.evaluate().isEmpty) break;
       await tester.tap(back.first);
       await tester.pumpAndSettle();
     }
-
-    // A built week, then the basket it makes.
-    await tester.tap(find.text(s.t('plan_my_week')).first);
-    await tester.pumpAndSettle();
-    final next = find.byType(FilledButton);
-    for (var i = 0; i < 3; i++) {
-      await tester.tap(next.last);
-      await tester.pumpAndSettle();
-    }
-    await align('store-05-wizard');
-    await shot('05-wizard');
-    await tester.tap(next.last);
-    await tester.pumpAndSettle();
-    await align('store-06-plan');
-    await shot('06-plan');
-
-    await tester.tap(find.text(s.t('grocery')));
-    await tester.pumpAndSettle();
-    await align('store-07-grocery');
-    await shot('07-grocery');
   });
 }
