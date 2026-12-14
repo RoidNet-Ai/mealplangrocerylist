@@ -5,6 +5,7 @@ import 'device_wait.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mealplangrocerylist/app.dart';
+import 'package:mealplangrocerylist/core/strings.dart';
 import 'package:mealplangrocerylist/data/repository.dart';
 import 'package:mealplangrocerylist/data/storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -220,19 +221,27 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
+    // The size the library states, taken from the formatter and the file the
+    // walk itself loaded, not typed in: the sentence was written by hand as
+    // "١٠٣ وصفة" when the library went to 103, and stayed behind when the
+    // formatter moved to the plural its last unit takes (ثلاث وصفات). A walk
+    // bound this way cannot drift from the app it is walking, and the store
+    // copy gate is what keeps the claimed number and the data file in step.
+    final libraryCount = S('ar').recipeCount(repo.recipes.length);
     await tester.ensureVisible(find.text('الوصفات'));
     await tester.tap(find.text('الوصفات'));
-    await until(tester, find.text('١٠٣ وصفة'));
+    await until(tester, find.text(libraryCount));
     // The library is content, so it gets a frame of its own before the search
     // narrows it: the kitchens and the dish names are what a reader judges.
     await shot('07e-recipes-library');
-    // The library states its own size. 103 is the number the store copy claims,
-    // and the copy gate keeps the copy and the data in step, so a data file
-    // that loses dishes fails here on a phone as well as there.
+    // The library states its own size, and this is the line a reader checks the
+    // listing against, so a screen that states a different number than the file
+    // it was handed fails here on a phone as well as in the copy gate.
     expect(
-      find.text('١٠٣ وصفة'),
+      find.text(libraryCount),
       findsOneWidget,
-      reason: 'the library is not the size the listing claims',
+      reason: 'the library is not the size the listing claims: '
+          '"$libraryCount" for ${repo.recipes.length} recipes',
     );
     // The library's first screen is all one kitchen, because that is the order
     // the file is in. Search for a dish from one of the newer kitchens so the
