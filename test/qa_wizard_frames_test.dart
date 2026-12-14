@@ -9,7 +9,9 @@ import 'package:mealplangrocerylist/app.dart';
 import 'package:mealplangrocerylist/data/planner.dart';
 import 'package:mealplangrocerylist/data/repository.dart';
 import 'package:mealplangrocerylist/data/storage.dart';
+import 'package:mealplangrocerylist/core/strings.dart';
 import 'package:mealplangrocerylist/features/plan/plan_page.dart';
+import 'package:mealplangrocerylist/features/settings/settings_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Frames of the two wizard answers that were telling a person the wrong thing:
@@ -96,5 +98,17 @@ void main() {
     );
     await tester.pumpAndSettle();
     await shot('/downloads/plan-one-skipped.png');
+
+    // The settings screen with a link that cannot open: the snackbar carries
+    // the address so the row is not a dead end.
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/url_launcher'),
+      (call) async => false,
+    );
+    nav.push(MaterialPageRoute(builder: (_) => const SettingsPage()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(S('ar').t('contact')));
+    await tester.pumpAndSettle();
+    await shot('/downloads/settings-open-failed.png');
   });
 }

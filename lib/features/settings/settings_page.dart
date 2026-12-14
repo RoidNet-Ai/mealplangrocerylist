@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../app.dart';
 import '../../core/config/app_config.dart';
+import '../../core/strings.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -30,22 +31,15 @@ class SettingsPage extends StatelessWidget {
                     onChanged: (value) => app.setLanguage(value!),
                     child: Column(
                       children: [
-                        RadioListTile<String>(
-                          value: 'en',
-                          title: Text(
-                            s.rtl ? 'الإنجليزية' : 'English',
-                            style: TextStyle(
-                              fontFamily: s.rtl ? 'Almarai' : 'Noto Sans',
-                            ),
+                        // The names of the languages come from the table like
+                        // every other string, and the font comes from the
+                        // theme: a widget that picks its own font is a widget
+                        // that can disagree with the rest of the app.
+                        for (final code in kLocales)
+                          RadioListTile<String>(
+                            value: code,
+                            title: Text(s.t('lang_$code')),
                           ),
-                        ),
-                        const RadioListTile<String>(
-                          value: 'ar',
-                          title: Text(
-                            'العربية',
-                            style: TextStyle(fontFamily: 'Almarai'),
-                          ),
-                        ),
                       ],
                     ),
                   ),
@@ -82,17 +76,17 @@ class SettingsPage extends StatelessWidget {
                   ListTile(
                     leading: const Icon(Icons.apps),
                     title: Text(s.t('more_apps')),
-                    onTap: () => _open(AppConfig.ourAppsUrl),
+                    onTap: () => _open(context, AppConfig.ourAppsUrl),
                   ),
                   ListTile(
                     leading: const Icon(Icons.chat_outlined),
                     title: Text(s.t('channel')),
-                    onTap: () => _open(AppConfig.whatsappChannelUrl),
+                    onTap: () => _open(context, AppConfig.whatsappChannelUrl),
                   ),
                   ListTile(
                     leading: const Icon(Icons.mail_outline),
                     title: Text(s.t('contact')),
-                    onTap: () => _open('mailto:${AppConfig.supportEmail}'),
+                    onTap: () => _open(context, 'mailto:${AppConfig.supportEmail}'),
                   ),
                 ],
               ),
@@ -115,12 +109,12 @@ class SettingsPage extends StatelessWidget {
                   ListTile(
                     leading: const Icon(Icons.privacy_tip_outlined),
                     title: Text(s.t('privacy')),
-                    onTap: () => _open(AppConfig.privacyPolicyUrl),
+                    onTap: () => _open(context, AppConfig.privacyPolicyUrl),
                   ),
                   ListTile(
                     leading: const Icon(Icons.description_outlined),
                     title: Text(s.t('terms')),
-                    onTap: () => _open(AppConfig.termsOfUseUrl),
+                    onTap: () => _open(context, AppConfig.termsOfUseUrl),
                   ),
                 ],
               ),
@@ -153,9 +147,28 @@ class SettingsPage extends StatelessWidget {
     );
   }
 
-  Future<void> _open(String url) async {
-    final uri = Uri.parse(url);
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  Future<void> _open(BuildContext context, String url) async {
+    final s = AppScope.of(context).s;
+    var opened = false;
+    try {
+      opened = await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      opened = false;
+    }
+    if (opened || !context.mounted) return;
+    // A phone with no mail app or no browser answers false and nothing happens.
+    // Saying so, with the address on screen to copy, is the difference between
+    // a dead row and a row that told you why.
+    final shown = url.startsWith('mailto:') ? url.substring(7) : url;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: SelectableText('${s.t('open_failed')} $shown'),
+        duration: const Duration(seconds: 6),
+      ),
+    );
   }
 }
 
