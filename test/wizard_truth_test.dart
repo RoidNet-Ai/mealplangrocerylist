@@ -68,10 +68,10 @@ void main() {
   });
 
   test('a kitchen that cannot fill the week says so, with its own numbers', () {
-    // Iraqi has four dishes, so a five-night week cannot come only from it.
+    // Iraqi has five dishes, so a seven-night week cannot come only from it.
     final plan = planner.buildPlan(
       people: 3,
-      dinners: 5,
+      dinners: 7,
       packId: 'iraqi',
       diet: 'any',
       allowLeftovers: false,

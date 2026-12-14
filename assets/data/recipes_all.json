@@ -11444,5 +11444,240 @@
       "en": "Canned tuna is already cooked, so the risk here is the cold chain and not the heat: keep the salad chilled until it goes into the bag, and do not leave it in a warm car for an afternoon.",
       "ar": "التونة المعلبة مطبوخة سابقًا، فالمخاطرة هنا في سلسلة التبريد لا في الحرارة: أبقِ السلطة مبردة حتى تدخل الحقيبة، ولا تتركها في سيارة دافئة بعد الظهر."
     }
+  },
+  {
+    "id": "qima",
+    "name": {
+      "en": "Iraqi qima with chickpeas",
+      "ar": "قيمة بالحمص"
+    },
+    "desc": {
+      "en": "Beef cubes and chickpeas simmered down in tomato and baharat until the sauce clings to a spoon, spooned over rice.",
+      "ar": "لحم بقر مكعبات وحمص يُتركان على نار هادئة مع الطماطم والبهارات حتى تتكاثف الصلصة وتلتصق بالملعقة، تُسكب على الأرز."
+    },
+    "cuisine": "iraqi",
+    "tags": [
+      "beef",
+      "chickpeas",
+      "stew",
+      "batch",
+      "one-pot"
+    ],
+    "baseServings": 6,
+    "covers": 2,
+    "prepMin": 15,
+    "cookMin": 65,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "id": "beef_cubes",
+        "qty": 700,
+        "unit": "g"
+      },
+      {
+        "id": "chickpeas_can",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "id": "onion",
+        "qty": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "garlic",
+        "qty": 4,
+        "unit": "clove"
+      },
+      {
+        "id": "tomato_paste",
+        "qty": 3,
+        "unit": "tbsp"
+      },
+      {
+        "id": "tomato",
+        "qty": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "baharat",
+        "qty": 2,
+        "unit": "tsp"
+      },
+      {
+        "id": "dried_lime",
+        "qty": 1,
+        "unit": "piece"
+      },
+      {
+        "id": "salt",
+        "qty": 2,
+        "unit": "tsp"
+      },
+      {
+        "id": "vegetable_oil",
+        "qty": 3,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": {
+      "en": [
+        "Pat the beef dry and brown it in the oil in a heavy pot, in two batches, about 6 minutes a batch. Take it out and keep the pot.",
+        "Fry the chopped onions in the same pot for 8 minutes until soft, then add the crushed garlic and the baharat and stir for a minute.",
+        "Stir in the tomato paste and cook it for 2 minutes until it darkens, then add the chopped tomatoes and the dried lime.",
+        "Put the beef back with 1 litre of hot water and 2 tsp salt. Cover and simmer on the lowest heat for 50 minutes.",
+        "Add the drained chickpeas and simmer uncovered for 15 minutes, until the sauce coats a spoon and the beef pulls apart with a fork.",
+        "Taste for salt, take out the dried lime, and serve over rice."
+      ],
+      "ar": [
+        "جفف اللحم و حمّره في الزيت في قدر ثقيل، على دفعتين، نحو ٦ دقائق للدفعة. أخرجه واترك القدر.",
+        "اقلِ البصل المفروم في القدر نفسه ٨ دقائق حتى يلين، ثم أضف الثوم المدقوق والبهارات وحرّك دقيقة.",
+        "أضف معجون الطماطم وحرّكه دقيقتين حتى يغمق لونه، ثم أضف الطماطم المقطعة واللومي.",
+        "أعد اللحم إلى القدر مع لتر ماء ساخن وملعقتين صغيرتين ملح. غطِّ القدر واطهُ على أقل نار ٥٠ دقيقة.",
+        "أضف الحمص المصفى واطهُ مكشوفًا ١٥ دقيقة، حتى تغلف الصلصة الملعقة ويتفكك اللحم بالشوكة.",
+        "تذوق الملح، أخرج اللومي، وقدّمه على الأرز."
+      ]
+    },
+    "tips": {
+      "en": "The stew is better the next day, and the dried lime gets stronger: take it out before storing if you like it mild.",
+      "ar": "القيمة أطيب في اليوم التالي، ونكهة اللومي تقوى: أخرجه قبل التخزين إن كنت تفضّل طعمًا أهدأ."
+    },
+    "leftover": {
+      "en": "Keeps three days in the fridge and freezes well. Reheat with a splash of water so the sauce loosens.",
+      "ar": "تبقى ثلاثة أيام في الثلاجة وتتجمد جيدًا. سخّنها مع قليل من الماء حتى تلين الصلصة."
+    },
+    "allergens": [],
+    "cookSafety": {
+      "en": "Cook the beef until it pulls apart with a fork and let the stew simmer an hour in all; put what you do not eat in the fridge within two hours.",
+      "ar": "اطهُ اللحم حتى يتفكك بالشوكة واترك المرقة ساعة كاملة؛ وضع ما لا تأكله في الثلاجة خلال ساعتين."
+    }
+  },
+  {
+    "id": "kefta_tagine",
+    "name": {
+      "en": "Kefta tagine with eggs",
+      "ar": "طاجين كفتة بالبيض"
+    },
+    "desc": {
+      "en": "Spiced mince balls simmered in tomato, with eggs cracked into hollows at the end and the sauce mopped up with bread.",
+      "ar": "كرات لحم مفروم بالبهارات تُطبخ في الطماطم، يُكسر البيض في حفر في آخر الطهي وتُغمس الصلصة بالخبز."
+    },
+    "cuisine": "maghrebi",
+    "tags": [
+      "beef",
+      "eggs",
+      "stew",
+      "one-pot"
+    ],
+    "baseServings": 6,
+    "covers": 1,
+    "prepMin": 20,
+    "cookMin": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "id": "beef_mince",
+        "qty": 700,
+        "unit": "g"
+      },
+      {
+        "id": "onion",
+        "qty": 2,
+        "unit": "piece"
+      },
+      {
+        "id": "garlic",
+        "qty": 3,
+        "unit": "clove"
+      },
+      {
+        "id": "tomato",
+        "qty": 3,
+        "unit": "piece"
+      },
+      {
+        "id": "tomato_paste",
+        "qty": 2,
+        "unit": "tbsp"
+      },
+      {
+        "id": "cumin",
+        "qty": 2,
+        "unit": "tsp"
+      },
+      {
+        "id": "paprika",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "chili_flakes",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "coriander_ground",
+        "qty": 1,
+        "unit": "tsp"
+      },
+      {
+        "id": "eggs",
+        "qty": 6,
+        "unit": "piece"
+      },
+      {
+        "id": "parsley",
+        "qty": 1,
+        "unit": "bunch"
+      },
+      {
+        "id": "cilantro",
+        "qty": 1,
+        "unit": "bunch"
+      },
+      {
+        "id": "olive_oil",
+        "qty": 2,
+        "unit": "tbsp"
+      },
+      {
+        "id": "salt",
+        "qty": 2,
+        "unit": "tsp"
+      }
+    ],
+    "steps": {
+      "en": [
+        "Mix the mince with half the grated onion, the crushed garlic, the cumin, paprika, ground coriander and 1 tsp salt. Shape small balls with wet hands.",
+        "Warm the olive oil in a wide pan and brown the balls on all sides, about 6 minutes. They do not need to be cooked through yet; take them out.",
+        "Fry the rest of the onion in the same pan for 6 minutes, add the tomato paste and chili flakes and stir a minute, then the chopped tomatoes and 200 ml water.",
+        "Put the balls back, cover and simmer 20 minutes, turning them once, until the sauce thickens and the meat is cooked through with no pink inside.",
+        "Make six hollows in the sauce and crack an egg into each. Cover and cook 6 to 8 minutes, until the whites are set and the yolks still soft.",
+        "Scatter the chopped parsley and coriander over and serve with bread."
+      ],
+      "ar": [
+        "اخلط اللحم المفروم مع نصف البصل المبشور والثوم المدقوق والكمون والبابريكا والكزبرة الناشفة وملعقة صغيرة ملح. شكّله كرات صغيرة بيدين مبللتين.",
+        "سخّن زيت الزيتون في مقلاة واسعة وحمّر الكرات من كل الجهات، نحو ٦ دقائق. لا يلزم أن تنضج تمامًا الآن؛ أخرجها.",
+        "اقلِ بقية البصل في المقلاة نفسها ٦ دقائق، أضف معجون الطماطم والشطة المجروشة وحرّك دقيقة، ثم الطماطم المقطعة و٢٠٠ مل ماء.",
+        "أعد الكرات، غطِّ المقلاة واطهُ ٢٠ دقيقة مع تقليبها مرة، حتى تتكاثف الصلصة وينضج اللحم تمامًا دون أي وردي في الوسط.",
+        "اعمل ست حفر في الصلصة واكسر في كل حفرة بيضة. غطِّ واطهُ ٦ إلى ٨ دقائق، حتى يتماسك البياض ويبقى الصفار طريًا.",
+        "رشّ البقدونس والكزبرة المفرومين وقدّمه مع الخبز."
+      ]
+    },
+    "tips": {
+      "en": "Crack each egg into a cup first, so a broken yolk does not end up in the sauce.",
+      "ar": "اكسر كل بيضة في كوب أولًا، حتى لا ينزل صفار مكسور في الصلصة."
+    },
+    "leftover": {
+      "en": "The meat and sauce keep two days in the fridge; the eggs do not, so poach fresh ones when you reheat it.",
+      "ar": "اللحم والصلصة يبقيان يومين في الثلاجة؛ البيض لا، فاسلق بيضًا طازجًا عند التسخين."
+    },
+    "allergens": [
+      "egg"
+    ],
+    "cookSafety": {
+      "en": "Mince has to be cooked through, not pink: open a ball and check before the eggs go in. The eggs are done when the white is set.",
+      "ar": "يجب أن ينضج اللحم المفروم تمامًا لا وردي: افتح كرة وافحصها قبل إضافة البيض. البيض ينضج عندما يتماسك بياضه."
+    }
   }
 ]
