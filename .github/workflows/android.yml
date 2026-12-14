@@ -108,8 +108,17 @@ jobs:
             # one line: this runner gives every line its own shell, so a
             # variable set on one line is empty on the next.
             adb -s emulator-5554 shell am start -W -n "$(adb -s emulator-5554 shell cmd package resolve-activity --brief com.roidnet.mealplan.grocerylist | tail -1 | tr -d '\r')" || true
-            sleep 10
+            # The launch frame, kept before anything is waited for: a capture
+            # taken too early is byte-identical to it, which is how a splash
+            # screen reached an artifact in the other app while the window check
+            # passed, because a splash belongs to our package too.
+            adb -s emulator-5554 exec-out screencap -p > screenshots-full/00-launch.png
+            for i in $(seq 1 30); do adb -s emulator-5554 shell dumpsys window | grep -q "mCurrentFocus.*mealplan" && break; sleep 2; done
+            if ! adb -s emulator-5554 shell dumpsys window | grep -q "mCurrentFocus.*mealplan"; then echo "::error::the app never came to the foreground, so the frame below would be whatever was on screen"; exit 1; fi
+            sleep 8
             adb -s emulator-5554 exec-out screencap -p > screenshots-full/00-fullscreen.png
+            if cmp -s screenshots-full/00-launch.png screenshots-full/00-fullscreen.png; then echo "::error::the fullscreen capture is byte-identical to the launch frame, so it is the splash and not the screen"; exit 1; fi
+            if [ "$(stat -c%s screenshots-full/00-fullscreen.png)" -lt 40960 ]; then echo "::error::the fullscreen frame is $(stat -c%s screenshots-full/00-fullscreen.png) bytes, too small to be a drawn screen"; exit 1; fi
             adb -s emulator-5554 shell dumpsys window | grep -m1 mCurrentFocus || true
             exit 0
       - uses: actions/upload-artifact@v4
