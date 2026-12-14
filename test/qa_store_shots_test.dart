@@ -11,6 +11,8 @@ import 'package:mealplangrocerylist/data/repository.dart';
 import 'package:mealplangrocerylist/data/storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'frame_edges.dart';
+
 /// Store listing screenshots, rendered from the real app root at 1080 by 2160.
 ///
 /// 2:1 is the tallest a Play listing screenshot may be, so this is 360 by 720
@@ -44,6 +46,26 @@ void main() {
     });
 
     final s = S('ar');
+
+    // Every frame starts and ends in a band of space: no letter sliced by the
+    // app bar or the nav bar. Pages without a scrolling body have nothing to
+    // align, and are left where they are.
+    Future<void> align(String label, {bool fromEnd = false}) async {
+      final scrolls = find
+          .byType(Scrollable, skipOffstage: false)
+          .evaluate()
+          .any(
+            (e) =>
+                ((e as StatefulElement).state as ScrollableState)
+                    .position
+                    .axis ==
+                Axis.vertical,
+          );
+      if (scrolls) {
+        await alignFrameEdges(tester, label: label, fromEnd: fromEnd);
+      }
+    }
+
     Future<void> shot(String name) async {
       await tester.runAsync(() async {
         final image =
@@ -65,20 +87,24 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await align('store-01-home');
     await shot('01-home');
 
     await tester.tap(find.text(s.t('recipes')));
     await tester.pumpAndSettle();
+    await align('store-02-recipes');
     await shot('02-recipes');
 
     await tester.tap(find.text('مقلوبة دجاج').first);
     await tester.pumpAndSettle();
+    await align('store-03-recipe');
     await shot('03-recipe');
 
     final start = find.text(s.t('cook_now'));
     if (start.evaluate().isNotEmpty) {
       await tester.tap(start.first);
       await tester.pumpAndSettle();
+      await align('store-04-cook');
       await shot('04-cook');
       await tester.tap(find.byType(BackButton).first);
       await tester.pumpAndSettle();
@@ -103,13 +129,16 @@ void main() {
       await tester.tap(next.last);
       await tester.pumpAndSettle();
     }
+    await align('store-05-wizard');
     await shot('05-wizard');
     await tester.tap(next.last);
     await tester.pumpAndSettle();
+    await align('store-06-plan');
     await shot('06-plan');
 
     await tester.tap(find.text(s.t('grocery')));
     await tester.pumpAndSettle();
+    await align('store-07-grocery');
     await shot('07-grocery');
   });
 }
