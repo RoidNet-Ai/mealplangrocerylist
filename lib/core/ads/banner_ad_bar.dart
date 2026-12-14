@@ -41,10 +41,11 @@ class _BannerAdBarState extends State<BannerAdBar> {
     if (_requested || !mounted || kIsWeb) return;
     _requested = true;
     final width = MediaQuery.of(context).size.width.truncate();
-    final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSizeWithOrientation(
-      MediaQuery.of(context).orientation,
-      width,
-    );
+    final size =
+        await AdSize.getLargeAnchoredAdaptiveBannerAdSizeWithOrientation(
+          MediaQuery.of(context).orientation,
+          width,
+        );
     if (size == null || !mounted) return;
     final ad = BannerAd(
       adUnitId: AdConfig.bannerUnitId,
@@ -56,7 +57,9 @@ class _BannerAdBarState extends State<BannerAdBar> {
           if (mounted) setState(() => _loaded = true);
         },
         onAdFailedToLoad: (ad, error) {
-          debugPrint('${AdsInit.logTag}: banner ${error.code} ${error.message}');
+          debugPrint(
+            '${AdsInit.logTag}: banner ${error.code} ${error.message}',
+          );
           ad.dispose();
         },
       ),
