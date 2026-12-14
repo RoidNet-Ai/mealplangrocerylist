@@ -370,32 +370,38 @@ class Planner {
           return '${_trim(l)} ${arabic ? 'لتر' : 'L'}';
         }
         return '${_trim(_round(qty, 10))} ${arabic ? 'مل' : 'ml'}';
+      // A counted unit agrees with its number in Arabic too. The English here
+      // has always pluralised; the Arabic glued a numeral to one fixed noun, so
+      // a recipe for twelve said "٣ حبة" and "٩ فص" where a reader expects
+      // حبات and فصوص. arCount is the same rule the rest of the app uses.
       case 'piece':
-        return '${qty.ceil()} ${arabic
-            ? 'حبة'
-            : qty.ceil() == 1
-            ? 'piece'
-            : 'pieces'}';
+        final n = qty.ceil();
+        return arabic
+            ? arCount(n, one: 'حبة واحدة', two: 'حبتان', few: 'حبات', many: 'حبة')
+            : '$n ${n == 1 ? 'piece' : 'pieces'}';
       case 'clove':
-        return '${qty.ceil()} ${arabic
-            ? 'فص'
-            : qty.ceil() == 1
-            ? 'clove'
-            : 'cloves'}';
+        final n = qty.ceil();
+        return arabic
+            ? arCount(n, one: 'فص واحد', two: 'فصان', few: 'فصوص', many: 'فصًا')
+            : '$n ${n == 1 ? 'clove' : 'cloves'}';
       case 'bunch':
-        return '${qty.ceil()} ${arabic
-            ? 'حزمة'
-            : qty.ceil() == 1
-            ? 'bunch'
-            : 'bunches'}';
+        final n = qty.ceil();
+        return arabic
+            ? arCount(n,
+                one: 'حزمة واحدة', two: 'حزمتان', few: 'حزمات', many: 'حزمة')
+            : '$n ${n == 1 ? 'bunch' : 'bunches'}';
       case 'can':
-        return '${qty.ceil()} ${arabic
-            ? 'علبة'
-            : qty.ceil() == 1
-            ? 'can'
-            : 'cans'}';
+        final n = qty.ceil();
+        return arabic
+            ? arCount(n,
+                one: 'علبة واحدة', two: 'علبتان', few: 'علب', many: 'علبة')
+            : '$n ${n == 1 ? 'can' : 'cans'}';
       case 'slice':
-        return '${qty.ceil()} ${arabic ? 'شريحة' : 'slices'}';
+        final n = qty.ceil();
+        return arabic
+            ? arCount(n,
+                one: 'شريحة واحدة', two: 'شريحتان', few: 'شرائح', many: 'شريحة')
+            : '$n ${n == 1 ? 'slice' : 'slices'}';
       case 'tbsp':
         return '${_trim(_roundTo(qty, 0.5))} ${arabic ? 'ملعقة كبيرة' : 'tbsp'}';
       case 'tsp':
