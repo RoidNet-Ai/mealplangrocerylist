@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/banner_ad_bar.dart';
+
 import '../../app.dart';
 import '../../core/theme.dart';
 import '../pantry/pantry_page.dart';
@@ -37,6 +39,9 @@ class HomePage extends StatelessWidget {
     void open(Widget page) =>
         Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
     return Scaffold(
+      // Collapses to nothing until an ad has loaded, so a build with ads off,
+      // unfilled or unconfigured leaves no empty box behind.
+      bottomNavigationBar: const BannerAdBar(),
       appBar: AppBar(
         title: Text(s.t('app_name')),
         actions: [
