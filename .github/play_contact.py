@@ -6,6 +6,10 @@ info@roidnet.com + https://roidnet.com/, commits with
 changesNotSentForReview=true only (never auto-sends for review),
 then read-backs in a fresh edit. Muhammad 2026-12-15: the Turkish
 number must not be shown publicly; Apple review contact is separate.
+Verified 2026-12-15 (run 49637736049): Play rejects
+changesNotSentForReview for this app ('Changes are sent for review
+automatically'), so apply fails without sending; the removal is
+integrated into play_production's single commit instead.
 """
 import json, sys
 from google.oauth2 import service_account
