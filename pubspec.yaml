@@ -1,7 +1,7 @@
 name: mealplangrocerylist
 description: "Weekly family meal plans with one grocery list, built for Levantine and Gulf kitchens."
 publish_to: 'none'
-version: 1.0.0+3
+version: 1.0.0+4
 
 environment:
   sdk: ^3.14.0

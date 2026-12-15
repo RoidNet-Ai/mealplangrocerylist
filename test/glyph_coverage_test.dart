@@ -143,7 +143,7 @@ void main() {
     // exactly like a pass. These are the faces as they are: Noto Sans has no
     // Arabic, so every Arabic string would be a wall of boxes if it ever fell
     // back to that face alone; Almarai has no emoji; and Almarai does carry the
-    // two separators the quantity formatter writes, which is why ١٫٥ and ١٢٠٠
+    // two separators the quantity formatter writes, which is why 1٫5 and 1200
     // with the Arabic separator draw as figures rather than boxes.
     final noto = _Font('assets/fonts/NotoSans-Regular.ttf').codePoints;
     final almarai = _Font('assets/fonts/Almarai-Regular.ttf').codePoints;

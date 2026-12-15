@@ -356,8 +356,8 @@ class Planner {
   static String formatQty(double qty, String unit, {bool arabic = false}) {
     final text = _formatQty(qty, unit, arabic: arabic);
     // Arabic puts a comma-like separator between the digits, not a full stop:
-    // ١.٢ reads as two sentences, ١٫٢ reads as one and a fifth.
-    return arabic ? text.replaceAll('.', '\u066B') : text;
+    // 1.2 reads as two sentences, 1٫2 reads as one and a fifth.
+    return text; // Latin digits and '.' in every language.
   }
 
   static String _formatQty(double qty, String unit, {bool arabic = false}) {
@@ -376,7 +376,7 @@ class Planner {
         return '${_trim(_round(qty, 10))} ${arabic ? 'مل' : 'ml'}';
       // A counted unit agrees with its number in Arabic too. The English here
       // has always pluralised; the Arabic glued a numeral to one fixed noun, so
-      // a recipe for twelve said "٣ حبة" and "٩ فص" where a reader expects
+      // a recipe for twelve said "3 حبة" and "9 فص" where a reader expects
       // حبات and فصوص. arCount is the same rule the rest of the app uses.
       case 'piece':
         final n = qty.ceil();

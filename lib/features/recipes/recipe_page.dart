@@ -142,7 +142,7 @@ class _RecipePageState extends State<RecipePage> {
               runSpacing: 8,
               children: [
                 // The minutes carry their noun, and the noun agrees with the
-                // number: دقيقتان for two, ٤ دقائق for four, ٤٠ دقيقة for
+                // number: دقيقتان for two, 4 دقائق for four, 40 دقيقة for
                 // forty. A bare د read as a letter.
                 Chip(
                   label: Text(
@@ -257,7 +257,7 @@ class _RecipePageState extends State<RecipePage> {
             _NoteCard(
               title: s.t('leftover_note'),
               body:
-                  '${recipe.leftover(s.code)}\n\n${recipe.ingredients.any((i) => i.ingredientId == 'basmati_rice' || i.ingredientId == 'short_rice') ? (s.rtl ? 'برّد الأرز في وعاء ضحل خلال ساعة، واحفظه في الثلاجة وتناوله خلال ٢٤ ساعة، أو جمّده.' : 'Cool rice in a shallow container within an hour. Refrigerate and eat within 24 hours, or freeze it.') : (s.rtl ? 'احفظ الباقي في أوعية ضحلة بالثلاجة خلال ساعتين (ساعة إذا تجاوزت الحرارة ٣٢°م)، وتناوله خلال يومين أو جمّده.' : 'Refrigerate leftovers in shallow containers within two hours (one hour above 32°C). Eat within two days or freeze.')} ${s.rtl ? 'عند التسخين، سخّن الحصة مرة واحدة حتى تبلغ ٧٤°م.' : 'When reheating, heat only the portion you need, once, to 74°C.'}',
+                  '${recipe.leftover(s.code)}\n\n${recipe.ingredients.any((i) => i.ingredientId == 'basmati_rice' || i.ingredientId == 'short_rice') ? (s.rtl ? 'برّد الأرز في وعاء ضحل خلال ساعة، واحفظه في الثلاجة وتناوله خلال 24 ساعة، أو جمّده.' : 'Cool rice in a shallow container within an hour. Refrigerate and eat within 24 hours, or freeze it.') : (s.rtl ? 'احفظ الباقي في أوعية ضحلة بالثلاجة خلال ساعتين (ساعة إذا تجاوزت الحرارة 32°م)، وتناوله خلال يومين أو جمّده.' : 'Refrigerate leftovers in shallow containers within two hours (one hour above 32°C). Eat within two days or freeze.')} ${s.rtl ? 'عند التسخين، سخّن الحصة مرة واحدة حتى تبلغ 74°م.' : 'When reheating, heat only the portion you need, once, to 74°C.'}',
               icon: Icons.replay,
             ),
             if (_substitutionsFor(recipe).isNotEmpty) ...[

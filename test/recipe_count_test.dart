@@ -10,9 +10,9 @@ void main() {
     final ar = S('ar');
     expect(ar.recipeCount(1), 'وصفة واحدة');
     expect(ar.recipeCount(2), 'وصفتان');
-    expect(ar.recipeCount(5), '٥ وصفات');
-    expect(ar.recipeCount(11), '١١ وصفة');
-    expect(ar.recipeCount(53), '٥٣ وصفة');
+    expect(ar.recipeCount(5), '5 وصفات');
+    expect(ar.recipeCount(11), '11 وصفة');
+    expect(ar.recipeCount(53), '53 وصفة');
   });
 
   test('the English count uses Latin digits and the right plural', () {

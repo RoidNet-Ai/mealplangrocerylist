@@ -8,24 +8,24 @@ import 'package:mealplangrocerylist/data/planner.dart';
 void main() {
   const s = S('ar');
 
-  test('a quantity uses the Arabic decimal separator', () {
+  test('a quantity uses the Latin decimal separator', () {
     // Two steps by design: formatQty puts the separator in, and the screen
     // runs the result through the digit converter. Both are checked here so
     // neither can be dropped without a test going red.
-    expect(Planner.formatQty(1.5, 'tsp', arabic: true), '1٫5 ملعقة صغيرة');
+    expect(Planner.formatQty(1.5, 'tsp', arabic: true), '1.5 ملعقة صغيرة');
     expect(
       s.digits(Planner.formatQty(1.5, 'tsp', arabic: true)),
-      '١٫٥ ملعقة صغيرة',
+      '1.5 ملعقة صغيرة',
     );
     expect(Planner.formatQty(1.5, 'tsp'), '1.5 tsp');
   });
 
   test('a full stop survives the digit converter', () {
     expect(s.digits('تم.'), 'تم.');
-    expect(s.digits('اخلط ٤ دقائق. ثم اتركه.'), 'اخلط ٤ دقائق. ثم اتركه.');
+    expect(s.digits('اخلط 4 دقائق. ثم اتركه.'), 'اخلط 4 دقائق. ثم اتركه.');
     expect(
-      s.digits('٤.٥'),
-      '٤.٥',
+      s.digits('4.5'),
+      '4.5',
       reason: 'the converter must not touch a dot at all',
     );
   });

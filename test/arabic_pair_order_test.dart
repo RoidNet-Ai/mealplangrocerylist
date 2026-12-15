@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mealplangrocerylist/core/strings.dart';
 
 /// Two numbers in one Arabic sentence are a bidi hazard: digits are weak, so
-/// the pair can swap and "٥ من أصل ١٨" reads as "١٨ من أصل ٥". This measures
+/// the pair can swap and "5 من أصل 18" reads as "18 من أصل 5". This measures
 /// where each number actually lands in RTL instead of trusting the eye.
 List<double> _numberLefts(String text) {
   final painter = TextPainter(
@@ -15,7 +15,7 @@ List<double> _numberLefts(String text) {
   var inRun = false;
   for (final ch in text.characters) {
     final isDigit =
-        '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.contains(
+        '0123456789'.contains(
           ch,
         );
     if (isDigit && !inRun) {

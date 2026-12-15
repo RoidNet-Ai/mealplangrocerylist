@@ -12,7 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// The decimal separator has to be seen in a shopping list, not in a string:
 /// a six-person week pulls at least one ingredient past a kilo, and that row
-/// is where ١٫٢ and ١.٢ are different things to a shopper.
+/// is where 1٫2 and 1.2 are different things to a shopper.
 void main() {
   testWidgets('qa decimal row shot', (tester) async {
     if (Platform.environment['QA_SHOTS'] != '1') {

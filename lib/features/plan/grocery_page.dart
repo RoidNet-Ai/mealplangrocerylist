@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../app.dart';
+import '../../core/ads/banner_ad_bar.dart';
+import '../../core/ads/full_screen_ads.dart';
 import '../../data/planner.dart';
 
 class GroceryPage extends StatefulWidget {
@@ -309,6 +311,8 @@ class _GroceryPageState extends State<GroceryPage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              // Banner above the copy/share buttons, never over them.
+              const BannerAdBar(),
               Row(
                 children: [
                   Expanded(
@@ -322,6 +326,9 @@ class _GroceryPageState extends State<GroceryPage> {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(content: Text(s.t('copied'))),
                           );
+                          // The list is finished and copied: a natural
+                          // break, still under the frequency cap.
+                          await FullScreenAds.maybeShowInterstitial();
                         }
                       },
                       label: Text(s.t('copy')),

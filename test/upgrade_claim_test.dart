@@ -52,7 +52,7 @@ void main() {
     );
   });
 
-  test('the Arabic benefit names the same floor, in its own digits', () {
+  test('the Arabic benefit names the same floor, in Latin digits', () {
     final floor = statedCount(IapConfig.benefitAr, 'وصفة');
     expect(floor, isNotNull);
     expect(
@@ -66,9 +66,12 @@ void main() {
       reason: 'the Arabic line no longer says it is a floor',
     );
     expect(repo.recipes.length, greaterThan(floor!));
-    // The line must actually use Arabic-Indic digits; a Latin number in an
-    // Arabic sentence is the mixed-system defect the rest of the app avoids.
-    expect(RegExp('[0-9]').hasMatch(IapConfig.benefitAr), isFalse);
+    // Latin digits everywhere, Arabic included (Muhammad's rule).
+    expect(RegExp('[0-9]').hasMatch(IapConfig.benefitAr), isTrue);
+    expect(
+      RegExp('[\u0660-\u0669]').hasMatch(IapConfig.benefitAr),
+      isFalse,
+    );
   });
 
   test('the benefit promises no feature the build does not have', () {

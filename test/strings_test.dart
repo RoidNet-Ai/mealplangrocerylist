@@ -43,7 +43,7 @@ void main() {
     final s = const S('ar');
     expect(s.t('prep'), startsWith('التحضير'));
     expect(s.t('cook'), startsWith('الطهي'));
-    expect(s.f('cook', ['٥٠']), 'الطهي ٥٠ د');
-    expect(s.f('prep', ['٢٠']), 'التحضير ٢٠ د');
+    expect(s.f('cook', ['50']), 'الطهي 50 د');
+    expect(s.f('prep', ['20']), 'التحضير 20 د');
   });
 }

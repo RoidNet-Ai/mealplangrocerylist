@@ -46,7 +46,7 @@ void main() {
     final pill = tester.widgetList<CountPill>(find.byType(CountPill)).first;
     expect(
       pill.text,
-      matches(RegExp(r'^[\u0660-\u0669]+$')),
+      matches(RegExp(r'^[0-9]+$')),
       reason: 'the pill is not in Arabic-Indic digits: ${pill.text}',
     );
     // And no second copy of the number sits beside it.

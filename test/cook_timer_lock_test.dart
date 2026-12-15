@@ -75,7 +75,7 @@ void main() {
   testWidgets('a finished timer sounds once, not every second', (tester) async {
     final (calls, _, _) = await setUp(tester);
 
-    await tester.tap(find.text('٢٠ دقيقة'));
+    await tester.tap(find.text('20 دقيقة'));
     await tester.pumpAndSettle();
     expect(calls, isEmpty, reason: 'starting a timer must not alert');
 
@@ -99,9 +99,9 @@ void main() {
   ) async {
     await setUp(tester);
 
-    await tester.tap(find.text('٢٠ دقيقة'));
+    await tester.tap(find.text('20 دقيقة'));
     await tester.pumpAndSettle();
-    expect(find.text('٢٠:٠٠'), findsOneWidget);
+    expect(find.text('20:00'), findsOneWidget);
 
     // The screen goes off. No ticks happen, and the clock runs past the end.
     _lock(tester);
@@ -126,7 +126,7 @@ void main() {
   ) async {
     await setUp(tester);
 
-    await tester.tap(find.text('٢٠ دقيقة'));
+    await tester.tap(find.text('20 دقيقة'));
     await tester.pumpAndSettle();
 
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
@@ -135,6 +135,6 @@ void main() {
     _unlock(tester);
     await tester.pump();
 
-    expect(find.text('١٥:٠٠'), findsOneWidget);
+    expect(find.text('15:00'), findsOneWidget);
   });
 }

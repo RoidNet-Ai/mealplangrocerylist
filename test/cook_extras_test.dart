@@ -39,7 +39,7 @@ void main() {
 
     // Step one of this recipe asks for twenty minutes, and it does not start
     // itself.
-    expect(find.text('٢٠ دقيقة'), findsOneWidget);
+    expect(find.text('20 دقيقة'), findsOneWidget);
     final countdown = find.byWidgetPredicate(
       (w) =>
           w is Text &&
@@ -48,9 +48,9 @@ void main() {
     );
     expect(countdown, findsNothing, reason: 'the timer started itself');
 
-    await tester.tap(find.text('٢٠ دقيقة'));
+    await tester.tap(find.text('20 دقيقة'));
     await tester.pumpAndSettle();
-    expect(find.text('٢٠:٠٠'), findsOneWidget);
+    expect(find.text('20:00'), findsOneWidget);
 
     // Time passes while the cook is on another step, and the count keeps up.
     now = now.add(const Duration(minutes: 3, seconds: 30));
@@ -60,7 +60,7 @@ void main() {
     await tester.tap(find.text('رجوع'));
     await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text('١٦:٣٠'), findsOneWidget);
+    expect(find.text('16:30'), findsOneWidget);
 
     // Leaving the cook screen and coming back reads the stored end time, not
     // a counter that starts over with the widget.
@@ -73,12 +73,12 @@ void main() {
     }
     await openCook(tester);
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text('١٦:٣٠'), findsOneWidget);
+    expect(find.text('16:30'), findsOneWidget);
 
     // Stopping clears it.
-    await tester.tap(find.text('١٦:٣٠'));
+    await tester.tap(find.text('16:30'));
     await tester.pumpAndSettle();
-    expect(find.text('٢٠ دقيقة'), findsOneWidget);
+    expect(find.text('20 دقيقة'), findsOneWidget);
   });
 
   testWidgets('a step with nothing extra still shows the next step', (

@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
+import '../../core/ads/banner_ad_bar.dart';
+import '../../core/ads/native_ad_card.dart';
 import '../../data/models.dart';
 import '../../upgrade/gate.dart';
 import '../../upgrade/iap_config.dart';
@@ -44,6 +46,7 @@ class _RecipesPageState extends State<RecipesPage> {
     final all = _filtered(app.repo.recipes, app.favourites);
 
     return Scaffold(
+      bottomNavigationBar: const BannerAdBar(),
       appBar: AppBar(title: Text(s.t('recipes_title'))),
       body: SafeArea(
         child: Column(
@@ -100,6 +103,33 @@ class _RecipesPageState extends State<RecipesPage> {
               ),
             ),
             const SizedBox(height: 8),
+            // The rewarded entry is visible up front, before the free
+            // recipes run out, not only behind a locked tap.
+            AnimatedBuilder(
+              animation: ProStore.instance,
+              builder: (context, _) {
+                if (ProStore.instance.pro) return const SizedBox.shrink();
+                return Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  child: OutlinedButton.icon(
+                    icon: const Icon(Icons.play_circle_outline),
+                    label: Text(s.t('rewarded_entry')),
+                    onPressed: () {
+                      final locked = app.repo.recipes.where(
+                        (r) => !app.allowedRecipeIds.contains(r.id),
+                      );
+                      if (locked.isEmpty) return;
+                      app.upgrade.openLockedFeature(
+                        context,
+                        ar: s.rtl,
+                        onRewardedUnlock: () =>
+                            app.unlockWithReward(locked.first.id),
+                      );
+                    },
+                  ),
+                );
+              },
+            ),
             Expanded(
               child: AnimatedBuilder(
                 // A purchase changes how much of the library is readable, so
@@ -132,10 +162,19 @@ class _RecipesPageState extends State<RecipesPage> {
                   }
                   return ListView.separated(
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-                    itemCount: recipes.length + (locked > 0 ? 1 : 0),
+                    itemCount:
+                        recipes.length +
+                        (locked > 0 ? 1 : 0) +
+                        (recipes.length > 6 ? 1 : 0),
                     separatorBuilder: (_, _) => const SizedBox(height: 8),
                     itemBuilder: (context, index) {
-                      if (index >= recipes.length) {
+                      if (recipes.length > 6 && index == 6) {
+                        return NativeAdCard(label: s.t('ad_label'));
+                      }
+                      final recipeIndex = (recipes.length > 6 && index > 6)
+                          ? index - 1
+                          : index;
+                      if (recipeIndex >= recipes.length) {
                         return Card(
                           child: ListTile(
                             shape: RoundedRectangleBorder(
@@ -158,7 +197,7 @@ class _RecipesPageState extends State<RecipesPage> {
                           ),
                         );
                       }
-                      final recipe = recipes[index];
+                      final recipe = recipes[recipeIndex];
                       final isLocked = !allowed.contains(recipe.id);
                       return Card(
                         child: ListTile(

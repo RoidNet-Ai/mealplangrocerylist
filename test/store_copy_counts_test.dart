@@ -6,7 +6,7 @@ import 'package:mealplangrocerylist/data/repository.dart';
 /// The store listing says how many recipes and how many substitution cards the
 /// app has. Those numbers live in two places, the copy and the data, and the
 /// copy is the one nobody re-reads after a content pass: the library grew from
-/// 36 dishes to 47 today and the Arabic line still said ٣٦.
+/// 36 dishes to 47 today and the Arabic line still said 36.
 ///
 /// Each claim is read out of the copy by its own phrase and compared with the
 /// loaded data. A phrase that stops matching is a failure, not a skip, because
@@ -24,7 +24,7 @@ void main() {
   };
 
   int fromClaim(String text, String phrase, {required bool arabic}) {
-    final digits = arabic ? r'[\u0660-\u0669]+' : r'\d+';
+    final digits = r'\d+';
     final match = RegExp('($digits)\\s*$phrase').firstMatch(text);
     expect(
       match,
@@ -32,9 +32,7 @@ void main() {
       reason: 'the copy no longer says "<number> $phrase"',
     );
     final raw = match!.group(1)!;
-    return int.parse(
-      arabic ? raw.split('').map((c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).join() : raw,
-    );
+    return int.parse(raw);
   }
 
   late ContentRepository repo;
@@ -56,10 +54,7 @@ void main() {
       contains('over $enFloor original recipes'),
       reason: 'the line no longer says it is a floor',
     );
-    final arFloorDigits = '$arFloor'
-        .split('')
-        .map((c) => '٠١٢٣٤٥٦٧٨٩'[int.parse(c)])
-        .join();
+    final arFloorDigits = '$arFloor';
     expect(
       ar,
       contains('أكثر من $arFloorDigits وصفة أصلية'),

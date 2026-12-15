@@ -9,17 +9,17 @@ void main() {
 
   test('a name that appears as whole words shows its amount', () {
     final out = stepIngredients(
-      step: 'اقلِ البصل المقطع في نفس القدر ٦ دقائق.',
-      ingredients: list([('بصل', '٢ حبة'), ('ثوم', '٤ فصوص')]),
+      step: 'اقلِ البصل المقطع في نفس القدر 6 دقائق.',
+      ingredients: list([('بصل', '2 حبة'), ('ثوم', '4 فصوص')]),
     );
     expect(out.map((e) => e.name), ['بصل']);
-    expect(out.single.amount, '٢ حبة');
+    expect(out.single.amount, '2 حبة');
   });
 
   test('the definite article does not hide a match', () {
     final out = stepIngredients(
       step: 'ضع الباذنجان المشوي فوقه.',
-      ingredients: list([('باذنجان', '٢ حبة')]),
+      ingredients: list([('باذنجان', '2 حبة')]),
     );
     expect(out.map((e) => e.name), ['باذنجان']);
   });
@@ -27,7 +27,7 @@ void main() {
   test('a partial word inside a longer one is not a match', () {
     final out = stepIngredients(
       step: 'رشّ زيتونًا أسود على الوجه.',
-      ingredients: list([('زيت', '٣ ملاعق')]),
+      ingredients: list([('زيت', '3 ملاعق')]),
     );
     expect(out, isEmpty, reason: 'زيت must not match inside زيتونًا');
   });
@@ -35,7 +35,7 @@ void main() {
   test('a name inside a longer name is dropped as the vague reading', () {
     final out = stepIngredients(
       step: 'أضف ملعقتين زيت زيتون واشوِها.',
-      ingredients: list([('زيت', '٣ ملاعق'), ('زيت زيتون', '٢ ملعقة')]),
+      ingredients: list([('زيت', '3 ملاعق'), ('زيت زيتون', '2 ملعقة')]),
     );
     expect(out.map((e) => e.name), ['زيت زيتون']);
   });
@@ -43,7 +43,7 @@ void main() {
   test('a step that names nothing shows nothing', () {
     final out = stepIngredients(
       step: 'اترك الخليط جانبًا حتى يبرد.',
-      ingredients: list([('بصل', '٢ حبة'), ('ملح', '١ ملعقة')]),
+      ingredients: list([('بصل', '2 حبة'), ('ملح', '1 ملعقة')]),
     );
     expect(out, isEmpty);
   });
@@ -51,7 +51,7 @@ void main() {
   test('two ingredients with the same name both stay out', () {
     final out = stepIngredients(
       step: 'أضف الملح.',
-      ingredients: list([('ملح', '١ ملعقة'), ('ملح', '٢ ملعقة')]),
+      ingredients: list([('ملح', '1 ملعقة'), ('ملح', '2 ملعقة')]),
     );
     expect(out, isEmpty, reason: 'the same word cannot mean two amounts');
   });
@@ -66,13 +66,13 @@ void main() {
     );
     expect(
       stepDurations(
-        'اتركه ١٥ دقيقة ثم اشوِه ٢٠ دقيقة.',
+        'اتركه 15 دقيقة ثم اشوِه 20 دقيقة.',
         arabic: true,
       ).map((d) => d.seconds),
       [900, 1200],
     );
     expect(
-      stepDurations('اقلِ ٦ دقائق، ثم اتركه ٦ دقائق.', arabic: true).length,
+      stepDurations('اقلِ 6 دقائق، ثم اتركه 6 دقائق.', arabic: true).length,
       1,
     );
     expect(stepDurations('قطّع الدجاجة إلى ثماني قطع.', arabic: true), isEmpty);

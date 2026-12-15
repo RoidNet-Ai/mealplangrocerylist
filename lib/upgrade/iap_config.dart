@@ -36,6 +36,6 @@ abstract final class IapConfig {
       'planner with leftover nights planned in, and the grocery list scaled '
       'to your table.';
   static const benefitAr =
-      'التطبيق كله: أكثر من ١٠٠ وصفة بخطواتها الكاملة، ومخطط الأسبوع مع '
+      'التطبيق كله: أكثر من 100 وصفة بخطواتها الكاملة، ومخطط الأسبوع مع '
       'الوجبات المتبقية، وقائمة تسوق بمقادير تكفي مائدتك.';
 }
