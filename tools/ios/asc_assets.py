@@ -109,8 +109,45 @@ def apply_footer(app,ver):
         st,d=call('PATCH',f"/v1/appStoreVersionLocalizations/{loc['id']}",{'data':{'type':'appStoreVersionLocalizations','id':loc['id'],'attributes':{'description':desc.rstrip()+FOOTER}}})
         print(' FOOTER_PATCH',locale,st); ok=ok and st<300
     return 0 if ok else 1
+def apply_screenshots(app,ver):
+    # Replace iPhone sets with the vivid designed sets (Muhammad: the old
+    # search/screenshots were pale). iPad handled by apply_ipad.
+    ok=True
+    plans=(('en-US','APP_IPHONE_67','fastlane/screenshots/en-US/designed'),
+           ('ar-SA','APP_IPHONE_67','fastlane/screenshots/ar-SA/designed'),
+           ('en-US','APP_IPHONE_61','fastlane/screenshots/en-US/designed-1179x2556'),
+           ('ar-SA','APP_IPHONE_61','fastlane/screenshots/ar-SA/designed-1179x2556'))
+    L=locs(ver)
+    for locale,dtype,folder in plans:
+        files=[f for f in sorted(glob.glob(folder+'/*.png')) if os.path.basename(f)[0].isdigit()][:10]
+        print('SHOTS',locale,dtype,'src=',len(files))
+        if len(files)<10: ok=False; continue
+        sset,shots=ensure_set(L[locale]['id'],dtype)
+        if sset is None: ok=False; continue
+        for shot in shots:
+            st,_=call('DELETE',f"/v1/appScreenshots/{shot['id']}")
+            print(' DELETE_OLD',locale,dtype,st)
+        for f in files:
+            print(' UPLOAD',locale,dtype,f)
+            ok=upload_shot(sset['id'],os.path.basename(f),open(f,'rb').read()) and ok
+    inspect(app,ver)
+    return 0 if ok else 1
 def apply_metadata(app,ver):
     ok=True
+    # Copyright + manual release on the version (store-fields rule).
+    st,d=call('PATCH',f"/v1/appStoreVersions/{ver['id']}",{'data':{'type':'appStoreVersions','id':ver['id'],'attributes':{'copyright':'2026 RoidNet','releaseType':'MANUAL'}}})
+    print('VERSION_PATCH copyright/releaseType',st); ok=ok and st<300
+    # App-info localizations: name, subtitle, privacy policy URL.
+    infos=getall(f"/v1/apps/{app['id']}/appInfos",**{'limit':10})
+    for info in infos:
+        for loc in getall(f"/v1/appInfos/{info['id']}/appInfoLocalizations",**{'limit':50}):
+            locale=loc['attributes'].get('locale')
+            folder={'en-US':'en-US','ar-SA':'ar-SA'}.get(locale)
+            if not folder: continue
+            attrs={'name':read_meta(folder,'name.txt'),'subtitle':read_meta(folder,'subtitle.txt'),'privacyPolicyUrl':'https://roidnet.com/links/app-privacy.html'}
+            attrs={k:v for k,v in attrs.items() if v}
+            st,d=call('PATCH',f"/v1/appInfoLocalizations/{loc['id']}",{'data':{'type':'appInfoLocalizations','id':loc['id'],'attributes':attrs}})
+            print('APPINFO_PATCH',locale,st,attrs); ok=ok and st<300
     for locale,folder in (('en-US','en-US'),('ar-SA','ar-SA')):
         L=locs(ver)
         if locale not in L: print('META missing loc',locale); ok=False; continue
@@ -129,7 +166,8 @@ def main():
     if MODE=='apply-ipad': return apply_ipad(app,ver)
     if MODE=='apply-footer': return apply_footer(app,ver)
     if MODE=='apply-metadata': return apply_metadata(app,ver)
+    if MODE=='apply-screenshots': return apply_screenshots(app,ver)
     if MODE=='apply-all':
-        rc=apply_footer(app,ver); rc=apply_ipad(app,ver) or rc; return rc
+        rc=apply_metadata(app,ver); rc=apply_screenshots(app,ver) or rc; rc=apply_ipad(app,ver) or rc; return rc
     print('unknown mode',MODE); return 2
 if __name__=='__main__': sys.exit(main())
