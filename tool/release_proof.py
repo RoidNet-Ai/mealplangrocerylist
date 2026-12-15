@@ -76,9 +76,10 @@ def tap_text(needle, timeout=60, exact=False):
         if (
             any("Test Ad" in x for x in texts(nodes))
             and len(texts(nodes)) <= 6
-            and not any(needle in x for x in texts(nodes))
+            and not any(needle in x or needle in d for x, d, _, _ in nodes)
+            and not any(d in ("Change language", "Settings") for _, d, _, _ in nodes)
         ):
-            print("dismissing full-screen test ad with Back", nodes)
+            print("dismissing full-screen test ad with Back")
             sh("adb", "shell", "input", "keyevent", "4")
             time.sleep(3)
             continue
