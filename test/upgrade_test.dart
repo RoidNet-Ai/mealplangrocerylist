@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,47 +18,67 @@ class TestOffers implements StoreOffers {
   }
 }
 
+UpgradeOffer _offer() => UpgradeOffer(
+  productId: IapConfig.lifetimeId,
+  priceLabel: 'TEST',
+  purchase: () async => false,
+  restore: () async => false,
+);
+
 void main() {
-  // The prompt used to open on the last onboarding step. It does not any more,
-  // and the flag keeps the sheet shut even when the store would resolve an
-  // offer, so the outcome is the same whichever adapter is wired. The sheet
-  // itself is still exercised: with the flag off it must not draw, and it must
-  // not even ask the store.
-  for (final available in [false, true]) {
-    testWidgets('the purchase prompt stays shut; offer available=$available', (
-      tester,
-    ) async {
-      final offers = TestOffers(
-        available
-            ? UpgradeOffer(
-                productId: IapConfig.lifetimeId,
-                priceLabel: 'TEST',
-                purchase: () async => false,
-                restore: () async => false,
-              )
-            : null,
-      );
-      final prompt = UpgradePrompt(offers);
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Builder(
-            builder: (context) => Scaffold(
-              body: TextButton(
-                onPressed: () => prompt.finishOnboarding(context, ar: false),
-                child: const Text('Check item'),
-              ),
-            ),
-          ),
+  // The prompt has one way in: a tap on something the free tier holds back.
+  // Onboarding never advertises the tier, and with no price from the store the
+  // sheet cannot draw at all.
+  test('onboarding still does not advertise the paid tier', () {
+    final wizard = File('lib/features/plan/wizard_page.dart')
+        .readAsStringSync();
+    expect(wizard.contains('finishOnboarding'), isFalse);
+    expect(wizard.contains('openLockedFeature'), isFalse);
+  });
+
+  testWidgets('a locked tap with no store price draws nothing', (tester) async {
+    final offers = TestOffers(null);
+    final prompt = UpgradePrompt(offers);
+    late BuildContext ctx;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) {
+            ctx = context;
+            return const Scaffold(body: Text('start'));
+          },
         ),
-      );
-      expect(offers.reads, 0);
-      await tester.tap(find.text('Check item'));
-      await tester.pumpAndSettle();
-      expect(find.text(IapConfig.titleEn), findsNothing);
-      expect(find.text('Unlock TEST'), findsNothing);
-      expect(find.text('Continue free'), findsNothing);
-      expect(find.text('Check item'), findsOneWidget);
-      expect(offers.reads, 0);
-    });
-  }
+      ),
+    );
+    await prompt.openLockedFeature(ctx, ar: false);
+    await tester.pumpAndSettle();
+    expect(offers.reads, 1);
+    expect(find.text('Continue free'), findsNothing);
+  });
+
+  testWidgets('a locked tap with a price opens the sheet, restore included', (
+    tester,
+  ) async {
+    final offers = TestOffers(_offer());
+    final prompt = UpgradePrompt(offers);
+    late BuildContext ctx;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) {
+            ctx = context;
+            return const Scaffold(body: Text('start'));
+          },
+        ),
+      ),
+    );
+    final opening = prompt.openLockedFeature(ctx, ar: false);
+    await tester.pumpAndSettle();
+    expect(find.text('Unlock TEST'), findsOneWidget);
+    expect(find.text('Restore purchases'), findsOneWidget);
+    await tester.tap(find.text('Continue free'));
+    await tester.pumpAndSettle();
+    await opening;
+    expect(find.text('Continue free'), findsNothing);
+  });
 }

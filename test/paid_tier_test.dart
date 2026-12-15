@@ -57,9 +57,14 @@ void main() {
         ),
       ),
     );
-    await prompt.openLockedFeature(ctx, ar: false);
+    // The sheet closes when the sheet is dismissed, so the call is not awaited
+    // until after the tap that closes it.
+    final opening = prompt.openLockedFeature(ctx, ar: false);
     await tester.pumpAndSettle();
     expect(offers.reads, 1);
     expect(find.text('Restore purchases'), findsOneWidget);
+    await tester.tap(find.text('Continue free'));
+    await tester.pumpAndSettle();
+    await opening;
   });
 }
