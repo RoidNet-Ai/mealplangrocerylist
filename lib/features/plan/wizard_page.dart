@@ -57,17 +57,16 @@ class _PlanWizardPageState extends State<PlanWizardPage> {
     await app.setPlan(plan);
     if (first) await app.storage.finishIntro();
     if (!mounted) return;
-    Navigator.of(
-      context,
-    ).pushReplacement(MaterialPageRoute(builder: (_) => PlanPage(plan: plan)));
+    final nav = Navigator.of(context);
+    nav.pushReplacement(MaterialPageRoute(builder: (_) => PlanPage(plan: plan)));
     // The paywall is offered once, after onboarding completes (never
     // during the wizard, never to a subscriber). Later plan builds may
     // show an interstitial at this natural break instead.
     if (first && !app.storage.paywallOfferedAfterOnboarding) {
       await app.storage.markPaywallOfferedAfterOnboarding();
-      if (mounted) {
-        await app.upgrade.finishOnboarding(context, ar: app.s.rtl);
-      }
+      // The wizard route is gone after pushReplacement; show the sheet
+      // from the navigator's own context or it silently never appears.
+      await app.upgrade.finishOnboarding(nav.context, ar: app.s.rtl);
     } else if (!ProStore.instance.pro) {
       await FullScreenAds.maybeShowInterstitial();
     }
