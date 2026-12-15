@@ -152,21 +152,26 @@ def apply(apps,products,entitlements,offering_packages):
             print("Play SA missing and no JSON secret present"); FAILURES.append("play sa missing")
     else:
         print("Play app missing in RC project"); FAILURES.append("play app missing")
-    # Products both platforms. Play product ids are <package>.pro_* (see
-    # .github/play_products.py); RC store_identifier for a Play subscription
-    # is <productId>:<basePlanId>. An already-existing RC product for the
-    # suffix (any id format) is reused, never duplicated.
+    # Products both platforms. Apple ids are <bundle>.pro_*; Play ids are
+    # plain pro_* (Play rejects the 5-segment prefixed id for this dotted
+    # package), RC store_identifier for a Play subscription is
+    # <productId>:<basePlanId>. A wrong-format Play product is deleted and
+    # recreated with the exact store id.
     by_key={(p.get("app_id"),p.get("store_identifier")):p for p in products}
     wanted={}  # (app_id, suffix) -> rc product id
     for suf in SUFFIXES:
-        play_id=(f"{PACKAGE}.{suf}" if TYPES[suf]=="non_consumable"
-                 else f"{PACKAGE}.{suf}:{suf[4:]}")
+        play_id=(suf if TYPES[suf]=="non_consumable"
+                 else f"{suf}:{suf[4:]}")
         for app,store_id in ((ios,f"{BUNDLE}.{suf}"),(play,play_id)):
             if not app: continue
             existing=None
             for p in products:
                 if p.get("app_id")==app["id"] and suffix_of(p.get("store_identifier",""))==suf:
                     existing=p; break
+            if existing and existing.get("store_identifier")!=store_id:
+                print("product wrong format, deleting",app.get("type"),existing.get("store_identifier"))
+                write(f"delete product {existing['id']}","DELETE",f"/projects/{PROJECT}/products/{existing['id']}")
+                existing=None
             if existing:
                 wanted[(app["id"],suf)]=existing["id"]
                 print("product exists",app.get("type"),existing.get("store_identifier"),existing["id"])
