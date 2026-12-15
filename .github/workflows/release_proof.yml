@@ -54,6 +54,7 @@ jobs:
       - name: Prove the icon inside the APK is ours
         run: |
           APK=build/app/outputs/flutter-apk/app-release.apk
+          mkdir -p build/proof
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort | tail -1)
           echo "aapt2: $AAPT"
           "$AAPT" dump badging "$APK" | tee build/proof/badging.txt | grep -E "package:|application-label:|application: label|icon"
