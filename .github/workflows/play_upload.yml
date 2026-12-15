@@ -11,7 +11,7 @@ on:
       version_code:
         description: 'Build number of the GitHub release to upload (tag v1.0.0-<code>)'
         required: true
-        default: '3'
+        default: '5'
 
 permissions:
   contents: read

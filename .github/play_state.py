@@ -16,7 +16,8 @@ if e.ok:
     d=s.get(f'{B}/edits/{eid}/details'); print('DETAILS',d.status_code,json.dumps(d.json())[:800] if d.ok else d.text[:500])
     lst=s.get(f'{B}/edits/{eid}/listings'); print('LISTINGS',lst.status_code)
     for item in lst.json().get('listings',[]) if lst.ok else []:
-        print('LISTING',item.get('language'),'title=',repr(item.get('title')),'short_len=',len(item.get('shortDescription') or ''),'full_len=',len(item.get('fullDescription') or ''))
+        full=item.get('fullDescription') or ''
+        print('LISTING',item.get('language'),'title=',repr(item.get('title')),'short=',repr(item.get('shortDescription')),'full_len=',len(full),'has_terms_link=','app-terms' in full,'has_privacy_link=','app-privacy' in full,'has_phone=',('+90' in full or '+963' in full))
         for t in ('icon','featureGraphic','phoneScreenshots','sevenInchScreenshots','tenInchScreenshots'):
             r=s.get(f'{B}/edits/{eid}/listings/{item.get("language")}/{t}')
             print(' IMAGE',item.get('language'),t,r.status_code,'count=',len(r.json().get('images',[])) if r.ok else r.text[:200])

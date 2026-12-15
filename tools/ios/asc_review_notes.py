@@ -76,7 +76,12 @@ links to the Terms of Use (EULA) and Privacy Policy, which are also in
 the App Store description and Settings.
 
 External services: RevenueCat for purchase validation, Google AdMob for
-ads (banner; UMP consent where required). No user account, no user data
+ads (banner above the bottom bar, interstitial at natural breaks,
+app-open on return from background, native ads labelled as ads, and
+rewarded ads that open one locked recipe; all ads are removed for Pro
+subscribers; UMP consent where required). Closing the first paywall
+shows a discount offer with the real discount products; closing that
+returns home. No user account, no user data
 leaves the device except ads/purchase identifiers handled by those SDKs.
 Recipes are original to this app; no third-party or regulated content.
 The app is a cooking planner, not medical/nutritional advice, and says so
