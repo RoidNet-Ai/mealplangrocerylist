@@ -18,7 +18,7 @@ ARABIC_INDIC = re.compile(r"[\u0660-\u0669\u06f0-\u06f9]")
 
 
 def sh(*args, check=False):
-    r = subprocess.run(args, capture_output=True, text=True)
+    r = subprocess.run(args, capture_output=True, text=True, errors="replace")
     if check and r.returncode != 0:
         print("FAILED", args, r.stdout, r.stderr)
         sys.exit(1)
