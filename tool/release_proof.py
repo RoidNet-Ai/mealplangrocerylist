@@ -126,6 +126,10 @@ def main():
         if tap_text("تابع مجانًا", timeout=20):
             time.sleep(2)
     shot("03-week-before-shuffle")
+    import hashlib
+    before_hash = hashlib.sha256(
+        open(os.path.join(OUT, "03-week-before-shuffle.png"), "rb").read()
+    ).hexdigest()
     before = texts(dump())
     print("before:", before)
     if any(ARABIC_INDIC.search(t) for t in before):
