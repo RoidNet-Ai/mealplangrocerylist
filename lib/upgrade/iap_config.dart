@@ -1,5 +1,6 @@
-/// Proposed non-consumable product ID. No store products exist yet.
-/// Do not enable a real store adapter until the features and products exist.
+/// The one product this app sells: a non-consumable lifetime unlock, not a
+/// subscription. Every competitor here runs auto-renew and their reviews
+/// complain about it, so a single price is the honest offer.
 ///
 /// The benefit line names only what this build ships: the recipe library, the
 /// week planner and the grocery list. It used to promise a longer week archive
@@ -17,8 +18,13 @@ abstract final class IapConfig {
   /// tier that does not exist. Onboarding no longer opens one at all; this
   /// flag is the second lock, and test/no_paid_tier_test.dart fails if it is
   /// turned on while the shipped adapter is still the stub.
-  static const bool promptEnabled = false;
+  static const bool promptEnabled = true;
   static const lifetimeId = 'meal_pack_lifetime';
+
+  /// Recipes anyone can open without paying; the rest of the library is the
+  /// paid tier, and the pantry packs and substitution cards go with it.
+  static const int freeRecipes = 20;
+  static const int freePacks = 1;
   static const entitlementId = 'pro';
   static const titleEn = 'Meal Planner Plus';
   static const titleAr = 'خطة الوجبات بلس';

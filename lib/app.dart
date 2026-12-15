@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/strings.dart';
+import 'upgrade/revenuecat_offers.dart';
 import 'upgrade/upgrade_screen.dart';
 import 'core/theme.dart';
 import 'data/planner.dart';
@@ -14,7 +15,7 @@ class AppState extends ChangeNotifier {
   AppState({
     required this.storage,
     required this.repo,
-    StoreOffers offers = const NoStoreOffers(),
+    StoreOffers offers = const RevenueCatOffers(),
   }) : planner = Planner(repo),
        upgrade = UpgradePrompt(offers),
        _lang = storage.language,
@@ -170,7 +171,7 @@ class MealPlanApp extends StatefulWidget {
     super.key,
     required this.storage,
     required this.repo,
-    this.storeOffers = const NoStoreOffers(),
+    this.storeOffers = const RevenueCatOffers(),
   });
 
   final Storage storage;

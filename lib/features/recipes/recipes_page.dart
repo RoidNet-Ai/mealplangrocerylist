@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
 import '../../data/models.dart';
+import '../../upgrade/iap_config.dart';
+import '../../upgrade/pro_store.dart';
 import 'recipe_page.dart';
 
 class RecipesPage extends StatefulWidget {
@@ -38,7 +40,7 @@ class _RecipesPageState extends State<RecipesPage> {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final s = app.s;
-    final recipes = _filtered(app.repo.recipes, app.favourites);
+    final all = _filtered(app.repo.recipes, app.favourites);
 
     return Scaffold(
       appBar: AppBar(title: Text(s.t('recipes_title'))),
@@ -90,7 +92,7 @@ class _RecipesPageState extends State<RecipesPage> {
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: Text(
-                  s.recipeCount(recipes.length),
+                  s.recipeCount(all.length),
                   key: const ValueKey('recipe-count'),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
@@ -98,8 +100,18 @@ class _RecipesPageState extends State<RecipesPage> {
             ),
             const SizedBox(height: 8),
             Expanded(
-              child: recipes.isEmpty
-                  ? Center(
+              child: AnimatedBuilder(
+                // A purchase changes how much of the library is readable, so
+                // the list follows the store instead of a flag set at startup.
+                animation: ProStore.instance,
+                builder: (context, _) {
+                  final pro = ProStore.instance.pro;
+                  final recipes = pro
+                      ? all
+                      : all.take(IapConfig.freeRecipes).toList(growable: false);
+                  final locked = all.length - recipes.length;
+                  if (all.isEmpty) {
+                    return Center(
                       child: Padding(
                         padding: const EdgeInsets.all(32),
                         child: Text(
@@ -107,46 +119,72 @@ class _RecipesPageState extends State<RecipesPage> {
                           textAlign: TextAlign.center,
                         ),
                       ),
-                    )
-                  : ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-                      itemCount: recipes.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: 8),
-                      itemBuilder: (context, index) {
-                        final recipe = recipes[index];
+                    );
+                  }
+                  return ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                    itemCount: recipes.length + (locked > 0 ? 1 : 0),
+                    separatorBuilder: (_, _) => const SizedBox(height: 8),
+                    itemBuilder: (context, index) {
+                      if (index >= recipes.length) {
                         return Card(
                           child: ListTile(
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),
                             ),
-                            title: Text(recipe.name(s.code)),
+                            leading: const Icon(Icons.lock_outline),
+                            title: Text(
+                              s.rtl ? IapConfig.titleAr : IapConfig.titleEn,
+                            ),
                             subtitle: Text(
-                              '${s.minutes(recipe.totalMin)}، '
-                              '${s.t(recipe.difficulty)}، '
-                              '${s.t('pack_${recipe.cuisine}')}',
-                              // Starts with a numeral, so without a direction
-                              // the line reads with the time on the wrong end.
-                              textDirection: s.rtl
-                                  ? TextDirection.rtl
-                                  : TextDirection.ltr,
+                              s.rtl
+                                  ? 'بقية الوصفات مع حزم المؤونة وبدائل المكوّنات'
+                                  : 'The rest of the recipes, the pantry packs '
+                                        'and the substitution cards',
                             ),
-                            trailing: Icon(
-                              app.favourites.contains(recipe.id)
-                                  ? Icons.favorite
-                                  : Icons.chevron_right,
-                              color: app.favourites.contains(recipe.id)
-                                  ? Theme.of(context).colorScheme.primary
-                                  : null,
-                            ),
-                            onTap: () => Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (_) => RecipePage(recipe: recipe),
-                              ),
+                            onTap: () => app.upgrade.openLockedFeature(
+                              context,
+                              ar: s.rtl,
                             ),
                           ),
                         );
-                      },
-                    ),
+                      }
+                      final recipe = recipes[index];
+                      return Card(
+                        child: ListTile(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          title: Text(recipe.name(s.code)),
+                          subtitle: Text(
+                            '${s.minutes(recipe.totalMin)}، '
+                            '${s.t(recipe.difficulty)}، '
+                            '${s.t('pack_${recipe.cuisine}')}',
+                            // Starts with a numeral, so without a direction
+                            // the line reads with the time on the wrong end.
+                            textDirection: s.rtl
+                                ? TextDirection.rtl
+                                : TextDirection.ltr,
+                          ),
+                          trailing: Icon(
+                            app.favourites.contains(recipe.id)
+                                ? Icons.favorite
+                                : Icons.chevron_right,
+                            color: app.favourites.contains(recipe.id)
+                                ? Theme.of(context).colorScheme.primary
+                                : null,
+                          ),
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => RecipePage(recipe: recipe),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
             ),
           ],
         ),
