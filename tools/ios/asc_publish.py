@@ -65,18 +65,33 @@ class Client:
         self.issuer = issuer_id
 
     def token(self):
+        # Reuse one token: minting per request gets the key refused with
+        # intermittent 401 NOT_AUTHORIZED mid-run (runs 49660875743,
+        # 49667100737).
         now = int(time.time())
-        return jwt.encode({'iss': self.issuer, 'iat': now, 'exp': now + 900,
-                           'aud': 'appstoreconnect-v1'},
-                          self.key, algorithm='ES256',
-                          headers={'kid': self.key_id, 'typ': 'JWT'})
+        if getattr(self, '_tok', None) and now < self._tok_exp - 60:
+            return self._tok
+        self._tok_exp = now + 780
+        self._tok = jwt.encode({'iss': self.issuer, 'iat': now,
+                                'exp': self._tok_exp,
+                                'aud': 'appstoreconnect-v1'},
+                               self.key, algorithm='ES256',
+                               headers={'kid': self.key_id, 'typ': 'JWT'})
+        return self._tok
 
     def call(self, method, path, body=None, **params):
-        headers = {'Authorization': 'Bearer ' + self.token()}
-        if body is not None:
-            headers['Content-Type'] = 'application/json'
-        r = requests.request(method, API + path, headers=headers, params=params,
-                             data=None if body is None else json.dumps(body))
+        for attempt in range(4):
+            headers = {'Authorization': 'Bearer ' + self.token()}
+            if body is not None:
+                headers['Content-Type'] = 'application/json'
+            r = requests.request(method, API + path, headers=headers,
+                                 params=params,
+                                 data=None if body is None else json.dumps(body))
+            if r.status_code == 401 and attempt < 3:
+                self._tok = None
+                time.sleep(5 * (attempt + 1))
+                continue
+            break
         if r.status_code >= 300:
             raise RuntimeError('%s %s -> %s %s' % (method, path, r.status_code, r.text[:500]))
         return r.json() if r.content else {}
