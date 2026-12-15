@@ -52,6 +52,14 @@ def tap_text(needle, timeout=60, exact=False):
     end = time.time() + timeout
     while time.time() < end:
         nodes = dump()
+        if any("isn't responding" in x for x in texts(nodes)):
+            for text, desc, x, y in nodes:
+                if text == "Wait":
+                    print("tapping Wait on ANR dialog")
+                    sh("adb", "shell", "input", "tap", str(x), str(y))
+                    time.sleep(5)
+                    break
+            continue
         # Emulator sometimes drops to the launcher; relaunch from our icon.
         if any("Meal Plan & Grocery List" in x for x in texts(nodes)) and any(
             "Gmail" in x for x in texts(nodes)
