@@ -126,6 +126,8 @@ if [ -n "$PID" ]; then
   # Paywall once after onboarding (only if an offer loaded); close it.
   if tap_any "Continue free" "تابع مجانًا"; then
     echo "paywall shown once after onboarding and closed"
+    sleep 3; shot 07b_discount_paywall
+    tap_any "Continue free" "تابع مجانًا" && echo "discount paywall shown after first close and closed"
   else
     echo "WARN no onboarding paywall visible (offer may not have loaded)"
   fi

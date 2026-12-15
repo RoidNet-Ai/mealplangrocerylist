@@ -45,7 +45,11 @@ class UpgradePrompt {
     required bool ar,
   }) async {
     if (ProStore.instance.pro) return;
-    await _show(context, ar: ar);
+    // First paywall: regular plans. Closing it immediately shows the
+    // discount offer (fleet rule); closing that goes home.
+    await _show(context, ar: ar, discount: false);
+    if (!context.mounted || ProStore.instance.pro) return;
+    await _show(context, ar: ar, discount: true);
   }
 
   Future<void> openLockedFeature(
@@ -58,6 +62,7 @@ class UpgradePrompt {
     BuildContext context, {
     required bool ar,
     Future<void> Function()? onRewardedUnlock,
+    bool? discount,
   }) async {
     if (!IapConfig.promptEnabled || ProStore.instance.pro) return;
     if (_checking) return;
@@ -71,6 +76,16 @@ class UpgradePrompt {
       _checking = false;
     }
     if (!context.mounted) return;
+    if (discount != null) {
+      offers = offers
+          .where(
+            (o) =>
+                discount ==
+                (o.productId == IapConfig.yearlyDiscountId ||
+                    o.productId == IapConfig.lifetimeDiscountId),
+          )
+          .toList();
+    }
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -78,6 +93,7 @@ class UpgradePrompt {
         ar: ar,
         offers: offers,
         onRewardedUnlock: onRewardedUnlock,
+        discount: discount ?? false,
       ),
     );
   }
@@ -88,10 +104,12 @@ class _UpgradeSheet extends StatefulWidget {
     required this.ar,
     required this.offers,
     this.onRewardedUnlock,
+    this.discount = false,
   });
   final bool ar;
   final List<UpgradeOffer> offers;
   final Future<void> Function()? onRewardedUnlock;
+  final bool discount;
   @override
   State<_UpgradeSheet> createState() => _UpgradeSheetState();
 }
@@ -160,7 +178,9 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            t(IapConfig.titleEn, IapConfig.titleAr),
+            widget.discount
+                ? t('Special offer', 'عرض خاص')
+                : t(IapConfig.titleEn, IapConfig.titleAr),
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 8),
