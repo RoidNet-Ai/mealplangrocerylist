@@ -2,7 +2,7 @@
 class AppConfig {
   const AppConfig._();
 
-  static const String appNameEn = 'Meal Planner & Grocery List';
+  static const String appNameEn = 'Meal Plan & Grocery List';
   static const String appNameAr = 'خطة الوجبات وقائمة التسوق';
   static const String packageName = 'com.roidnet.mealplan.grocerylist';
 
