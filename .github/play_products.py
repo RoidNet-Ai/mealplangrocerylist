@@ -82,11 +82,11 @@ for suf in ('pro_lifetime','pro_lifetime_discount'):
                 print(' ACTIVATE_OTP batchUpdateStates',po['purchaseOptionId'],r.status_code,r.text[:800]); ok=ok and r.ok
     else:
         conv,other=convert(TARGETS[suf])
-        regional=[{'regionCode':rc,'price':(price.get('price') if isinstance(price,dict) and 'price' in price else price),'availability':'AVAILABILITY_AVAILABLE'} for rc,price in conv.items()]
+        regional=[{'regionCode':rc,'price':(price.get('price') if isinstance(price,dict) and 'price' in price else price),'availability':'AVAILABLE'} for rc,price in conv.items()]
         if not any(x['regionCode']=='US' for x in regional):
-            regional.append({'regionCode':'US','price':money(TARGETS[suf]),'availability':'AVAILABILITY_AVAILABLE'})
+            regional.append({'regionCode':'US','price':money(TARGETS[suf]),'availability':'AVAILABLE'})
         (title,desc),(title_ar,desc_ar)=TITLES[suf]
-        body={'productId':pid,'listings':[{'languageCode':'en-US','title':title,'description':desc},{'languageCode':'ar','title':title_ar,'description':desc_ar}],'purchaseOptions':[{'purchaseOptionId':'buy','buyOption':{'legacyCompatible':True},'regionalPricingAndAvailabilityConfigs':regional,'newRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'availability':'AVAILABILITY_AVAILABLE'}}]}
+        body={'productId':pid,'listings':[{'languageCode':'en-US','title':title,'description':desc},{'languageCode':'ar','title':title_ar,'description':desc_ar}],'purchaseOptions':[{'purchaseOptionId':'buy','buyOption':{'legacyCompatible':True},'regionalPricingAndAvailabilityConfigs':regional,'newRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'availability':'AVAILABLE'}}]}
         r=s.post(B+'/oneTimeProducts:batchUpdate',json={'requests':[{'oneTimeProduct':body,'updateMask':'listings,purchaseOptions','allowMissing':True,'regionsVersion':{'version':'2026/01'}}]})
         print('CREATE_OTP',pid,r.status_code,r.text[:1000]); ok=ok and r.ok
         if r.ok:
