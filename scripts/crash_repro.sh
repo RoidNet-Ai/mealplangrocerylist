@@ -140,7 +140,7 @@ if [ -n "$PID" ]; then
   adb shell input keyevent KEYCODE_BACK || true; sleep 3
   # Locked row at the end of the free list; scroll until it appears.
   FOUND_LOCKED=0
-  for i in 1 2 3 4 5 6 7 8; do
+  for i in $(seq 1 25); do
     if has_text "Meal Planner Plus" || has_text "خطة الوجبات بلس"; then FOUND_LOCKED=1; break; fi
     adb shell input swipe 540 1800 540 700 400 || true; sleep 2
   done
