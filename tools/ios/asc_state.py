@@ -28,6 +28,8 @@ _expected=os.environ.get('ASC_APP_ID','')
 if _expected and str(app['id'] if isinstance(app,dict) else app)!=_expected:
     print('BLOCKER ASC_APP_ID mismatch',_expected); sys.exit(1)
 
+for b in getall('/v1/builds',**{'filter[app]':app['id'],'limit':20,'sort':'-uploadedDate'}):
+    print('BUILDS_LIST',b['id'],b['attributes'])
 for info in getall(f"/v1/apps/{app['id']}/appInfos"):
     print('APPINFO',info['id'],info['attributes'],'relationships=',info.get('relationships'))
     for rel in ('primaryCategory','primarySubcategoryOne','primarySubcategoryTwo','secondaryCategory','secondarySubcategoryOne','secondarySubcategoryTwo'):
