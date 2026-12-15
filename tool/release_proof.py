@@ -51,7 +51,19 @@ def texts(nodes):
 def tap_text(needle, timeout=60, exact=False):
     end = time.time() + timeout
     while time.time() < end:
-        for text, desc, x, y in dump():
+        nodes = dump()
+        # Emulator sometimes drops to the launcher; relaunch from our icon.
+        if any("Meal Plan & Grocery List" in x for x in texts(nodes)) and any(
+            "Gmail" in x for x in texts(nodes)
+        ):
+            for text, desc, x, y in nodes:
+                if "Meal Plan & Grocery List" in text:
+                    print("relaunching from launcher icon")
+                    sh("adb", "shell", "input", "tap", str(x), str(y))
+                    time.sleep(6)
+                    break
+            continue
+        for text, desc, x, y in nodes:
             if (text == needle if exact else needle in text) or needle in desc:
                 sh("adb", "shell", "input", "tap", str(x), str(y))
                 print(f"tapped {needle!r} at {x},{y}")
