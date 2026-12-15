@@ -66,6 +66,7 @@ class _PlanWizardPageState extends State<PlanWizardPage> {
       await app.storage.markPaywallOfferedAfterOnboarding();
       // The wizard route is gone after pushReplacement; show the sheet
       // from the navigator's own context or it silently never appears.
+      // ignore: use_build_context_synchronously
       await app.upgrade.finishOnboarding(nav.context, ar: app.s.rtl);
     } else if (!ProStore.instance.pro) {
       await FullScreenAds.maybeShowInterstitial();
