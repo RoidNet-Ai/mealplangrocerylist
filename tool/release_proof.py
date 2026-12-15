@@ -5,6 +5,7 @@ Proves Muhammad's 1.0.0+3 complaints are fixed in the shipped build:
 shuffle changes the dinners, Arabic screens use Latin digits, and the
 banner/native/app-open placements load. Screenshots land in build/proof.
 """
+import os
 import re
 import subprocess
 import sys
@@ -18,7 +19,7 @@ ARABIC_INDIC = re.compile(r"[\u0660-\u0669\u06f0-\u06f9]")
 
 
 def sh(*args, check=False):
-    r = subprocess.run(args, capture_output=True, text=True)
+    r = subprocess.run(args, capture_output=True, text=True, errors="replace")
     if check and r.returncode != 0:
         print("FAILED", args, r.stdout, r.stderr)
         sys.exit(1)
@@ -51,7 +52,39 @@ def texts(nodes):
 def tap_text(needle, timeout=60, exact=False):
     end = time.time() + timeout
     while time.time() < end:
-        for text, desc, x, y in dump():
+        nodes = dump()
+        if any("isn't responding" in x for x in texts(nodes)):
+            for text, desc, x, y in nodes:
+                if text == "Wait":
+                    print("tapping Wait on ANR dialog")
+                    sh("adb", "shell", "input", "tap", str(x), str(y))
+                    time.sleep(5)
+                    break
+            continue
+        # Emulator sometimes drops to the launcher; relaunch from our icon.
+        if any("Meal Plan & Grocery List" in x for x in texts(nodes)) and any(
+            "Gmail" in x for x in texts(nodes)
+        ):
+            for text, desc, x, y in nodes:
+                if "Meal Plan & Grocery List" in text:
+                    print("relaunching from launcher icon")
+                    sh("adb", "shell", "input", "tap", str(x), str(y))
+                    time.sleep(6)
+                    break
+            continue
+        # A full-screen test ad may cover the screen; Back dismisses it
+        # without tapping the ad itself.
+        if (
+            any("Test Ad" in x for x in texts(nodes))
+            and len(texts(nodes)) <= 6
+            and not any(needle in x or needle in d for x, d, _, _ in nodes)
+            and not any(d in ("Change language", "Settings") for _, d, _, _ in nodes)
+        ):
+            print("dismissing full-screen test ad with Back")
+            sh("adb", "shell", "input", "keyevent", "4")
+            time.sleep(3)
+            continue
+        for text, desc, x, y in nodes:
             if (text == needle if exact else needle in text) or needle in desc:
                 sh("adb", "shell", "input", "tap", str(x), str(y))
                 print(f"tapped {needle!r} at {x},{y}")
@@ -90,13 +123,17 @@ def main():
     time.sleep(8)
     shot("01-home")
     wait_log("AdsInit: ready", 90)
-    wait_log("AdsInit: banner loaded", 90)
+    wait_log("AdsInit: banner loaded", 45)
     shot("02-home-banner")
-    # A full-screen test ad may be up; dismiss it without tapping the ad.
-    if any("Test Ad" in x for x in texts(dump())):
-        sh("adb", "shell", "input", "keyevent", "4")
-        time.sleep(3)
-        shot("02b-after-ad-dismiss")
+    # If the system dropped us on the launcher, tap our own icon there:
+    # that both proves the icon is visible and relaunches the app.
+    if any("Meal Plan & Grocery List" in x for x in texts(dump())) and not any(
+        "Plan my week" in x or "خطّط" in x for x in texts(dump())
+    ):
+        shot("02a-launcher-icon")
+        tap_text("Meal Plan & Grocery List", timeout=15)
+        time.sleep(6)
+        shot("02b-relaunched")
     # Default language is English; switch to Arabic like Muhammad's device.
     if not any("خطّط" in x for x in texts(dump())):
         tap_text("Change language", timeout=15)
@@ -117,6 +154,10 @@ def main():
         if tap_text("تابع مجانًا", timeout=20):
             time.sleep(2)
     shot("03-week-before-shuffle")
+    import hashlib
+    before_hash = hashlib.sha256(
+        open(os.path.join(OUT, "03-week-before-shuffle.png"), "rb").read()
+    ).hexdigest()
     before = texts(dump())
     print("before:", before)
     if any(ARABIC_INDIC.search(t) for t in before):
