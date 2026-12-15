@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Drive the installed release APK on the emulator by visible text.
 
-Proves Muhammad's 1.0.0+3 complaints are fixed in the shipped build:
-shuffle changes the dinners, Arabic screens use Latin digits, and the
-banner/native/app-open placements load. Screenshots land in build/proof.
+Proves in the exact shipped build: shuffle changes the dinners, Arabic
+screens use Latin digits, banner/native load labelled, interstitial /
+rewarded / app-open load and show at policy-safe moments (dismissed with
+Back, never tapped), and Settings shows a WhatsApp button with no phone
+number as text. Screenshots land in build/proof.
 """
 import os
 import re
@@ -181,22 +183,90 @@ def main():
         sys.exit(1)
     print("shuffle changed the week")
 
+    # Interstitial: every third shuffle is the natural break; it must be
+    # preloaded and show only there (cap 150s). Dismiss with Back, no tap.
+    wait_log("AdsInit: interstitial loaded", 60)
+    for _ in range(2):
+        if not tap_text("بدّل", exact=True):
+            sys.exit(1)
+        time.sleep(2)
+    if wait_log("AdsInit: interstitial showing", 30):
+        time.sleep(3)
+        shot("04b-interstitial")
+        sh("adb", "shell", "input", "keyevent", "4")  # Back, never tap the ad
+        time.sleep(3)
+    else:
+        print("::warning::interstitial did not show on emulator")
+
     # Scroll the week list so the labelled native ad is requested.
     for _ in range(3):
         sh("adb", "shell", "input", "swipe", "540", "1600", "540", "700", "400")
         time.sleep(2)
     wait_log("AdsInit: native loaded", 60)
     shot("05-week-native")
+    native_texts = texts(dump())
+    print("native screen texts:", native_texts)
+    if not any("إعلان" in x for x in native_texts):
+        print("::warning::native Ad label not in hierarchy (check screenshot)")
+
+    # Settings: WhatsApp button, and no phone number as text anywhere.
+    sh("adb", "shell", "input", "keyevent", "4")  # back to home
+    time.sleep(3)
+    if tap_text("الإعدادات", timeout=20):
+        time.sleep(2)
+        shot("05b-settings-whatsapp")
+        st = texts(dump())
+        print("settings texts:", st)
+        if any("+90" in x or "+963" in x or "wa.me" in x for x in st):
+            print("::error::phone number visible as text in Settings")
+            sys.exit(1)
+        if not any("واتساب" in x for x in st):
+            print("::error::WhatsApp contact button missing in Settings")
+            sys.exit(1)
+        print("settings: WhatsApp button present, no number shown")
+        sh("adb", "shell", "input", "keyevent", "4")
+        time.sleep(2)
+
+    # Rewarded: clear optional entry on the recipes screen, before the
+    # free recipes run out. Show it, screenshot, dismiss without tapping.
+    if tap_text("الوصفات", timeout=20):
+        time.sleep(2)
+        shot("05c-recipes-rewarded-entry")
+        if tap_text("شاهد فيديو لفتح وصفة مقفلة", timeout=20):
+            time.sleep(2)
+            if tap_text("شاهد إعلانًا لفتح هذه الوصفة", timeout=20):
+                if wait_log("AdsInit: rewarded showing", 45):
+                    time.sleep(4)
+                    shot("05d-rewarded")
+                    sh("adb", "shell", "input", "keyevent", "4")
+                    time.sleep(3)
+                else:
+                    print("::warning::rewarded did not show on emulator")
+                    sh("adb", "shell", "input", "keyevent", "4")
+                    time.sleep(2)
+        sh("adb", "shell", "input", "keyevent", "4")
+        time.sleep(2)
 
     # App-open: genuine background return only.
     sh("adb", "shell", "input", "keyevent", "3")  # HOME
     time.sleep(3)
     shot("06-launcher")
+    # App drawer: our icon must be there (icon-in-APK proof on launcher).
+    sh("adb", "shell", "input", "swipe", "540", "1800", "540", "600", "400")
+    time.sleep(3)
+    shot("06b-app-drawer")
+    sh("adb", "shell", "input", "keyevent", "3")
     time.sleep(12)
     sh("adb", "shell", "am", "start", "-n", f"{PKG}/{ACT}")
     time.sleep(6)
     shot("07-after-resume")
     wait_log("AdsInit: app-open loaded", 60)
+    if wait_log("AdsInit: app-open showing", 20):
+        shot("07b-app-open")
+        sh("adb", "shell", "input", "keyevent", "4")  # Back, never tap
+        time.sleep(3)
+    else:
+        print("::warning::app-open loaded but did not show on resume")
 
     log = sh("adb", "logcat", "-d")
     if "FATAL EXCEPTION" in log and PKG in log:

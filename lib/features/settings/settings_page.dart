@@ -79,17 +79,15 @@ class SettingsPage extends StatelessWidget {
                     title: Text(s.t('more_apps')),
                     onTap: () => _open(context, AppConfig.ourAppsUrl),
                   ),
+                  // The one contact row: a WhatsApp button. No phone
+                  // number is ever shown as text (owner rule).
                   ListTile(
                     leading: const Icon(Icons.chat_outlined),
-                    title: Text(s.t('channel')),
-                    onTap: () => _open(context, AppConfig.whatsappChannelUrl),
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.mail_outline),
                     title: Text(s.t('contact')),
-                    subtitle: const Text(AppConfig.supportPhone),
-                    onTap: () =>
-                        _open(context, 'mailto:${AppConfig.supportEmail}'),
+                    onTap: () => _open(
+                      context,
+                      AppConfig.getWhatsappUrl(ar: s.rtl),
+                    ),
                   ),
                   ListTile(
                     leading: const Icon(Icons.workspace_premium_outlined),
@@ -194,13 +192,13 @@ class SettingsPage extends StatelessWidget {
       opened = false;
     }
     if (opened || !context.mounted) return;
-    // A phone with no mail app or no browser answers false and nothing happens.
-    // Saying so, with the address on screen to copy, is the difference between
-    // a dead row and a row that told you why.
-    final shown = url.startsWith('mailto:') ? url.substring(7) : url;
+    // A phone with no WhatsApp or no browser answers false and nothing
+    // happens. Saying so is the difference between a dead row and a row
+    // that told you why. The link itself is never shown: it carries the
+    // phone number, and no number is displayed as text (owner rule).
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: SelectableText('${s.t('open_failed')} $shown'),
+        content: Text(s.t('open_failed')),
         duration: const Duration(seconds: 6),
       ),
     );

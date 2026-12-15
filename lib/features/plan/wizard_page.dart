@@ -18,6 +18,19 @@ class _PlanWizardPageState extends State<PlanWizardPage> {
   static const _steps = 4;
 
   bool _finishing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // App-open/interstitial stay away while onboarding is open.
+    FullScreenAds.onboardingOpenCount++;
+  }
+
+  @override
+  void dispose() {
+    FullScreenAds.onboardingOpenCount--;
+    super.dispose();
+  }
   int _step = 0;
   int _people = 4;
   int _dinners = 4;

@@ -12,7 +12,9 @@ import 'ads_init.dart';
 /// Policy shape, deliberately conservative:
 /// - Subscribers never see any of them (checked here, not only by callers).
 /// - Interstitials only at natural breaks the caller names, at most once
-///   every [interstitialInterval].
+///   every [interstitialInterval], and only when one is already preloaded:
+///   an ad that finishes loading after the break must never pop up over
+///   whatever screen the user has moved on to.
 /// - App-open only when returning from the background (never on a cold
 ///   start, so never over onboarding or the first paywall), at most once
 ///   every [appOpenInterval], never while the paywall is open, never on top
@@ -34,6 +36,9 @@ abstract final class FullScreenAds {
   /// While the paywall sheet is open, app-open stays away from it.
   static int paywallOpenCount = 0;
 
+  /// While the onboarding wizard is open, app-open stays away from it.
+  static int onboardingOpenCount = 0;
+
   static bool get _allowed =>
       AdConfig.isConfigured &&
       AdsInit.adsReady.value &&
@@ -48,7 +53,35 @@ abstract final class FullScreenAds {
     _lastFullScreenDismissedAt = DateTime.now();
   }
 
+  // --- Rewarded -----------------------------------------------------------
+  // Preloaded so an explicit tap shows promptly; the entry point is always
+  // a clear optional button, never forced and never click-bait.
+
+  static RewardedAd? _rewardedAd;
+  static bool _rewardedLoading = false;
+
+  static void preloadRewarded() {
+    if (!_allowed || _rewardedAd != null || _rewardedLoading) return;
+    _rewardedLoading = true;
+    RewardedAd.load(
+      adUnitId: AdConfig.rewardedUnitId,
+      request: _request,
+      rewardedAdLoadCallback: RewardedAdLoadCallback(
+        onAdLoaded: (ad) {
+          _rewardedLoading = false;
+          _rewardedAd = ad;
+          debugPrint('${AdsInit.logTag}: rewarded loaded');
+        },
+        onAdFailedToLoad: (error) {
+          _rewardedLoading = false;
+          debugPrint('${AdsInit.logTag}: rewarded failed to load: $error');
+        },
+      ),
+    );
+  }
+
   /// Shows a rewarded ad. Returns true only when the reward was earned.
+  /// Only ever called from an explicit user tap on the rewarded entry.
   static Future<bool> showRewarded() async {
     if (!AdConfig.isConfigured || ProStore.instance.pro) return false;
     await AdsInit.whenReady().timeout(
@@ -56,38 +89,58 @@ abstract final class FullScreenAds {
       onTimeout: () {},
     );
     if (!AdsInit.adsReady.value || _fullScreenShowing) return false;
+    var ad = _rewardedAd;
+    _rewardedAd = null;
+    if (ad == null) {
+      // Not preloaded (first tap before preload finished, or a no-fill):
+      // load now while the user is explicitly waiting on the tap.
+      final loaded = Completer<RewardedAd?>();
+      RewardedAd.load(
+        adUnitId: AdConfig.rewardedUnitId,
+        request: _request,
+        rewardedAdLoadCallback: RewardedAdLoadCallback(
+          onAdLoaded: (a) {
+            debugPrint('${AdsInit.logTag}: rewarded loaded');
+            if (!loaded.isCompleted) loaded.complete(a);
+          },
+          onAdFailedToLoad: (error) {
+            debugPrint('${AdsInit.logTag}: rewarded failed to load: $error');
+            if (!loaded.isCompleted) loaded.complete(null);
+          },
+        ),
+      );
+      ad = await loaded.future.timeout(
+        const Duration(seconds: 15),
+        onTimeout: () => null,
+      );
+      if (ad == null || _fullScreenShowing || ProStore.instance.pro) {
+        ad?.dispose();
+        preloadRewarded();
+        return false;
+      }
+    }
     final completer = Completer<bool>();
     var earned = false;
-    RewardedAd.load(
-      adUnitId: AdConfig.rewardedUnitId,
-      request: _request,
-      rewardedAdLoadCallback: RewardedAdLoadCallback(
-        onAdLoaded: (ad) {
-          debugPrint('${AdsInit.logTag}: rewarded loaded');
-          ad.fullScreenContentCallback = FullScreenContentCallback(
-            onAdShowedFullScreenContent: (_) => _fullScreenShowing = true,
-            onAdDismissedFullScreenContent: (ad) {
-              ad.dispose();
-              _dismissed();
-              if (!completer.isCompleted) completer.complete(earned);
-            },
-            onAdFailedToShowFullScreenContent: (ad, error) {
-              ad.dispose();
-              _dismissed();
-              if (!completer.isCompleted) completer.complete(false);
-            },
-          );
-          ad.show(
-            onUserEarnedReward: (ad, reward) {
-              earned = true;
-            },
-          );
-        },
-        onAdFailedToLoad: (error) {
-          debugPrint('${AdsInit.logTag}: rewarded failed to load: $error');
-          if (!completer.isCompleted) completer.complete(false);
-        },
-      ),
+    debugPrint('${AdsInit.logTag}: rewarded showing');
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdShowedFullScreenContent: (_) => _fullScreenShowing = true,
+      onAdDismissedFullScreenContent: (ad) {
+        ad.dispose();
+        _dismissed();
+        preloadRewarded();
+        if (!completer.isCompleted) completer.complete(earned);
+      },
+      onAdFailedToShowFullScreenContent: (ad, error) {
+        ad.dispose();
+        _dismissed();
+        preloadRewarded();
+        if (!completer.isCompleted) completer.complete(false);
+      },
+    );
+    ad.show(
+      onUserEarnedReward: (ad, reward) {
+        earned = true;
+      },
     );
     return completer.future.timeout(
       const Duration(minutes: 3),
@@ -95,10 +148,40 @@ abstract final class FullScreenAds {
     );
   }
 
-  /// Shows an interstitial if the interval allows. Fire-and-forget;
+  // --- Interstitial -------------------------------------------------------
+  // Preloaded, shown only at a natural break the caller names and only if
+  // already loaded at that moment, at most once per [interstitialInterval]
+  // and never within [fullScreenCooldown] of another full-screen ad, the
+  // paywall or onboarding. Never on app open/exit or on every tap.
+
+  static InterstitialAd? _interstitialAd;
+  static bool _interstitialLoading = false;
+
+  static void preloadInterstitial() {
+    if (!_allowed || _interstitialAd != null || _interstitialLoading) return;
+    _interstitialLoading = true;
+    InterstitialAd.load(
+      adUnitId: AdConfig.interstitialUnitId,
+      request: _request,
+      adLoadCallback: InterstitialAdLoadCallback(
+        onAdLoaded: (ad) {
+          _interstitialLoading = false;
+          _interstitialAd = ad;
+          debugPrint('${AdsInit.logTag}: interstitial loaded');
+        },
+        onAdFailedToLoad: (error) {
+          _interstitialLoading = false;
+          debugPrint('${AdsInit.logTag}: interstitial failed: $error');
+        },
+      ),
+    );
+  }
+
+  /// Shows a preloaded interstitial if the caps allow. Fire-and-forget;
   /// failures are silent and never block the user flow.
   static Future<void> maybeShowInterstitial() async {
     if (!_allowed || _fullScreenShowing) return;
+    if (paywallOpenCount > 0 || onboardingOpenCount > 0) return;
     final now = DateTime.now();
     if (_lastInterstitialAt != null &&
         now.difference(_lastInterstitialAt!) < interstitialInterval) {
@@ -108,30 +191,28 @@ abstract final class FullScreenAds {
         now.difference(_lastFullScreenDismissedAt!) < fullScreenCooldown) {
       return;
     }
+    final ad = _interstitialAd;
+    if (ad == null) {
+      preloadInterstitial();
+      return;
+    }
+    _interstitialAd = null;
     _lastInterstitialAt = now;
-    InterstitialAd.load(
-      adUnitId: AdConfig.interstitialUnitId,
-      request: _request,
-      adLoadCallback: InterstitialAdLoadCallback(
-        onAdLoaded: (ad) {
-          debugPrint('${AdsInit.logTag}: interstitial loaded');
-          ad.fullScreenContentCallback = FullScreenContentCallback(
-            onAdShowedFullScreenContent: (_) => _fullScreenShowing = true,
-            onAdDismissedFullScreenContent: (ad) {
-              ad.dispose();
-              _dismissed();
-            },
-            onAdFailedToShowFullScreenContent: (ad, error) {
-              ad.dispose();
-              _dismissed();
-            },
-          );
-          ad.show();
-        },
-        onAdFailedToLoad: (error) =>
-            debugPrint('${AdsInit.logTag}: interstitial failed: $error'),
-      ),
+    debugPrint('${AdsInit.logTag}: interstitial showing');
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdShowedFullScreenContent: (_) => _fullScreenShowing = true,
+      onAdDismissedFullScreenContent: (ad) {
+        ad.dispose();
+        _dismissed();
+        preloadInterstitial();
+      },
+      onAdFailedToShowFullScreenContent: (ad, error) {
+        ad.dispose();
+        _dismissed();
+        preloadInterstitial();
+      },
     );
+    ad.show();
   }
 
   // --- App open -----------------------------------------------------------
@@ -164,7 +245,10 @@ abstract final class FullScreenAds {
   /// Called only on a genuine return from the background. Every guard that
   /// policy or courtesy needs lives here so no caller can skip one.
   static void maybeShowAppOpenOnResume() {
-    if (!_allowed || _fullScreenShowing || paywallOpenCount > 0) return;
+    if (!_allowed || _fullScreenShowing || paywallOpenCount > 0 ||
+        onboardingOpenCount > 0) {
+      return;
+    }
     final now = DateTime.now();
     if (_lastAppOpenAt != null &&
         now.difference(_lastAppOpenAt!) < appOpenInterval) {
@@ -227,7 +311,11 @@ class AppOpenAdsObserver with WidgetsBindingObserver {
     _started = true;
     _launchedAt = DateTime.now();
     WidgetsBinding.instance.addObserver(this);
-    AdsInit.whenReady().then((_) => FullScreenAds.preloadAppOpen());
+    AdsInit.whenReady().then((_) {
+      FullScreenAds.preloadAppOpen();
+      FullScreenAds.preloadInterstitial();
+      FullScreenAds.preloadRewarded();
+    });
   }
 
   @override
@@ -235,12 +323,13 @@ class AppOpenAdsObserver with WidgetsBindingObserver {
     switch (state) {
       case AppLifecycleState.paused:
       case AppLifecycleState.hidden:
-        // The first three minutes belong to launch/onboarding: consent forms and
-        // system dialogs pause the app there, and returning from one of
-        // those is not a genuine return from the background.
+        // The first minute belongs to launch: consent forms and system
+        // dialogs pause the app there, and returning from one of those is
+        // not a genuine return from the background. Onboarding/paywall
+        // are guarded separately by their open counts.
         if (_launchedAt != null &&
             DateTime.now().difference(_launchedAt!) <
-                const Duration(seconds: 180)) {
+                const Duration(seconds: 60)) {
           return;
         }
         _backgroundedAt ??= DateTime.now();
