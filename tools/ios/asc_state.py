@@ -35,6 +35,11 @@ try:
         print('BUILD_UPLOADS',u['id'],u['attributes'])
 except Exception as e:
     print('BUILD_UPLOADS read failed',e)
+try:
+    for c in getall('/v1/certificates',**{'limit':50}):
+        print('CERT',c['id'],c['attributes'])
+except Exception as e:
+    print('CERT read failed',e)
 for info in getall(f"/v1/apps/{app['id']}/appInfos"):
     print('APPINFO',info['id'],info['attributes'],'relationships=',info.get('relationships'))
     for rel in ('primaryCategory','primarySubcategoryOne','primarySubcategoryTwo','secondaryCategory','secondarySubcategoryOne','secondarySubcategoryTwo'):
