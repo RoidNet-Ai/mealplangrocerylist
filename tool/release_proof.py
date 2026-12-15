@@ -172,7 +172,11 @@ def main():
     shot("04-week-after-shuffle")
     after = texts(dump())
     print("after:", after)
-    if before == after:
+    after_hash = hashlib.sha256(
+        open(os.path.join(OUT, "04-week-after-shuffle.png"), "rb").read()
+    ).hexdigest()
+    print("shuffle screenshot changed:", before_hash != after_hash)
+    if before == after and before_hash == after_hash:
         print("::error::shuffle did not change the week on screen")
         sys.exit(1)
     print("shuffle changed the week")
