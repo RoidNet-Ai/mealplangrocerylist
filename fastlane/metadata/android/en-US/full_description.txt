@@ -7,7 +7,7 @@ Meal Planner brings your week's dinners and grocery list together. Pick how many
 ✅ Use the plan to make the dinner decision ahead of time. You can keep it simple for a busy week or take time to look through the recipe library for something different.
 
 🛒 Take one list to the shop
-The grocery list groups ingredients by store section. Check what you have at home before shopping, then tick items as you find them. The quantities come from the plan, so you can review the complete shopping list instead of switching between recipes to add the same ingredient by hand.
+The shopping list groups ingredients by store section. Check what you have at home before shopping, then tick items as you find them. The quantities come from the plan, so you can review the complete shopping list instead of switching between recipes to add the same ingredient by hand.
 
 If the number of people changes, go back to your plan and use the amounts for the new serving count. Keep a second night of leftovers on the plan only when you expect to serve them; that makes the amount to cook easier to understand when you are in the kitchen.
 

@@ -1,1 +1,1 @@
-meal plan,grocery list,weekly menu,recipes,shopping list,family dinners,cooking
+recipes,shopping,family,cooking,menu,pantry,portions,leftovers,ingredients,levantine,gulf
