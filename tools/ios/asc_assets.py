@@ -84,15 +84,19 @@ def apply_ipad(app,ver):
     for locale,loc in sorted(locs(ver).items()):
         ss=sets(loc['id']); cur=len(ss.get('APP_IPAD_PRO_3GEN_129',(None,[]))[1])
         print('IPAD',locale,'existing=',cur,'src=',len(src.get(locale,[])))
-        if cur>=10: continue
         files=src.get(locale,[])
         if len(files)<10: print('BLOCKER no ipad source for',locale); ok=False; continue
         sset,shots=ensure_set(loc['id'],'APP_IPAD_PRO_3GEN_129')
         if sset is None: ok=False; continue
-        for f in files[cur:10]:
+        # Always replace: old iPad shots carried the rejected pale art /
+        # visible phone number (Muhammad 2026-12-15).
+        for shot in shots:
+            st,_=call('DELETE',f"/v1/appScreenshots/{shot['id']}")
+            print(' IPAD_DELETE_OLD',locale,st)
+        for f in files[:10]:
             im=Image.open(f).convert('RGB')
-            canvas=Image.new('RGB',(2048,2732),(13,27,42))
-            scale=min(1500/im.width,2400/im.height)
+            canvas=Image.new('RGB',(2048,2732),(27,77,46))
+            scale=min(1700/im.width,2600/im.height)
             im2=im.resize((int(im.width*scale),int(im.height*scale)))
             canvas.paste(im2,((2048-im2.width)//2,(2732-im2.height)//2))
             buf=io.BytesIO(); canvas.save(buf,format='PNG')
