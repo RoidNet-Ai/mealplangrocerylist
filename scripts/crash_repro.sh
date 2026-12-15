@@ -23,7 +23,7 @@ adb install -r "$APK" 2>&1 | tee "$OUT/install.txt"
 adb shell dumpsys package "$PKG" | grep -E 'versionCode|versionName|primaryCpuAbi|firstInstallTime' | head -5 || true
 adb logcat -c || true
 echo "== cold launch =="
-adb shell am start -S -W -n "$PKG/.MainActivity" 2>&1 | tee "$OUT/launch.txt" || true
+adb shell am start -S -W -n "$PKG/com.roidnet.mealplangrocerylist.MainActivity" 2>&1 | tee "$OUT/launch.txt" || true
 sleep 20
 PID=$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r' || true)
 echo "PID after 20s: ${PID:-DEAD}"
