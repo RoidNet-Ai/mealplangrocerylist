@@ -2,7 +2,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mealplangrocerylist/app.dart';
-import 'package:mealplangrocerylist/core/config/app_config.dart';
 import 'package:mealplangrocerylist/core/strings.dart';
 import 'package:mealplangrocerylist/data/repository.dart';
 import 'package:mealplangrocerylist/data/storage.dart';
@@ -55,7 +54,7 @@ void main() {
   testWidgets('a link that cannot open says so instead of doing nothing', (
     tester,
   ) async {
-    // A phone with no mail app: the platform answers false.
+    // A phone with no WhatsApp/browser: the platform answers false.
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       const MethodChannel('plugins.flutter.io/url_launcher'),
       (call) async => false,
@@ -76,11 +75,11 @@ void main() {
       findsOneWidget,
       reason: 'the row swallowed the failure',
     );
-    expect(
-      find.textContaining(AppConfig.supportEmail),
-      findsOneWidget,
-      reason: 'the person needs the address to copy if nothing opens',
-    );
+    // No phone number may be shown as text, not even in the failure
+    // message (owner rule: WhatsApp button only, number never displayed).
+    expect(find.textContaining('+963'), findsNothing);
+    expect(find.textContaining('+90'), findsNothing);
+    expect(find.textContaining('wa.me'), findsNothing);
   });
 
   testWidgets('a link that opens shows no complaint', (tester) async {

@@ -17,7 +17,7 @@ on:
       version_code:
         description: 'Version code (e.g. 3)'
         required: true
-        default: '5'
+        default: '3'
       build_type:
         description: 'Target Build Format'
         required: true
@@ -196,6 +196,7 @@ jobs:
           TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
           TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DELETE_OLD_APKS_FOR: ${{ github.event.repository.name }}
         run: |
           pip install --quiet telethon
           APK_PATH="build/app/outputs/flutter-apk/app-release.apk"
