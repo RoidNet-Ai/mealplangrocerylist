@@ -88,15 +88,25 @@ for loc in getall(f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalization
             shot_problems.append(f'{locale}: {need} set missing')
 print('SCREENSHOT_PROBLEMS', shot_problems if shot_problems else 'none')
 
+# Only the six matched products are ever submitted; legacy
+# meal_pack_lifetime stays out of the review submission.
+WANT = {BUNDLE + '.' + n for n in ('pro_weekly', 'pro_monthly',
+        'pro_yearly', 'pro_yrdisc', 'pro_lifetime',
+        'pro_lifetime_discount')}
+found = set()
 items = [('appStoreVersion', 'appStoreVersions', ver['id'], VERSION)]
 for iap in getall(f'/v1/apps/{app}/inAppPurchasesV2'):
     pid = iap['attributes']['productId']
     print('IAP', pid, iap['attributes'].get('state'))
+    if pid not in WANT:
+        print(' IAP skipped (not a matched product)')
+        continue
     for iv in getall(f"/v2/inAppPurchases/{iap['id']}/versions"):
         print(' IAPVERSION', iv['id'], iv['attributes'])
         if iv['attributes'].get('state') in ('READY_TO_SUBMIT', 'PREPARE_FOR_SUBMISSION'):
             items.append(('inAppPurchaseVersion', 'inAppPurchaseVersions',
                           iv['id'], pid))
+            found.add(pid)
 for g in getall(f'/v1/apps/{app}/subscriptionGroups'):
     for gv in getall(f"/v1/subscriptionGroups/{g['id']}/versions"):
         print('GROUPVERSION', gv['id'], gv['attributes'])
@@ -106,18 +116,27 @@ for g in getall(f'/v1/apps/{app}/subscriptionGroups'):
     for sub in getall(f"/v1/subscriptionGroups/{g['id']}/subscriptions"):
         pid = sub['attributes']['productId']
         print('SUB', pid, sub['attributes'].get('state'))
+        if pid not in WANT:
+            print(' SUB skipped (not a matched product)')
+            continue
         for sv in getall(f"/v1/subscriptions/{sub['id']}/versions"):
             print(' SUBVERSION', sv['id'], sv['attributes'])
             if sv['attributes'].get('state') in ('READY_TO_SUBMIT', 'PREPARE_FOR_SUBMISSION'):
                 items.append(('subscriptionVersion', 'subscriptionVersions',
                               sv['id'], pid))
+                found.add(pid)
 print('ITEMS', [(i[0], i[3]) for i in items])
+missing = sorted(WANT - found)
+print('PRODUCT_VERSIONS_MISSING', missing if missing else 'none')
 subs = getall(f'/v1/apps/{app}/reviewSubmissions',
               **{'filter[platform]': 'IOS', 'limit': 20})
 for rs in subs:
     print('REVIEW_SUBMISSION', rs['id'], rs['attributes'])
 if MODE != 'submit':
-    sys.exit(1 if shot_problems else 0)
+    sys.exit(1 if shot_problems or missing else 0)
+if missing:
+    print('BLOCKER product versions missing, not submitting', missing)
+    sys.exit(1)
 if shot_problems:
     print('BLOCKER screenshots incomplete, not submitting'); sys.exit(1)
 # Manual release: Muhammad releases after approval himself.
