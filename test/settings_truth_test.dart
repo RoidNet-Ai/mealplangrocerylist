@@ -36,8 +36,11 @@ void main() {
   ) async {
     await openSettings(tester);
     for (final code in kLocales) {
-      expect(find.text(S('ar').t('lang_$code')), findsOneWidget,
-          reason: 'the $code row is not named from the table');
+      expect(
+        find.text(S('ar').t('lang_$code')),
+        findsOneWidget,
+        reason: 'the $code row is not named from the table',
+      );
     }
     // And the same rows in English, which is the case the old literal got
     // wrong: it showed the Arabic name of English while the app was in Arabic.
@@ -68,10 +71,16 @@ void main() {
     await tester.tap(find.text(S('ar').t('contact')));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining(S('ar').t('open_failed')), findsOneWidget,
-        reason: 'the row swallowed the failure');
-    expect(find.textContaining(AppConfig.supportEmail), findsOneWidget,
-        reason: 'the person needs the address to copy if nothing opens');
+    expect(
+      find.textContaining(S('ar').t('open_failed')),
+      findsOneWidget,
+      reason: 'the row swallowed the failure',
+    );
+    expect(
+      find.textContaining(AppConfig.supportEmail),
+      findsOneWidget,
+      reason: 'the person needs the address to copy if nothing opens',
+    );
   });
 
   testWidgets('a link that opens shows no complaint', (tester) async {

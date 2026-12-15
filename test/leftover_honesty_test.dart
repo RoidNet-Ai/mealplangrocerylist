@@ -22,7 +22,13 @@ void main() {
 
   test('a leftover slot only ever repeats a two-night pot', () {
     var leftoverSlots = 0;
-    for (final pack in ['levantine', 'gulf', 'egyptian', 'turkish', 'maghrebi']) {
+    for (final pack in [
+      'levantine',
+      'gulf',
+      'egyptian',
+      'turkish',
+      'maghrebi',
+    ]) {
       for (final diet in ['any', 'vegetarian']) {
         for (final seed in [1, 7, 42, 99, 1234]) {
           final plan = planner.buildPlan(
@@ -35,22 +41,34 @@ void main() {
           );
           for (final slot in plan.slots.where((s) => s.isLeftover)) {
             leftoverSlots++;
-            expect(slot.recipe.covers, 2,
-                reason: '${slot.recipe.id} was planned as leftovers on '
-                    '$pack/$diet/$seed but covers ${slot.recipe.covers} night');
+            expect(
+              slot.recipe.covers,
+              2,
+              reason:
+                  '${slot.recipe.id} was planned as leftovers on '
+                  '$pack/$diet/$seed but covers ${slot.recipe.covers} night',
+            );
             // The night before must be the pot that made it.
-            final before =
-                plan.slots.where((s) => s.dinnerIndex == slot.dinnerIndex - 1);
+            final before = plan.slots.where(
+              (s) => s.dinnerIndex == slot.dinnerIndex - 1,
+            );
             expect(before, isNotEmpty);
-            expect(before.first.recipe.id, slot.recipe.id,
-                reason: 'leftovers on night ${slot.dinnerIndex} do not follow '
-                    'the pot that produced them');
+            expect(
+              before.first.recipe.id,
+              slot.recipe.id,
+              reason:
+                  'leftovers on night ${slot.dinnerIndex} do not follow '
+                  'the pot that produced them',
+            );
           }
         }
       }
     }
-    expect(leftoverSlots, greaterThan(0),
-        reason: 'no leftover slot was built, so this guard tested nothing');
+    expect(
+      leftoverSlots,
+      greaterThan(0),
+      reason: 'no leftover slot was built, so this guard tested nothing',
+    );
   });
 
   test('with leftovers off, nothing is ever a leftover', () {
@@ -64,8 +82,11 @@ void main() {
         seed: seed,
       );
       expect(plan.slots.where((s) => s.isLeftover), isEmpty);
-      expect(plan.cookingSlots.length, 7,
-          reason: 'seven nights with no leftovers is seven pots');
+      expect(
+        plan.cookingSlots.length,
+        7,
+        reason: 'seven nights with no leftovers is seven pots',
+      );
     }
   });
 }

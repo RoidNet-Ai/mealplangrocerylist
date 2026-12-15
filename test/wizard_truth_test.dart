@@ -29,16 +29,23 @@ void main() {
     // The ids the wizard builds its options from, read out of the source the
     // same way the screen does, so a new cuisine in the data fails here until
     // it is offered.
-    final source = File('lib/features/plan/wizard_page.dart').readAsStringSync();
+    final source = File('lib/features/plan/wizard_page.dart')
+        .readAsStringSync();
     for (final cuisine in cuisines) {
-      expect(source, contains("('$cuisine'"),
-          reason: '$cuisine has recipes but the wizard never offers it');
+      expect(
+        source,
+        contains("('$cuisine'"),
+        reason: '$cuisine has recipes but the wizard never offers it',
+      );
     }
     // And each offered kitchen has a label in both languages.
     for (final cuisine in cuisines) {
       for (final code in kLocales) {
-        expect(S(code).t('pack_$cuisine'), isNot('pack_$cuisine'),
-            reason: 'no label for $cuisine in $code');
+        expect(
+          S(code).t('pack_$cuisine'),
+          isNot('pack_$cuisine'),
+          reason: 'no label for $cuisine in $code',
+        );
       }
     }
   });
@@ -56,8 +63,11 @@ void main() {
         seed: 11,
       );
       for (final slot in plan.cookingSlots) {
-        expect(slot.recipe.hasTag(diet), isTrue,
-            reason: '$diet plan includes ${slot.recipe.id}');
+        expect(
+          slot.recipe.hasTag(diet),
+          isTrue,
+          reason: '$diet plan includes ${slot.recipe.id}',
+        );
       }
     }
     for (final code in kLocales) {
@@ -78,10 +88,14 @@ void main() {
       seed: 3,
     );
     final pots = plan.cookingSlots.length;
-    final fromIraqi =
-        plan.cookingSlots.where((s) => s.recipe.cuisine == 'iraqi').length;
-    expect(fromIraqi, lessThan(pots),
-        reason: 'the fixture no longer runs out of Iraqi dishes');
+    final fromIraqi = plan.cookingSlots
+        .where((s) => s.recipe.cuisine == 'iraqi')
+        .length;
+    expect(
+      fromIraqi,
+      lessThan(pots),
+      reason: 'the fixture no longer runs out of Iraqi dishes',
+    );
 
     for (final code in kLocales) {
       final s = S(code);
@@ -108,23 +122,27 @@ void main() {
       seed: 3,
     );
     final pots = plan.cookingSlots.length;
-    final fromLevantine =
-        plan.cookingSlots.where((s) => s.recipe.cuisine == 'levantine').length;
+    final fromLevantine = plan.cookingSlots
+        .where((s) => s.recipe.cuisine == 'levantine')
+        .length;
     expect(fromLevantine, pots);
   });
 
   kitchenExamples();
 
-  test('every kitchen id the wizard offers exists as a cuisine or is mixed', () {
-    final cuisines = repo.recipes.map((r) => r.cuisine).toSet();
-    final data = jsonDecode(
-      File('assets/data/recipes_all.json').readAsStringSync(),
-    ) as List<dynamic>;
-    expect(data, isNotEmpty);
-    for (final id in cuisines) {
-      expect(id, isNotEmpty);
-    }
-  });
+  test(
+    'every kitchen id the wizard offers exists as a cuisine or is mixed',
+    () {
+      final cuisines = repo.recipes.map((r) => r.cuisine).toSet();
+      final data = jsonDecode(
+        File('assets/data/recipes_all.json').readAsStringSync(),
+      ) as List<dynamic>;
+      expect(data, isNotEmpty);
+      for (final id in cuisines) {
+        expect(id, isNotEmpty);
+      }
+    },
+  );
 }
 
 /// The kitchen cards name two dishes each, and those dishes have to be real
@@ -140,8 +158,11 @@ void kitchenExamples() {
       for (final code in kLocales) {
         final s = S(code);
         final examples = s.t('pack_${cuisine}_eg');
-        expect(examples, isNot('pack_${cuisine}_eg'),
-            reason: 'no examples for $cuisine in $code');
+        expect(
+          examples,
+          isNot('pack_${cuisine}_eg'),
+          reason: 'no examples for $cuisine in $code',
+        );
         final names = repo.recipes
             .where((r) => r.cuisine == cuisine)
             .map((r) => r.name(code))
@@ -159,7 +180,8 @@ void kitchenExamples() {
           expect(
             names.any((n) => n.toLowerCase().contains(part.toLowerCase())),
             isTrue,
-            reason: '$cuisine card promises "$part", which is not a dish '
+            reason:
+                '$cuisine card promises "$part", which is not a dish '
                 'in that kitchen',
           );
         }

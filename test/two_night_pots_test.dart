@@ -15,20 +15,27 @@ import 'package:flutter_test/flutter_test.dart';
 /// The rule is the one the shopping depends on: six portions or more. Six is
 /// two nights for a household of three, or two nights and a lunch for two.
 void main() {
-  final recipes =
-      jsonDecode(File('assets/data/recipes_all.json').readAsStringSync())
-          as List<dynamic>;
+  final recipes = jsonDecode(
+    File('assets/data/recipes_all.json').readAsStringSync(),
+  ) as List<dynamic>;
 
   test('a pot that covers two nights makes at least six portions', () {
     final twoNight = <String, int>{};
     for (final r in recipes.cast<Map<String, dynamic>>()) {
-      if (r['covers'] == 2) twoNight[r['id'] as String] = r['baseServings'] as int;
+      if (r['covers'] == 2)
+        twoNight[r['id'] as String] = r['baseServings'] as int;
     }
-    expect(twoNight, isNotEmpty,
-        reason: 'nothing covers two nights, so this guard tests nothing');
+    expect(
+      twoNight,
+      isNotEmpty,
+      reason: 'nothing covers two nights, so this guard tests nothing',
+    );
     for (final entry in twoNight.entries) {
-      expect(entry.value, greaterThanOrEqualTo(6),
-          reason: '${entry.key} claims two nights on ${entry.value} portions');
+      expect(
+        entry.value,
+        greaterThanOrEqualTo(6),
+        reason: '${entry.key} claims two nights on ${entry.value} portions',
+      );
     }
   });
 
@@ -40,7 +47,10 @@ void main() {
     // The feature has to stay a feature. If most pots cover two nights, the
     // tag has stopped distinguishing anything and the planner has no choice
     // left to make.
-    expect(twoNight / recipes.length, lessThan(0.35),
-        reason: '$twoNight of ${recipes.length} recipes cover two nights');
+    expect(
+      twoNight / recipes.length,
+      lessThan(0.35),
+      reason: '$twoNight of ${recipes.length} recipes cover two nights',
+    );
   });
 }

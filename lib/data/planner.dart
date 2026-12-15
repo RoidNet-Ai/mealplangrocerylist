@@ -377,7 +377,13 @@ class Planner {
       case 'piece':
         final n = qty.ceil();
         return arabic
-            ? arCount(n, one: 'حبة واحدة', two: 'حبتان', few: 'حبات', many: 'حبة')
+            ? arCount(
+                n,
+                one: 'حبة واحدة',
+                two: 'حبتان',
+                few: 'حبات',
+                many: 'حبة',
+              )
             : '$n ${n == 1 ? 'piece' : 'pieces'}';
       case 'clove':
         final n = qty.ceil();
@@ -387,20 +393,35 @@ class Planner {
       case 'bunch':
         final n = qty.ceil();
         return arabic
-            ? arCount(n,
-                one: 'حزمة واحدة', two: 'حزمتان', few: 'حزمات', many: 'حزمة')
+            ? arCount(
+                n,
+                one: 'حزمة واحدة',
+                two: 'حزمتان',
+                few: 'حزمات',
+                many: 'حزمة',
+              )
             : '$n ${n == 1 ? 'bunch' : 'bunches'}';
       case 'can':
         final n = qty.ceil();
         return arabic
-            ? arCount(n,
-                one: 'علبة واحدة', two: 'علبتان', few: 'علب', many: 'علبة')
+            ? arCount(
+                n,
+                one: 'علبة واحدة',
+                two: 'علبتان',
+                few: 'علب',
+                many: 'علبة',
+              )
             : '$n ${n == 1 ? 'can' : 'cans'}';
       case 'slice':
         final n = qty.ceil();
         return arabic
-            ? arCount(n,
-                one: 'شريحة واحدة', two: 'شريحتان', few: 'شرائح', many: 'شريحة')
+            ? arCount(
+                n,
+                one: 'شريحة واحدة',
+                two: 'شريحتان',
+                few: 'شرائح',
+                many: 'شريحة',
+              )
             : '$n ${n == 1 ? 'slice' : 'slices'}';
       case 'tbsp':
         return '${_trim(_roundTo(qty, 0.5))} ${arabic ? 'ملعقة كبيرة' : 'tbsp'}';

@@ -51,17 +51,32 @@ void main() {
     final ar = File(files['ar']!).readAsStringSync();
     final enFloor = fromClaim(en, 'original recipes', arabic: false);
     final arFloor = fromClaim(ar, 'وصفة أصلية', arabic: true);
-    expect(en, contains('over $enFloor original recipes'),
-        reason: 'the line no longer says it is a floor');
-    final arFloorDigits =
-        '$arFloor'.split('').map((c) => '٠١٢٣٤٥٦٧٨٩'[int.parse(c)]).join();
-    expect(ar, contains('أكثر من $arFloorDigits وصفة أصلية'),
-        reason: 'the Arabic line no longer says it is a floor');
-    expect(arFloor, enFloor,
-        reason: 'the two languages state different floors');
-    expect(repo.recipes.length, greaterThan(enFloor),
-        reason: 'the copy claims more than $enFloor recipes and the bank has '
-            '${repo.recipes.length}');
+    expect(
+      en,
+      contains('over $enFloor original recipes'),
+      reason: 'the line no longer says it is a floor',
+    );
+    final arFloorDigits = '$arFloor'
+        .split('')
+        .map((c) => '٠١٢٣٤٥٦٧٨٩'[int.parse(c)])
+        .join();
+    expect(
+      ar,
+      contains('أكثر من $arFloorDigits وصفة أصلية'),
+      reason: 'the Arabic line no longer says it is a floor',
+    );
+    expect(
+      arFloor,
+      enFloor,
+      reason: 'the two languages state different floors',
+    );
+    expect(
+      repo.recipes.length,
+      greaterThan(enFloor),
+      reason:
+          'the copy claims more than $enFloor recipes and the bank has '
+          '${repo.recipes.length}',
+    );
   });
 
   test('the substitution count in the copy is the card count in the data', () {

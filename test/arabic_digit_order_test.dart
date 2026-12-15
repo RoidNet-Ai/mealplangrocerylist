@@ -43,7 +43,8 @@ void main() {
       }
       final digits = <int>[];
       final written = StringBuffer();
-      while (i < text.length && (isDigit.hasMatch(text[i]) || isMark.hasMatch(text[i]))) {
+      while (i < text.length &&
+          (isDigit.hasMatch(text[i]) || isMark.hasMatch(text[i]))) {
         if (isDigit.hasMatch(text[i])) {
           digits.add(i);
           written.write(text[i]);
@@ -51,14 +52,17 @@ void main() {
         i++;
       }
       if (digits.length < 2) continue;
-      final placed = [
-        for (final d in digits)
-          (
-            rp.getBoxesForSelection(TextSelection(baseOffset: d, extentOffset: d + 1)),
-            d,
-          )
-      ].where((p) => p.$1.isNotEmpty).toList()
-        ..sort((a, b) => a.$1.first.left.compareTo(b.$1.first.left));
+      final placed =
+          [
+              for (final d in digits)
+                (
+                  rp.getBoxesForSelection(
+                    TextSelection(baseOffset: d, extentOffset: d + 1),
+                  ),
+                  d,
+                ),
+            ].where((p) => p.$1.isNotEmpty).toList()
+            ..sort((a, b) => a.$1.first.left.compareTo(b.$1.first.left));
       if (placed.length != digits.length) continue;
       final drawn = placed.map((p) => text[p.$2]).join();
       if (drawn != written.toString()) bad.add('$written -> $drawn');
@@ -109,14 +113,23 @@ void main() {
     final drawn = rp.text.toPlainText();
     // The screen against the library, so a count that drifts from the data file
     // fails here and not only in a phone walk.
-    expect(drawn, s.recipeCount(n),
-        reason: 'the screen counts something other than the library holds');
+    expect(
+      drawn,
+      s.recipeCount(n),
+      reason: 'the screen counts something other than the library holds',
+    );
     // The digits, in the order the number is written.
-    expect(drawn.contains(s.digits(n)), isTrue,
-        reason: '"$drawn" does not hold the digits of $n in order');
+    expect(
+      drawn.contains(s.digits(n)),
+      isTrue,
+      reason: '"$drawn" does not hold the digits of $n in order',
+    );
     // And in the order they are drawn.
-    expect(backwardsRuns(rp), isEmpty,
-        reason: 'the count is drawn backwards: ${backwardsRuns(rp)}');
+    expect(
+      backwardsRuns(rp),
+      isEmpty,
+      reason: 'the count is drawn backwards: ${backwardsRuns(rp)}',
+    );
   });
 
   testWidgets('no Arabic screen draws a figure run backwards', (tester) async {
@@ -165,9 +178,15 @@ void main() {
     sweep('grocery');
 
     // A sweep that measured no run has looked at nothing.
-    expect(measured.values.fold<int>(0, (a, b) => a + b), greaterThan(0),
-        reason: 'no figure run was measured: $measured');
-    expect(bad, isEmpty,
-        reason: 'Arabic screens drawing a number backwards: $bad');
+    expect(
+      measured.values.fold<int>(0, (a, b) => a + b),
+      greaterThan(0),
+      reason: 'no figure run was measured: $measured',
+    );
+    expect(
+      bad,
+      isEmpty,
+      reason: 'Arabic screens drawing a number backwards: $bad',
+    );
   });
 }

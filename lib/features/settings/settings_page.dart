@@ -86,7 +86,8 @@ class SettingsPage extends StatelessWidget {
                   ListTile(
                     leading: const Icon(Icons.mail_outline),
                     title: Text(s.t('contact')),
-                    onTap: () => _open(context, 'mailto:${AppConfig.supportEmail}'),
+                    onTap: () =>
+                        _open(context, 'mailto:${AppConfig.supportEmail}'),
                   ),
                 ],
               ),

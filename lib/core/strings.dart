@@ -57,8 +57,7 @@ class S {
     'build': 'Build my week',
     'step_counter': 'Step %1 of %2',
     'your_week': 'Your week',
-    'kitchen_short':
-        '%1 of %2 pots come from the %3 kitchen. The rest are from other kitchens, because it has no more dishes that fit a week.',
+    'kitchen_short': '%1 of %2 pots come from the %3 kitchen. The rest are from other kitchens, because it has no more dishes that fit a week.',
     'week_summary': '%1 dinners for %2 people',
     'week_summary_skipped': '%1 dinners for %2 people, and no cooking on %3',
     'cook_night': 'Cook',
@@ -221,8 +220,7 @@ class S {
     'build': 'جهّز خطة الأسبوع',
     'step_counter': 'الخطوة %1 من %2',
     'your_week': 'أسبوعك',
-    'kitchen_short':
-        '%1 من %2 أطباق من مطبخ «%3»، والباقي من مطابخ أخرى لأن هذا المطبخ لا يحمل أطباقًا تكفي أسبوعًا.',
+    'kitchen_short': '%1 من %2 أطباق من مطبخ «%3»، والباقي من مطابخ أخرى لأن هذا المطبخ لا يحمل أطباقًا تكفي أسبوعًا.',
     'week_summary': 'الوجبات: %1، عدد الأشخاص: %2',
     'week_summary_skipped': '%1 وجبات لـ %2 أشخاص، وبلا طبخ في %3',
     'night_one': 'ليلة واحدة',
@@ -384,11 +382,7 @@ class S {
         : skipped == 1
         ? 'one night'
         : '$skipped nights';
-    return f('week_summary_skipped', [
-      digits(cooked),
-      digits(people),
-      nights,
-    ]);
+    return f('week_summary_skipped', [digits(cooked), digits(people), nights]);
   }
 
   String weekSummary(int meals, int people) {

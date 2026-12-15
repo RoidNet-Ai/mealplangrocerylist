@@ -75,7 +75,8 @@ void main() {
       expect(
         examined,
         greaterThan(0),
-        reason: 'no Arabic line starting with a digit was examined at all: the matcher saw nothing, '
+        reason:
+            'no Arabic line starting with a digit was examined at all: the matcher saw nothing, '
             'so a pass here would mean nothing',
       );
       expect(offenders, isEmpty, reason: offenders.join('\n'));

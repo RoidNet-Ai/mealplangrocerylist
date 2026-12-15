@@ -74,9 +74,8 @@ void main() {
                     as RenderRepaintBoundary)
                 .toImage(pixelRatio: 3);
         final data = (await image.toByteData(format: ui.ImageByteFormat.png))!;
-        File('/downloads/store-$lang-$name.png').writeAsBytesSync(
-          data.buffer.asUint8List(),
-        );
+        File('/downloads/store-$lang-$name.png')
+            .writeAsBytesSync(data.buffer.asUint8List());
         image.dispose();
       });
     }

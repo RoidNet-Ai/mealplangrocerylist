@@ -43,7 +43,10 @@ void main() {
       }
     });
     await tester.pumpWidget(
-      RepaintBoundary(key: key, child: MealPlanApp(storage: storage, repo: repo)),
+      RepaintBoundary(
+        key: key,
+        child: MealPlanApp(storage: storage, repo: repo),
+      ),
     );
     await tester.pumpAndSettle();
     // The recipes tab, not the empty plan card: the frame has to show what the
@@ -52,7 +55,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.runAsync(() async {
       final image =
-          await (key.currentContext!.findRenderObject()! as RenderRepaintBoundary)
+          await (key.currentContext!.findRenderObject()!
+                  as RenderRepaintBoundary)
               .toImage(pixelRatio: 3);
       final data = (await image.toByteData(format: ui.ImageByteFormat.png))!;
       final dir = Directory('store/frames/$lang')..createSync(recursive: true);

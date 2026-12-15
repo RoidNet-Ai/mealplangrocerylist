@@ -19,11 +19,10 @@ void main() {
   setUpAll(() async => repo = await ContentRepository.load());
 
   int? statedCount(String text, String unit) {
-    final match = RegExp(
-      '([0-9\u0660-\u0669]+)\\s*$unit',
-    ).firstMatch(text);
+    final match = RegExp('([0-9\u0660-\u0669]+)\\s*$unit').firstMatch(text);
     if (match == null) return null;
-    const arabic = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+    const arabic =
+        '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
     final digits = match.group(1)!.split('').map((c) {
       final i = arabic.indexOf(c);
       return i >= 0 ? '$i' : c;
@@ -39,20 +38,33 @@ void main() {
   test('the English benefit names a recipe floor the app meets', () {
     final floor = statedCount(IapConfig.benefitEn, 'recipes');
     expect(floor, isNotNull, reason: 'the benefit no longer names a count');
-    expect(IapConfig.benefitEn, contains('over $floor recipes'),
-        reason: 'the line no longer says it is a floor');
-    expect(repo.recipes.length, greaterThan(floor!),
-        reason: 'the benefit promises more than $floor recipes and the app has '
-            '${repo.recipes.length}');
+    expect(
+      IapConfig.benefitEn,
+      contains('over $floor recipes'),
+      reason: 'the line no longer says it is a floor',
+    );
+    expect(
+      repo.recipes.length,
+      greaterThan(floor!),
+      reason:
+          'the benefit promises more than $floor recipes and the app has '
+          '${repo.recipes.length}',
+    );
   });
 
   test('the Arabic benefit names the same floor, in its own digits', () {
     final floor = statedCount(IapConfig.benefitAr, 'وصفة');
     expect(floor, isNotNull);
-    expect(floor, statedCount(IapConfig.benefitEn, 'recipes'),
-        reason: 'the two languages promise different floors');
-    expect(IapConfig.benefitAr, contains('أكثر من'),
-        reason: 'the Arabic line no longer says it is a floor');
+    expect(
+      floor,
+      statedCount(IapConfig.benefitEn, 'recipes'),
+      reason: 'the two languages promise different floors',
+    );
+    expect(
+      IapConfig.benefitAr,
+      contains('أكثر من'),
+      reason: 'the Arabic line no longer says it is a floor',
+    );
     expect(repo.recipes.length, greaterThan(floor!));
     // The line must actually use Arabic-Indic digits; a Latin number in an
     // Arabic sentence is the mixed-system defect the rest of the app avoids.
@@ -64,9 +76,15 @@ void main() {
       r'print|pdf|archive|export|طباعة|أرشيف|تصدير',
       caseSensitive: false,
     );
-    expect(banned.hasMatch(IapConfig.benefitEn), isFalse,
-        reason: IapConfig.benefitEn);
-    expect(banned.hasMatch(IapConfig.benefitAr), isFalse,
-        reason: IapConfig.benefitAr);
+    expect(
+      banned.hasMatch(IapConfig.benefitEn),
+      isFalse,
+      reason: IapConfig.benefitEn,
+    );
+    expect(
+      banned.hasMatch(IapConfig.benefitAr),
+      isFalse,
+      reason: IapConfig.benefitAr,
+    );
   });
 }

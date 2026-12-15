@@ -108,24 +108,34 @@ void main() {
         characters += value.length;
         for (final rune in value.runes) {
           if (!covered.contains(rune)) {
-            missing.add('U+${rune.toRadixString(16).toUpperCase().padLeft(4, '0')} '
-                '(${String.fromCharCode(rune)}) in ${table.key} "${entry.key}"');
+            missing.add(
+              'U+${rune.toRadixString(16).toUpperCase().padLeft(4, '0')} '
+              '(${String.fromCharCode(rune)}) in ${table.key} "${entry.key}"',
+            );
           }
         }
       }
     }
 
-    expect(strings, greaterThan(100),
-        reason: 'only $strings strings were read, which is too few to be the '
-            'shipped copy, so a pass here would mean nothing');
+    expect(
+      strings,
+      greaterThan(100),
+      reason:
+          'only $strings strings were read, which is too few to be the '
+          'shipped copy, so a pass here would mean nothing',
+    );
     expect(
       missing.toSet(),
       isEmpty,
-      reason: 'these characters are in the shipped strings and in no face the '
+      reason:
+          'these characters are in the shipped strings and in no face the '
           'app carries, so they draw as hollow boxes:\n${missing.toSet().join('\n')}',
     );
-    expect(characters, greaterThan(1000),
-        reason: 'checked $strings strings and $characters characters');
+    expect(
+      characters,
+      greaterThan(1000),
+      reason: 'checked $strings strings and $characters characters',
+    );
   });
 
   test('the check can fail: a face does not cover what it does not carry', () {
@@ -137,20 +147,36 @@ void main() {
     // with the Arabic separator draw as figures rather than boxes.
     final noto = _Font('assets/fonts/NotoSans-Regular.ttf').codePoints;
     final almarai = _Font('assets/fonts/Almarai-Regular.ttf').codePoints;
-    expect(noto.contains(0x627), isFalse,
-        reason: 'Noto Sans has no Arabic; if this holds the parser is reading '
-            'the cmap and the test above proves something');
+    expect(
+      noto.contains(0x627),
+      isFalse,
+      reason:
+          'Noto Sans has no Arabic; if this holds the parser is reading '
+          'the cmap and the test above proves something',
+    );
     expect(almarai.contains(0x1F600), isFalse, reason: 'no emoji in Almarai');
-    expect(almarai.contains(0x066B), isTrue,
-        reason: 'Almarai carries the Arabic decimal separator the app writes');
-    expect(almarai.contains(0x066C), isTrue,
-        reason: 'Almarai carries the Arabic thousands separator');
+    expect(
+      almarai.contains(0x066B),
+      isTrue,
+      reason: 'Almarai carries the Arabic decimal separator the app writes',
+    );
+    expect(
+      almarai.contains(0x066C),
+      isTrue,
+      reason: 'Almarai carries the Arabic thousands separator',
+    );
     // The other direction: a parser that read nothing would satisfy every
     // isFalse above, so these two prove it actually read the tables.
-    expect(almarai.contains(0x627), isTrue,
-        reason: 'Almarai draws Arabic; an empty read would fail here');
-    expect(noto.contains(0x41), isTrue,
-        reason: 'Noto Sans draws Latin; an empty read would fail here');
+    expect(
+      almarai.contains(0x627),
+      isTrue,
+      reason: 'Almarai draws Arabic; an empty read would fail here',
+    );
+    expect(
+      noto.contains(0x41),
+      isTrue,
+      reason: 'Noto Sans draws Latin; an empty read would fail here',
+    );
   });
 
   test('every character the code writes into the UI has a glyph', () {
@@ -169,10 +195,11 @@ void main() {
     final missing = <String>[];
     var literals = 0;
     final literal = RegExp(r"'([^'\\\n]|\\.)*'");
-    for (final file in Directory('lib')
-        .listSync(recursive: true)
-        .whereType<File>()
-        .where((f) => f.path.endsWith('.dart'))) {
+    for (final file
+        in Directory('lib')
+            .listSync(recursive: true)
+            .whereType<File>()
+            .where((f) => f.path.endsWith('.dart'))) {
       for (final match in literal.allMatches(file.readAsStringSync())) {
         final text = match.group(0)!;
         literals++;
@@ -185,11 +212,19 @@ void main() {
         }
       }
     }
-    expect(literals, greaterThan(500),
-        reason: 'only $literals literals were read, which is too few to be the '
-            'app\'s own source, so a pass here would mean nothing');
-    expect(missing.toSet(), isEmpty,
-        reason: 'these characters are typed into the app and carried by no face '
-            'it ships:\n${missing.toSet().join('\n')}');
+    expect(
+      literals,
+      greaterThan(500),
+      reason:
+          'only $literals literals were read, which is too few to be the '
+          'app\'s own source, so a pass here would mean nothing',
+    );
+    expect(
+      missing.toSet(),
+      isEmpty,
+      reason:
+          'these characters are typed into the app and carried by no face '
+          'it ships:\n${missing.toSet().join('\n')}',
+    );
   });
 }

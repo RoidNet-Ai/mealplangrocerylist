@@ -28,23 +28,33 @@ Future<void> _open(WidgetTester t, String language) async {
 }
 
 void main() {
-  test('every language in kLocales has a table, and no table is undeclared', () {
-    expect(S.tables.keys.toSet(), kLocales.toSet());
-    for (final code in kLocales) {
-      expect(S.tables[code], isNotNull, reason: 'no table for $code');
-      expect(S.tables[code]!.keys, contains('app_name'));
-    }
-  });
+  test(
+    'every language in kLocales has a table, and no table is undeclared',
+    () {
+      expect(S.tables.keys.toSet(), kLocales.toSet());
+      for (final code in kLocales) {
+        expect(S.tables[code], isNotNull, reason: 'no table for $code');
+        expect(S.tables[code]!.keys, contains('app_name'));
+      }
+    },
+  );
 
-  testWidgets('the app declares exactly the languages it ships tables for',
-      (t) async {
+  testWidgets('the app declares exactly the languages it ships tables for', (
+    t,
+  ) async {
     await _open(t, 'ar');
     final app = t.widget<MaterialApp>(find.byType(MaterialApp));
     final declared = app.supportedLocales.map((l) => l.languageCode).toList();
-    expect(declared, kLocales,
-        reason: 'supportedLocales must be exactly the tables in kLocales');
-    expect(app.locale?.languageCode, 'ar',
-        reason: 'the store says Arabic, so the app must be in Arabic');
+    expect(
+      declared,
+      kLocales,
+      reason: 'supportedLocales must be exactly the tables in kLocales',
+    );
+    expect(
+      app.locale?.languageCode,
+      'ar',
+      reason: 'the store says Arabic, so the app must be in Arabic',
+    );
   });
 
   testWidgets('the framework speaks the app language too', (t) async {
@@ -53,7 +63,10 @@ void main() {
     expect(Localizations.localeOf(context).languageCode, 'ar');
     // The framework's word, not ours: our Arabic table has its own cancel
     // label, so an English word here means the delegate never loaded.
-    expect(MaterialLocalizations.of(context).cancelButtonLabel, isNot('Cancel'));
+    expect(
+      MaterialLocalizations.of(context).cancelButtonLabel,
+      isNot('Cancel'),
+    );
     expect(WidgetsLocalizations.of(context).textDirection, TextDirection.rtl);
   });
 

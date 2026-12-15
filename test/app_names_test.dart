@@ -56,9 +56,10 @@ void main() {
       dotAll: true,
     ).firstMatch(text);
     expect(block, isNotNull, reason: '$path lists no CFBundleLocalizations');
-    return RegExp(
-      r'<string>(.*?)</string>',
-    ).allMatches(block!.group(1)!).map((m) => m.group(1)!.trim()).toSet();
+    return RegExp(r'<string>(.*?)</string>')
+        .allMatches(block!.group(1)!)
+        .map((m) => m.group(1)!.trim())
+        .toSet();
   }
 
   /// The store title for [locale]. The directory may be the bare language or a
@@ -76,9 +77,7 @@ void main() {
   }
 
   test('the default name is one name across Android, iOS and the store', () {
-    final android = androidName(
-      'android/app/src/main/res/values/strings.xml',
-    );
+    final android = androidName('android/app/src/main/res/values/strings.xml');
     final ios = plistDisplayName('ios/Runner/Info.plist');
     expect(ios, android, reason: 'iOS and Android show different names');
     expect(storeTitle('en'), android, reason: 'the store title disagrees');
@@ -90,8 +89,7 @@ void main() {
         .toList();
     expect(locales, isNotEmpty, reason: 'the app ships no second language');
     for (final locale in locales) {
-      final androidPath =
-          'android/app/src/main/res/values-$locale/strings.xml';
+      final androidPath = 'android/app/src/main/res/values-$locale/strings.xml';
       final iosPath = 'ios/Runner/$locale.lproj/InfoPlist.strings';
       expect(
         File(androidPath).existsSync(),

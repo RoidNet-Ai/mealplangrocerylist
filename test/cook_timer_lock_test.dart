@@ -87,8 +87,11 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     expect(find.text('انتهى الوقت'), findsOneWidget);
-    expect(calls, hasLength(1),
-        reason: 'the alert has to fire exactly once, not once per second');
+    expect(
+      calls,
+      hasLength(1),
+      reason: 'the alert has to fire exactly once, not once per second',
+    );
   });
 
   testWidgets('coming back from a locked screen shows the truth at once', (
@@ -111,8 +114,11 @@ void main() {
     _unlock(tester);
     await tester.pump();
 
-    expect(find.text('انتهى الوقت'), findsOneWidget,
-        reason: 'the countdown still showed a time after the end had passed');
+    expect(
+      find.text('انتهى الوقت'),
+      findsOneWidget,
+      reason: 'the countdown still showed a time after the end had passed',
+    );
   });
 
   testWidgets('a timer still running across a lock keeps counting down', (

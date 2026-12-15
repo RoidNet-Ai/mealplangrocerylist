@@ -36,9 +36,8 @@ class PantryPage extends StatelessWidget {
                   if (pro || index < IapConfig.freePacks)
                     Card(
                       child: Theme(
-                        data: Theme.of(
-                          context,
-                        ).copyWith(dividerColor: Colors.transparent),
+                        data: Theme.of(context)
+                            .copyWith(dividerColor: Colors.transparent),
                         child: ExpansionTile(
                           shape: const Border(),
                           title: Text(
@@ -72,9 +71,9 @@ class PantryPage extends StatelessWidget {
                                     Expanded(
                                       child: RichText(
                                         text: TextSpan(
-                                          style: Theme.of(
-                                            context,
-                                          ).textTheme.bodyMedium,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodyMedium,
                                           children: [
                                             TextSpan(
                                               text:

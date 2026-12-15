@@ -46,10 +46,16 @@ void main() {
     );
     final skipped = plan.skipPot(plan.cookingSlots.first.dinnerIndex);
     expect(skipped.skipped, hasLength(1));
-    expect(skipped.activeCookingSlots, hasLength(4),
-        reason: 'a skipped pot is neither cooked nor shopped for');
-    expect(skipped.cookingSlots, hasLength(5),
-        reason: 'the slot still exists, it is marked skipped');
+    expect(
+      skipped.activeCookingSlots,
+      hasLength(4),
+      reason: 'a skipped pot is neither cooked nor shopped for',
+    );
+    expect(
+      skipped.cookingSlots,
+      hasLength(5),
+      reason: 'the slot still exists, it is marked skipped',
+    );
 
     final en = S('en').weekSummaryLine(5, 3, 1);
     expect(en, contains('4'));

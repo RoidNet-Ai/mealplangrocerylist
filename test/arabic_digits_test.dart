@@ -62,9 +62,7 @@ void main() {
       if (found.isNotEmpty) bad[where] = found;
     }
 
-    await tester.pumpWidget(
-      MealPlanApp(storage: storage, repo: repo),
-    );
+    await tester.pumpWidget(MealPlanApp(storage: storage, repo: repo));
     await tester.pumpAndSettle();
     final s = S('ar');
 

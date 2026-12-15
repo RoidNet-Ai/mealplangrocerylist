@@ -34,11 +34,23 @@ void main() {
     // A set of ids that matches no recipe would make every check below pass
     // over an empty list.
     final withProtein = repo.recipes
-        .where((r) => r.ingredients.any((i) => rawProtein.contains(i.ingredientId)))
+        .where(
+          (r) => r.ingredients.any((i) => rawProtein.contains(i.ingredientId)),
+        )
         .toList();
     expect(withProtein.length, greaterThanOrEqualTo(20));
-    expect(withProtein.any((r) => r.ingredients.any((i) => i.ingredientId == 'eggs')), isTrue);
-    expect(withProtein.any((r) => r.ingredients.any((i) => i.ingredientId == 'shrimp')), isTrue);
+    expect(
+      withProtein.any(
+        (r) => r.ingredients.any((i) => i.ingredientId == 'eggs'),
+      ),
+      isTrue,
+    );
+    expect(
+      withProtein.any(
+        (r) => r.ingredients.any((i) => i.ingredientId == 'shrimp'),
+      ),
+      isTrue,
+    );
   });
 
   test('every recipe with raw protein or egg carries a safety line in both languages', () {
@@ -72,7 +84,11 @@ void main() {
         mismatched.add('${r.id}: en $celsius°C, ar "${r.safetyAr}"');
       }
     }
-    expect(checked, greaterThanOrEqualTo(25), reason: 'temperature lines found: $checked');
+    expect(
+      checked,
+      greaterThanOrEqualTo(25),
+      reason: 'temperature lines found: $checked',
+    );
     expect(mismatched, isEmpty);
   });
 }
