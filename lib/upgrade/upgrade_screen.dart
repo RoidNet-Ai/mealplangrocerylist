@@ -71,7 +71,6 @@ class UpgradePrompt {
       _checking = false;
     }
     if (!context.mounted) return;
-    if (ModalRoute.of(context)?.isCurrent != true) return;
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
