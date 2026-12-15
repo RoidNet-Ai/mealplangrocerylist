@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/strings.dart';
+import 'upgrade/gate.dart';
+import 'upgrade/pro_store.dart';
 import 'upgrade/revenuecat_offers.dart';
 import 'upgrade/upgrade_screen.dart';
 import 'core/theme.dart';
@@ -32,6 +34,22 @@ class AppState extends ChangeNotifier {
   late final Set<String> _favourites;
 
   List<Map<String, dynamic>> _saved;
+
+  /// Recipes this user may open/use right now (free 35% per cuisine,
+  /// rewarded unlocks, or everything for a subscriber).
+  Set<String> get allowedRecipeIds => Gate.allowedRecipeIds(
+    repo.recipes,
+    pro: ProStore.instance.pro,
+    rewardedIds: storage.rewardedUnlocked,
+  );
+
+  bool isRecipeUnlocked(String recipeId) =>
+      allowedRecipeIds.contains(recipeId);
+
+  Future<void> unlockWithReward(String recipeId) async {
+    await storage.addRewardedUnlock(recipeId);
+    notifyListeners();
+  }
 
   String get lang => _lang;
   S get s => S(_lang);

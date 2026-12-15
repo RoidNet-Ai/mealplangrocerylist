@@ -182,13 +182,16 @@ class Planner {
 
   static const diets = ['any', 'vegetarian', 'chicken', 'fish'];
 
-  List<Recipe> _candidates(String diet) {
+  List<Recipe> _candidates(String diet, [Set<String>? allowedIds]) {
+    final pool = allowedIds == null
+        ? repo.recipes
+        : repo.recipes.where((r) => allowedIds.contains(r.id)).toList();
     return switch (diet) {
       'vegetarian' =>
-        repo.recipes.where((r) => r.hasTag('vegetarian')).toList(),
-      'chicken' => repo.recipes.where((r) => r.hasTag('chicken')).toList(),
-      'fish' => repo.recipes.where((r) => r.hasTag('fish')).toList(),
-      _ => repo.recipes.toList(),
+        pool.where((r) => r.hasTag('vegetarian')).toList(),
+      'chicken' => pool.where((r) => r.hasTag('chicken')).toList(),
+      'fish' => pool.where((r) => r.hasTag('fish')).toList(),
+      _ => pool.toList(),
     };
   }
 
@@ -213,9 +216,10 @@ class Planner {
     required String diet,
     required bool allowLeftovers,
     int? seed,
+    Set<String>? allowedIds,
   }) {
     final planSeed = seed ?? DateTime.now().millisecondsSinceEpoch & 0x7FFFFFFF;
-    final candidates = _candidates(diet)
+    final candidates = _candidates(diet, allowedIds)
       ..sort((a, b) {
         final packA = a.cuisine == packId ? 0 : 1;
         final packB = b.cuisine == packId ? 0 : 1;
@@ -287,9 +291,9 @@ class Planner {
   }
 
   /// Recipes that could replace a pot: same diet, not already in the week.
-  List<Recipe> alternatives(Plan plan) {
+  List<Recipe> alternatives(Plan plan, [Set<String>? allowedIds]) {
     final used = plan.usedRecipeIds;
-    return _candidates(plan.diet).where((r) => !used.contains(r.id)).toList()
+    return _candidates(plan.diet, allowedIds).where((r) => !used.contains(r.id)).toList()
       ..sort((a, b) {
         final packA = a.cuisine == plan.packId ? 0 : 1;
         final packB = b.cuisine == plan.packId ? 0 : 1;

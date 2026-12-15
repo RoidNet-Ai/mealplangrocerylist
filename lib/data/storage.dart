@@ -32,6 +32,22 @@ class Storage {
     }
   }
 
+  /// Recipes opened by watching a rewarded ad. They stay open.
+  Set<String> get rewardedUnlocked =>
+      (_prefs.getStringList('rewarded_unlocked') ?? []).toSet();
+  Future<void> addRewardedUnlock(String recipeId) async {
+    final next = rewardedUnlocked..add(recipeId);
+    await _prefs.setStringList('rewarded_unlocked', next.toList());
+  }
+
+  /// The paywall is offered once, right after the first plan is built
+  /// (after onboarding, never during it), and never again unprompted.
+  bool get paywallOfferedAfterOnboarding =>
+      _prefs.getBool('paywall_after_onboarding') ?? false;
+  Future<void> markPaywallOfferedAfterOnboarding() async {
+    await _prefs.setBool('paywall_after_onboarding', true);
+  }
+
   bool get completedIntro => _prefs.getBool('completed_intro') ?? false;
   Future<void> finishIntro() async {
     await _prefs.setBool('completed_intro', true);

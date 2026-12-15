@@ -6,21 +6,23 @@ import 'package:mealplangrocerylist/upgrade/revenuecat_offers.dart';
 import 'package:mealplangrocerylist/upgrade/upgrade_screen.dart';
 
 /// The paid tier is real now: a store product exists, the shipped adapter is
-/// the RevenueCat one, and the free tier is the first [IapConfig.freeRecipes]
-/// recipes plus one pantry pack. These checks keep those three in step, since
+/// the RevenueCat one, and the free tier is 35% of every cuisine.
+/// These checks keep those in step, since
 /// the sheet may only name what the gate actually holds back.
 class _ResolvingOffers implements StoreOffers {
   int reads = 0;
 
   @override
-  Future<UpgradeOffer?> find(String productId) async {
+  Future<List<UpgradeOffer>> findAll() async {
     reads++;
-    return UpgradeOffer(
-      productId: IapConfig.lifetimeId,
-      priceLabel: 'TEST',
-      purchase: () async => false,
-      restore: () async => false,
-    );
+    return [
+      UpgradeOffer(
+        productId: IapConfig.yearlyId,
+        priceLabel: 'TEST',
+        purchase: () async => false,
+        restore: () async => false,
+      ),
+    ];
   }
 }
 
@@ -32,13 +34,12 @@ void main() {
   test('a build with no store key resolves no offer', () async {
     // No RC key is compiled into a test build, so no sheet can open and
     // nothing is advertised that could not be bought.
-    expect(await const RevenueCatOffers().find(IapConfig.lifetimeId), isNull);
+    expect(await const RevenueCatOffers().findAll(), isEmpty);
   });
 
   test('the free tier leaves something to sell', () {
     expect(IapConfig.promptEnabled, isTrue);
-    expect(IapConfig.freeRecipes, greaterThan(0));
-    expect(IapConfig.freePacks, greaterThan(0));
+    expect(IapConfig.productIds.length, 6);
   });
 
   testWidgets('a resolvable offer opens the sheet with a restore path', (

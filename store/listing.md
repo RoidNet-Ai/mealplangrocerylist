@@ -1,4 +1,4 @@
-# Meal Planner & Grocery List: listing copy, and where every field lives
+# Meal Plan & Grocery List: listing copy, and where every field lives
 
 Written 14 Dec 2026. The copy itself lives in `fastlane/metadata/`, one file per field, and that is the only copy in this repo. This sheet maps each field to its file and records the console answers. If a value here disagrees with a file under `fastlane/metadata/`, the file is right and this sheet is stale.
 
@@ -8,7 +8,7 @@ Default language on both stores: English (United States). Arabic is an additiona
 
 | Field | Value | Characters |
 | --- | --- | --- |
-| App name, en-US (limit 30) | `Meal Planner & Grocery List` | 27 / 30 |
+| App name, en-US (limit 30) | `Meal Plan & Grocery List` | 27 / 30 |
 | Short description, en-US (limit 80) | `Meal Planner for family dinners: scale portions and shop from one grocery list.` | 79 / 80 |
 | Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 3543 / 4,000 |
 | App name, ar (limit 30) | `خطة الوجبات وقائمة التسوق` | 25 / 30 |
@@ -16,32 +16,32 @@ Default language on both stores: English (United States). Arabic is an additiona
 | Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 2755 / 4,000 |
 | Category | Lifestyle |  |
 | Contains ads | yes. Every ad answer on both stores is the ads-on set (see `docs/store/store-forms.md`) |  |
-| In-app purchases | **no**. No billing code in this app. |  |
-| Privacy policy | https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html |  |
-| Terms of use | https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html |  |
+| In-app purchases | **yes**. Six products (pro_weekly, pro_monthly, pro_yearly, pro_yrdisc, pro_lifetime, pro_lifetime_discount) via RevenueCat, entitlement pro. |  |
+| Privacy policy | https://roidnet.com/links/app-privacy.html |  |
+| Terms of use | https://roidnet.com/links/app-terms.html |  |
 | Support email | info@roidnet.com |  |
 
 ## App Store
 
 | Field | en-US | ar-SA |
 | --- | --- | --- |
-| Name | `Meal Plan & Grocery List` (24 / 30) | `خطة الوجبات وقائمة التسوق` (25 / 30) |
-| Subtitle | `Weekly meal plan, one list` (26 / 30) | `عشاء الأسبوع وقائمة تسوق` (24 / 30) |
+| Name | `Meal Plan & Grocery List` (27 / 30) | `خطة الوجبات وقائمة التسوق` (25 / 30) |
+| Subtitle | `Weekly meal plan, one list` (24 / 30) | `عشاء الأسبوع وقائمة تسوق` (24 / 30) |
 | Keywords | `recipes,shopping,family,cooking,menu,pantry,portions,leftovers,ingredients,levantine,gulf` (89 / 100 bytes) | `وصفات,طبخ,مقادير,مؤونة,أكلات,عائلة,مطبخ,حصص,بواقي` (90 / 100 bytes) |
-| Description | `description.txt` (2453 / 4,000) | `description.txt` (1909 / 4,000) |
+| Description | `description.txt` (2305 / 4,000) | `description.txt` (1729 / 4,000) |
 
 | App Store record | Value |
 | --- | --- |
 | Category | Lifestyle |
 | Age rating | 4+ |
-| Privacy policy URL | https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html |
+| Privacy policy URL | https://roidnet.com/links/app-privacy.html |
 | Support URL | https://roidnet.com/ |
 | Default language | English (United States) |
 
 ## Contact in the listing
 
-- Privacy policy: https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html (English and Arabic on one page, written for these ten apps).
-- Terms of use: https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html (English and Arabic, same page pair).
+- Privacy policy: https://roidnet.com/links/app-privacy.html (English and Arabic on one page, written for these ten apps).
+- Terms of use: https://roidnet.com/links/app-terms.html (English and Arabic, same page pair).
 - Support email: info@roidnet.com, the address the app itself shows in Settings.
 - Support URL for the App Store record: https://roidnet.com/ (the company site, which carries the contact address).
 - No phone number goes in any listing field. This app shows no phone number at all.

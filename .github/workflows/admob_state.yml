@@ -1,0 +1,27 @@
+name: AdMob state / provision (mealplangrocerylist)
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: App slug used as AdMob display name
+        required: true
+        default: mealplangrocerylist
+      mode:
+        description: state (read-only) or apply (create missing apps/units)
+        type: choice
+        options: [state, apply]
+        default: state
+permissions:
+  contents: read
+jobs:
+  provision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: AdMob apps and usual units (state/apply)
+        env:
+          ADMOB_CLIENT_ID: ${{ secrets.ADMOB_CLIENT_ID }}
+          ADMOB_CLIENT_SECRET: ${{ secrets.ADMOB_CLIENT_SECRET }}
+          ADMOB_REFRESH_TOKEN: ${{ secrets.ADMOB_REFRESH_TOKEN }}
+        run: python3 .github/admob_provision.py "${{ inputs.slug }}" "${{ inputs.mode }}"

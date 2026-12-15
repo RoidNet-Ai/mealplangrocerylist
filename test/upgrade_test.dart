@@ -11,32 +11,31 @@ class TestOffers implements StoreOffers {
   final UpgradeOffer? result;
   int reads = 0;
   @override
-  Future<UpgradeOffer?> find(String productId) async {
-    expect(productId, IapConfig.lifetimeId);
+  Future<List<UpgradeOffer>> findAll() async {
     reads++;
-    return result;
+    return result == null ? const [] : [result!];
   }
 }
 
 UpgradeOffer _offer() => UpgradeOffer(
-  productId: IapConfig.lifetimeId,
+  productId: IapConfig.yearlyId,
   priceLabel: 'TEST',
   purchase: () async => false,
   restore: () async => false,
 );
 
 void main() {
-  // The prompt has one way in: a tap on something the free tier holds back.
-  // Onboarding never advertises the tier, and with no price from the store the
-  // sheet cannot draw at all.
-  test('onboarding still does not advertise the paid tier', () {
+  // The paywall is offered once after onboarding (after the first plan,
+  // never during the wizard) and on locked taps.
+  test('wizard offers the paywall once after onboarding', () {
     final wizard = File('lib/features/plan/wizard_page.dart')
         .readAsStringSync();
-    expect(wizard.contains('finishOnboarding'), isFalse);
-    expect(wizard.contains('openLockedFeature'), isFalse);
+    expect(wizard.contains('finishOnboarding'), isTrue);
+    expect(wizard.contains('paywallOfferedAfterOnboarding'), isTrue);
   });
 
-  testWidgets('a locked tap with no store price draws nothing', (tester) async {
+  testWidgets('a locked tap with no store price still offers free exit',
+      (tester) async {
     final offers = TestOffers(null);
     final prompt = UpgradePrompt(offers);
     late BuildContext ctx;
@@ -50,10 +49,13 @@ void main() {
         ),
       ),
     );
-    await prompt.openLockedFeature(ctx, ar: false);
+    final opening = prompt.openLockedFeature(ctx, ar: false);
     await tester.pumpAndSettle();
     expect(offers.reads, 1);
-    expect(find.text('Continue free'), findsNothing);
+    expect(find.text('Continue free'), findsOneWidget);
+    await tester.tap(find.text('Continue free'));
+    await tester.pumpAndSettle();
+    await opening;
   });
 
   testWidgets('a locked tap with a price opens the sheet, restore included', (
@@ -74,7 +76,7 @@ void main() {
     );
     final opening = prompt.openLockedFeature(ctx, ar: false);
     await tester.pumpAndSettle();
-    expect(find.text('Unlock TEST'), findsOneWidget);
+    expect(find.text('Yearly · TEST'), findsOneWidget);
     expect(find.text('Restore purchases'), findsOneWidget);
     await tester.tap(find.text('Continue free'));
     await tester.pumpAndSettle();
