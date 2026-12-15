@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// A number that has to read as a value, not as a divider.
 ///
-/// Arabic-Indic ١ is a bare vertical stroke, so a count sitting between a plus
+/// Arabic-Indic 1 is a bare vertical stroke, so a count sitting between a plus
 /// and a minus needs weight, size and its own tinted pill to be unmistakable.
 class CountPill extends StatelessWidget {
   const CountPill({super.key, required this.text, this.large = false});
@@ -21,7 +21,7 @@ class CountPill extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         // Solid, not a tint: on the device a pale pill faded into the card and
-        // the stroke of ١ could still read as a divider.
+        // the stroke of 1 could still read as a divider.
         color: theme.colorScheme.primary,
         borderRadius: BorderRadius.circular(999),
       ),

@@ -86,16 +86,21 @@ class UpgradePrompt {
           )
           .toList();
     }
-    await showModalBottomSheet<void>(
+    FullScreenAds.paywallOpenCount++;
+    try {
+      await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (context) => _UpgradeSheet(
-        ar: ar,
-        offers: offers,
-        onRewardedUnlock: onRewardedUnlock,
-        discount: discount ?? false,
-      ),
-    );
+        builder: (context) => _UpgradeSheet(
+          ar: ar,
+          offers: offers,
+          onRewardedUnlock: onRewardedUnlock,
+          discount: discount ?? false,
+        ),
+      );
+    } finally {
+      FullScreenAds.paywallOpenCount--;
+    }
   }
 }
 

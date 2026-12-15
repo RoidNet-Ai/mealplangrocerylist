@@ -7,7 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The step that used to read ١.٥ لتر. A full stop between two Arabic-Indic
+/// The step that used to read 1.5 لتر. A full stop between two Arabic-Indic
 /// digits reads as the end of a sentence, so this renders the real step text
 /// from the content file and lets a person see the separator.
 void main() {
@@ -40,7 +40,7 @@ void main() {
     );
     final steps = (kibbeh['steps'] as Map)['ar'] as List;
     final step = steps.cast<String>().firstWhere((s) => s.contains('٫'));
-    expect(step, isNot(contains('١.٥')), reason: 'old full stop is back');
+    expect(step, isNot(contains('1.5')), reason: 'old full stop is back');
     await tester.pumpWidget(
       Directionality(
         textDirection: TextDirection.rtl,

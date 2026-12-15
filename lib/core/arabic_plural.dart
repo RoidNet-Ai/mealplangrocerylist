@@ -5,13 +5,13 @@
 /// it is correct.
 library;
 
-const _numerals = '٠١٢٣٤٥٦٧٨٩';
-
-/// Arabic-Indic digits, one character at a time, leaving anything that is not
-/// a digit alone.
+/// Latin digits (0-9) always, even inside Arabic phrases (Muhammad's rule,
+/// 2026-12-15). Arabic-Indic digits in incoming content are converted.
 String arDigits(Object value) => '$value'.split('').map((c) {
-  final d = int.tryParse(c);
-  return d == null ? c : _numerals[d];
+  final unit = c.codeUnitAt(0);
+  return (unit >= 0x660 && unit <= 0x669)
+      ? '${unit - 0x660}'
+      : (unit >= 0x6F0 && unit <= 0x6F9 ? '${unit - 0x6F0}' : c);
 }).join();
 
 /// The whole phrase, numeral included, for a count of [n].

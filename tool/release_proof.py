@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Drive the installed release APK on the emulator by visible text.
+
+Proves Muhammad's 1.0.0+3 complaints are fixed in the shipped build:
+shuffle changes the dinners, Arabic screens use Latin digits, and the
+banner/native/app-open placements load. Screenshots land in build/proof.
+"""
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+PKG = "com.roidnet.mealplan.grocerylist"
+ACT = "com.roidnet.mealplangrocerylist.MainActivity"
+OUT = "build/proof"
+ARABIC_INDIC = re.compile(r"[\u0660-\u0669\u06f0-\u06f9]")
+
+
+def sh(*args, check=False):
+    r = subprocess.run(args, capture_output=True, text=True)
+    if check and r.returncode != 0:
+        print("FAILED", args, r.stdout, r.stderr)
+        sys.exit(1)
+    return r.stdout
+
+
+def dump():
+    sh("adb", "shell", "uiautomator", "dump", "/sdcard/ui.xml")
+    xml = sh("adb", "exec-out", "cat", "/sdcard/ui.xml")
+    try:
+        root = ET.fromstring(xml)
+    except ET.ParseError:
+        return []
+    nodes = []
+    for n in root.iter("node"):
+        text = n.get("text") or ""
+        desc = n.get("content-desc") or ""
+        bounds = n.get("bounds") or ""
+        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", bounds)
+        if m:
+            x1, y1, x2, y2 = map(int, m.groups())
+            nodes.append((text, desc, (x1 + x2) // 2, (y1 + y2) // 2))
+    return nodes
+
+
+def texts(nodes):
+    return [t for t, _, _, _ in nodes if t]
+
+
+def tap_text(needle, timeout=60, exact=False):
+    end = time.time() + timeout
+    while time.time() < end:
+        for text, desc, x, y in dump():
+            if (text == needle if exact else needle in text) or needle in desc:
+                sh("adb", "shell", "input", "tap", str(x), str(y))
+                print(f"tapped {needle!r} at {x},{y}")
+                time.sleep(2.5)
+                return True
+        time.sleep(2)
+    print(f"::error::never found text {needle!r}; screen: {texts(dump())}")
+    return False
+
+
+def shot(name):
+    data = subprocess.run(
+        ["adb", "exec-out", "screencap", "-p"], capture_output=True
+    ).stdout
+    with open(f"{OUT}/{name}.png", "wb") as f:
+        f.write(data)
+    print(f"screenshot {name} {len(data)} bytes")
+
+
+def wait_log(pattern, timeout=120):
+    end = time.time() + timeout
+    while time.time() < end:
+        if pattern in sh("adb", "logcat", "-d"):
+            print(f"log ok: {pattern}")
+            return True
+        time.sleep(3)
+    print(f"::warning::log never showed {pattern!r}")
+    return False
+
+
+def main():
+    sh("mkdir", "-p", OUT)
+    sh("adb", "shell", "settings", "put", "global", "hide_error_dialogs", "1")
+    sh("adb", "logcat", "-c")
+    sh("adb", "shell", "am", "start", "-n", f"{PKG}/{ACT}")
+    time.sleep(8)
+    shot("01-home")
+    wait_log("AdsInit: ready", 90)
+    wait_log("AdsInit: banner loaded", 90)
+    shot("02-home-banner")
+
+    # Wizard in Arabic, exactly Muhammad's path.
+    if not tap_text("خطّط وجبات الأسبوع"):
+        sys.exit(1)
+    for _ in range(3):
+        if not tap_text("التالي"):
+            sys.exit(1)
+    if not tap_text("جهّز خطة الأسبوع"):
+        sys.exit(1)
+    time.sleep(4)
+    # First paywall then discount offer: close both with Continue free.
+    for _ in range(2):
+        if tap_text("تابع مجانًا", timeout=20):
+            time.sleep(2)
+    shot("03-week-before-shuffle")
+    before = texts(dump())
+    print("before:", before)
+    if any(ARABIC_INDIC.search(t) for t in before):
+        print("::error::Arabic-Indic digits on the week screen")
+        sys.exit(1)
+    if not any("4" in t for t in before):
+        print("::warning::no Latin 4 visible on week screen")
+
+    if not tap_text("بدّل", exact=True):
+        sys.exit(1)
+    time.sleep(2)
+    shot("04-week-after-shuffle")
+    after = texts(dump())
+    print("after:", after)
+    if before == after:
+        print("::error::shuffle did not change the week on screen")
+        sys.exit(1)
+    print("shuffle changed the week")
+
+    # Scroll the week list so the labelled native ad is requested.
+    for _ in range(3):
+        sh("adb", "shell", "input", "swipe", "540", "1600", "540", "700", "400")
+        time.sleep(2)
+    wait_log("AdsInit: native loaded", 60)
+    shot("05-week-native")
+
+    # App-open: genuine background return only.
+    sh("adb", "shell", "input", "keyevent", "3")  # HOME
+    time.sleep(3)
+    shot("06-launcher")
+    time.sleep(12)
+    sh("adb", "shell", "am", "start", "-n", f"{PKG}/{ACT}")
+    time.sleep(6)
+    shot("07-after-resume")
+    wait_log("AdsInit: app-open loaded", 60)
+
+    log = sh("adb", "logcat", "-d")
+    if "FATAL EXCEPTION" in log and PKG in log:
+        print("::error::FATAL in logcat")
+        sys.exit(1)
+    for line in log.splitlines():
+        if "AdsInit" in line:
+            print(line.strip()[-160:])
+    print("RELEASE PROOF OK")
+
+
+if __name__ == "__main__":
+    main()

@@ -201,7 +201,7 @@ void main() {
     await tester.pumpAndSettle();
     await shot('07b-cook-last-step');
 
-    // The step that carries ١٫٥ has to be seen whole on a real screen. The
+    // The step that carries 1٫5 has to be seen whole on a real screen. The
     // week's plan is generated, so it cannot be relied on to hold that step on
     // any given day; the recipe library can. The walk goes home, opens the
     // recipes, searches for the dish by name, and walks its steps to the one
@@ -223,7 +223,7 @@ void main() {
 
     // The size the library states, taken from the formatter and the file the
     // walk itself loaded, not typed in: the sentence was written by hand as
-    // "١٠٣ وصفة" when the library went to 103, and stayed behind when the
+    // "103 وصفة" when the library went to 103, and stayed behind when the
     // formatter moved to the plural its last unit takes (ثلاث وصفات). A walk
     // bound this way cannot drift from the app it is walking, and the store
     // copy gate is what keeps the claimed number and the data file in step.
@@ -296,7 +296,7 @@ void main() {
       await tester.tap(bars.at(i));
       await tester.pumpAndSettle();
     }
-    expect(decimalFound, isTrue, reason: 'the kibbeh steps lost ١٫٥');
+    expect(decimalFound, isTrue, reason: 'the kibbeh steps lost 1٫5');
     await shot('07c-cook-decimal-step');
     final scroller = find.byType(SingleChildScrollView);
     if (scroller.evaluate().isNotEmpty) {

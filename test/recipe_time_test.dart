@@ -5,10 +5,10 @@ import 'package:mealplangrocerylist/data/repository.dart';
 import 'package:mealplangrocerylist/data/storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// The prep and cook chips used to read "التحضير ١٥ د" and "الطهي ٤٠ د": a bare
+/// The prep and cook chips used to read "التحضير 15 د" and "الطهي 40 د": a bare
 /// د stands for a letter, not a word, and it never agrees with the number in
 /// front of it. The chips now carry the noun through the plural helper, so
-/// every number arrives with its own form: دقيقتان, ٤ دقائق, ٤٠ دقيقة.
+/// every number arrives with its own form: دقيقتان, 4 دقائق, 40 دقيقة.
 ///
 /// What this test cannot see: it reads the widget tree, not the ink. A chip
 /// whose label is right but whose glyphs are clipped or reordered still passes.

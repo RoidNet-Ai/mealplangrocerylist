@@ -15,16 +15,16 @@ String arDigits(int value) => value
     .split('')
     .map(
       (d) => const {
-        '0': '٠',
-        '1': '١',
-        '2': '٢',
-        '3': '٣',
-        '4': '٤',
-        '5': '٥',
-        '6': '٦',
-        '7': '٧',
-        '8': '٨',
-        '9': '٩',
+        '0': '0',
+        '1': '1',
+        '2': '2',
+        '3': '3',
+        '4': '4',
+        '5': '5',
+        '6': '6',
+        '7': '7',
+        '8': '8',
+        '9': '9',
       }[d]!,
     )
     .join();
@@ -34,10 +34,10 @@ void main() {
   const s = S('ar');
 
   test('the picked label keeps digit order for non-palindromic counts', () {
-    expect(s.f('picked', ['0', '25']), 'تم تجهيز ٠ من أصل ٢٥');
-    expect(s.f('picked', ['0', '52']), 'تم تجهيز ٠ من أصل ٥٢');
-    expect(s.f('picked', ['3', '104']), 'تم تجهيز ٣ من أصل ١٠٤');
-    expect(s.digits('250'), '٢٥٠');
+    expect(s.f('picked', ['0', '25']), 'تم تجهيز 0 من أصل 25');
+    expect(s.f('picked', ['0', '52']), 'تم تجهيز 0 من أصل 52');
+    expect(s.f('picked', ['3', '104']), 'تم تجهيز 3 من أصل 104');
+    expect(s.digits('250'), '250');
   });
 
   test('the real list count reaches the label unchanged', () async {
@@ -59,7 +59,7 @@ void main() {
       }
       expect(
         s.f('picked', ['0', '$total']),
-        'تم تجهيز ٠ من أصل ${arDigits(total)}',
+        'تم تجهيز 0 من أصل ${arDigits(total)}',
         reason: 'seed $seed has $total grocery lines',
       );
     }
@@ -124,9 +124,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('تم تجهيز ٠ من أصل ٢٥'), findsOneWidget);
-    expect(find.text('تم تجهيز ٠ من أصل ٥٢'), findsOneWidget);
-    expect(find.text('تم تجهيز ٠ من أصل ١٠٤'), findsOneWidget);
+    expect(find.text('تم تجهيز 0 من أصل 25'), findsOneWidget);
+    expect(find.text('تم تجهيز 0 من أصل 52'), findsOneWidget);
+    expect(find.text('تم تجهيز 0 من أصل 104'), findsOneWidget);
     if (capture) {
       await tester.runAsync(() async {
         final image =

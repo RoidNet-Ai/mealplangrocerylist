@@ -63,7 +63,7 @@ void main() {
     expect(en, isNot(contains('%')));
 
     final ar = S('ar').weekSummaryLine(5, 3, 1);
-    expect(ar, contains('٤'));
+    expect(ar, contains('4'));
     expect(ar, contains('ليلة واحدة'));
     expect(ar, isNot(contains('%')));
   });

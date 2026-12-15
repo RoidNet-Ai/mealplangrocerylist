@@ -90,7 +90,7 @@ void main() {
     await snap("meal-timeline-home-ar");
     expect(find.text("عشاء هذا الأسبوع"), findsOneWidget);
     expect(find.text('اليوم'), findsOneWidget);
-    expect(find.text('٤ وجبات لـ ٤ أشخاص'), findsOneWidget);
+    expect(find.text('4 وجبات لـ 4 أشخاص'), findsOneWidget);
     await tester.tap(find.text('افتح آخر خطة'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('قائمة التسوق'));
@@ -193,7 +193,7 @@ void main() {
     await tester.pumpAndSettle();
     final dish = plan.cookingSlots.first.recipe.name('ar');
     expect(find.textContaining(dish), findsOneWidget);
-    expect(find.text('تبقى آخر ١٠ أسابيع على هذا الجهاز.'), findsOneWidget);
+    expect(find.text('تبقى آخر 10 أسابيع على هذا الجهاز.'), findsOneWidget);
     expect(
       find.byIcon(Icons.delete_outline),
       findsNothing,
@@ -257,9 +257,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.text(
-        'الخطوة ١ من ${recipe.steps('ar').length.toString()}'.replaceAllMapped(
+        'الخطوة 1 من ${recipe.steps('ar').length.toString()}'.replaceAllMapped(
           RegExp(r'[0-9]'),
-          (m) => '٠١٢٣٤٥٦٧٨٩'[int.parse(m[0]!)],
+          (m) => '0123456789'[int.parse(m[0]!)],
         ),
       ),
       findsOneWidget,

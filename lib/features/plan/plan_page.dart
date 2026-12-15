@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
+import '../../core/ads/banner_ad_bar.dart';
+import '../../core/ads/full_screen_ads.dart';
+import '../../core/ads/native_ad_card.dart';
 import '../../core/strings.dart';
 import '../../core/theme.dart';
 import '../../data/models.dart';
@@ -9,18 +12,41 @@ import '../recipes/recipe_page.dart';
 import 'grocery_page.dart';
 import 'wizard_page.dart';
 
-class PlanPage extends StatelessWidget {
+class PlanPage extends StatefulWidget {
   const PlanPage({super.key, required this.plan});
 
   final Plan plan;
 
   @override
+  State<PlanPage> createState() => _PlanPageState();
+}
+
+class _PlanPageState extends State<PlanPage> {
+  // The plan this page is showing. It starts as the one it was opened with
+  // (which may be an older saved plan) and follows every edit made here.
+  // The old stateless page only accepted app.plan when its createdAt matched
+  // the opening plan, so Shuffle built a brand-new plan with a new createdAt
+  // and the page silently kept showing the old week: the button looked dead.
+  late Plan _plan;
+  int _shuffles = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _plan = widget.plan;
+  }
+
+  Future<void> _apply(Plan next) async {
+    setState(() => _plan = next);
+    await AppScope.of(context).setPlan(next);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final s = app.s;
-    final plan = app.plan?.createdAt == this.plan.createdAt
-        ? app.plan!
-        : this.plan;
+    // Edits made elsewhere to this same plan (same createdAt) still show.
+    final plan = app.plan?.createdAt == _plan.createdAt ? app.plan! : _plan;
 
     Future<void> swap(MealSlot slot) async {
       final options = app.planner.alternatives(plan, app.allowedRecipeIds);
@@ -74,14 +100,14 @@ class PlanPage extends StatelessWidget {
         ),
       );
       if (picked == null) return;
-      await app.setPlan(plan.withRecipeAt(slot.dinnerIndex, picked));
+      await _apply(plan.withRecipeAt(slot.dinnerIndex, picked));
     }
 
     Future<void> skip(MealSlot slot) =>
-        app.setPlan(plan.skipPot(slot.dinnerIndex));
+        _apply(plan.skipPot(slot.dinnerIndex));
 
     Future<void> restore(MealSlot slot) =>
-        app.setPlan(plan.restorePot(slot.dinnerIndex));
+        _apply(plan.restorePot(slot.dinnerIndex));
 
     final rows = <Widget>[];
     MealSlot? cook;
@@ -152,9 +178,12 @@ class PlanPage extends StatelessWidget {
                     ),
                   const SizedBox(height: 12),
                   ...rows,
+                  NativeAdCard(label: s.t('ad_label')),
                 ],
               ),
             ),
+            // Banner above the bottom buttons, never under or over them.
+            const BannerAdBar(),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
               child: Column(
@@ -175,15 +204,49 @@ class PlanPage extends StatelessWidget {
                         child: OutlinedButton.icon(
                           icon: const Icon(Icons.shuffle),
                           onPressed: () async {
-                            final next = app.planner.buildPlan(
-                              people: plan.people,
-                              dinners: plan.dinners,
-                              packId: plan.packId,
-                              diet: plan.diet,
-                              allowLeftovers: plan.allowLeftovers,
-                              allowedIds: app.allowedRecipeIds,
+                            final currentIds = plan.cookingSlots
+                                .map((slot) => slot.recipe.id)
+                                .join(',');
+                            Plan? next;
+                            // Keep drawing until the week actually changes;
+                            // one random seed can rebuild the same dinners.
+                            for (var attempt = 0; attempt < 12; attempt++) {
+                              final candidate = app.planner.buildPlan(
+                                people: plan.people,
+                                dinners: plan.dinners,
+                                packId: plan.packId,
+                                diet: plan.diet,
+                                allowLeftovers: plan.allowLeftovers,
+                                allowedIds: app.allowedRecipeIds,
+                              );
+                              final ids = candidate.cookingSlots
+                                  .map((slot) => slot.recipe.id)
+                                  .join(',');
+                              if (ids != currentIds) {
+                                next = candidate;
+                                break;
+                              }
+                            }
+                            if (!context.mounted) return;
+                            final messenger = ScaffoldMessenger.of(context);
+                            if (next == null) {
+                              messenger.showSnackBar(
+                                SnackBar(
+                                  content: Text(s.t('shuffle_same')),
+                                ),
+                              );
+                              return;
+                            }
+                            await _apply(next);
+                            _shuffles++;
+                            messenger.showSnackBar(
+                              SnackBar(content: Text(s.t('shuffled'))),
                             );
-                            await app.setPlan(next);
+                            // A natural break, but only every third shuffle
+                            // and still under the global frequency cap.
+                            if (_shuffles % 3 == 0) {
+                              await FullScreenAds.maybeShowInterstitial();
+                            }
                           },
                           label: Text(s.t('shuffle')),
                         ),
@@ -277,7 +340,7 @@ class _PotCard extends StatelessWidget {
                     Row(
                       children: [
                         // Both lines are text that grows with the language, so
-                        // neither may claim the whole row: "يكفي ٣ أشخاص" is
+                        // neither may claim the whole row: "يكفي 3 أشخاص" is
                         // wider than "Serves 3" and overflowed at 320 wide.
                         Flexible(
                           child: Text(

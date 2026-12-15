@@ -231,7 +231,7 @@ String _label(int seconds, bool arabic) {
   // The digits are converted here, not by the caller: a duration label that
   // leaves this function with Latin numerals is a bug waiting for the first
   // screen that forgets to wrap it. The noun agrees with the number, so two
-  // minutes is دقيقتان and four is ٤ دقائق, not ٤ دقيقة.
+  // minutes is دقيقتان and four is 4 دقائق, not 4 دقيقة.
   if (seconds % 3600 == 0) {
     final h = seconds ~/ 3600;
     if (!arabic) return '$h h';

@@ -6,18 +6,18 @@ import 'package:mealplangrocerylist/data/storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// A line whose first strong character is a digit resolves its paragraph left
-/// to right, so ١ من ١٤ renders as fourteen of one. Every Arabic line that
+/// to right, so 1 من 14 renders as fourteen of one. Every Arabic line that
 /// begins with a numeral has to carry its direction explicitly.
 void main() {
-  final startsWithDigit = RegExp(r'^[\u0660-\u0669]');
-  // A single number and its unit (٥٠٠ غ) has nothing to swap with, so it is
+  final startsWithDigit = RegExp(r'^[0-9]');
+  // A single number and its unit (500 غ) has nothing to swap with, so it is
   // not this defect. Two numbers in one line are, because their order is what
   // the reader gets wrong.
-  // A decimal or thousands separator joins one number, it does not separate two. ١٫١ كغ is a
+  // A decimal or thousands separator joins one number, it does not separate two. 1٫1 كغ is a
   // single quantity, and counting ٫ as a separator made this gate fail on it, which is a false
   // positive: there is no order for the reader to get wrong in a single decimal.
   final hasTwoNumbers = RegExp(
-    r'[\u0660-\u0669]+\s*[^\u0660-\u0669\s\u066B\u066C][^\u0660-\u0669]*[\u0660-\u0669]+',
+    r'[0-9]+\s*[^0-9\s.,][^0-9]*[0-9]+',
   );
 
   testWidgets(

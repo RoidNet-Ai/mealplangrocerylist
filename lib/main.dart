@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'core/ads/ads_init.dart';
+import 'core/ads/full_screen_ads.dart';
 import 'data/repository.dart';
 import 'data/storage.dart';
 import 'upgrade/pro_store.dart';
@@ -26,6 +27,8 @@ Future<void> main() async {
   // start() does not throw: a build that cannot initialise ads runs with them
   // off instead of taking the app down.
   unawaited(AdsInit.start());
+  // App-open only on a genuine return from the background, never cold.
+  AppOpenAdsObserver.instance.start();
   // The store is read beside the first frame: a slow or missing store never
   // holds the app back, and the free recipes keep working without one.
   unawaited(ProStore.instance.start());

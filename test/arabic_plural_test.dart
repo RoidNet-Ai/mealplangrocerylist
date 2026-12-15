@@ -20,31 +20,31 @@ void main() {
     );
     expect(minutes(1), 'دقيقة واحدة');
     expect(minutes(2), 'دقيقتان');
-    expect(minutes(3), '٣ دقائق');
-    expect(minutes(10), '١٠ دقائق');
-    expect(minutes(11), '١١ دقيقة');
-    expect(minutes(99), '٩٩ دقيقة');
-    expect(minutes(100), '١٠٠ دقيقة');
-    expect(minutes(0), '٠ دقيقة');
+    expect(minutes(3), '3 دقائق');
+    expect(minutes(10), '10 دقائق');
+    expect(minutes(11), '11 دقيقة');
+    expect(minutes(99), '99 دقيقة');
+    expect(minutes(100), '100 دقيقة');
+    expect(minutes(0), '0 دقيقة');
     // Only the number one is one. A remainder of one after a hundred is not,
     // and neither is a remainder of two: 101 takes the singular that follows
     // eleven and up, and 102 is not a dual.
-    expect(minutes(101), '١٠١ دقيقة');
-    expect(minutes(102), '١٠٢ دقيقة');
-    expect(minutes(103), '١٠٣ دقائق');
-    expect(minutes(111), '١١١ دقيقة');
+    expect(minutes(101), '101 دقيقة');
+    expect(minutes(102), '102 دقيقة');
+    expect(minutes(103), '103 دقائق');
+    expect(minutes(111), '111 دقيقة');
   });
 
   test('a lone one is a word, not a bare stroke', () {
     expect(s.minutes(1), 'دقيقة واحدة');
-    expect(s.minutes(1).contains('١'), isFalse);
+    expect(s.minutes(1).contains('1'), isFalse);
   });
 
   test('a timer label agrees with its number', () {
     String label(String step) => stepDurations(step, arabic: true).first.label;
-    expect(label('اتركه ٤ دقائق'), '٤ دقائق');
-    expect(label('اتركه ٢٠ دقيقة'), '٢٠ دقيقة');
-    expect(label('اتركه ١ دقيقة'), 'دقيقة واحدة');
+    expect(label('اتركه 4 دقائق'), '4 دقائق');
+    expect(label('اتركه 20 دقيقة'), '20 دقيقة');
+    expect(label('اتركه 1 دقيقة'), 'دقيقة واحدة');
   });
 
   test('a pinch count agrees too', () {
@@ -54,11 +54,11 @@ void main() {
     );
     expect(
       arCount(3, one: 'رشّة واحدة', two: 'رشّتان', few: 'رشّات', many: 'رشّة'),
-      '٣ رشّات',
+      '3 رشّات',
     );
     expect(
       arCount(12, one: 'رشّة واحدة', two: 'رشّتان', few: 'رشّات', many: 'رشّة'),
-      '١٢ رشّة',
+      '12 رشّة',
     );
   });
 }

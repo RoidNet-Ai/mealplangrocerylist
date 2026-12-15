@@ -14,12 +14,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 ///
 /// The mistake this exists for: a string builder took an int and interpolated
 /// it straight into an Arabic sentence, so "الخطوة 4 من 4" and "يكفي 3 أشخاص"
-/// sat beside "٤ دقائق" on the same screen. Nothing in a unit test sees that,
+/// sat beside "4 دقائق" on the same screen. Nothing in a unit test sees that,
 /// because each piece is right on its own; only the rendered screen shows the
 /// two numeral systems side by side. So this walks the screens the app really
 /// shows, in Arabic, and fails on any Latin digit it finds.
 void main() {
-  testWidgets('the Arabic screens write every figure in Arabic-Indic digits', (
+  testWidgets('the Arabic screens write every figure in Latin digits', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1080, 2160);
@@ -56,7 +56,7 @@ void main() {
         if (ro is! RenderParagraph) continue;
         count++;
         final text = ro.text.toPlainText();
-        if (RegExp('[0-9]').hasMatch(text)) found.add(text);
+        if (RegExp('[\u0660-\u0669\u06F0-\u06F9]').hasMatch(text)) found.add(text);
       }
       seen[where] = count;
       if (found.isNotEmpty) bad[where] = found;
@@ -92,7 +92,7 @@ void main() {
       bad,
       isEmpty,
       reason:
-          'Arabic screens showing Latin digits: $bad. Pass the number through '
+          'Arabic screens showing Arabic-Indic digits: $bad. Latin digits only; pass the number through '
           'S.digits (or arDigits) instead of interpolating the int.',
     );
   });

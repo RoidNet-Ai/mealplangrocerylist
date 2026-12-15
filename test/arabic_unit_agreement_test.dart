@@ -5,17 +5,17 @@ import 'package:mealplangrocerylist/data/planner.dart';
 ///
 /// The mistake this exists for: the Arabic branch of the quantity formatter
 /// glued the numeral to one fixed noun, so a recipe for twelve servings read
-/// "٣ حبة" and "٩ فص" while the English branch beside it said "3 pieces" and
+/// "3 حبة" and "9 فص" while the English branch beside it said "3 pieces" and
 /// "9 cloves". Every digit was right and the sentence was still wrong, which is
 /// why the check reads the phrase rather than the figure.
 void main() {
   const cases = <String, List<String>>{
     // one, two, three, eleven
-    'piece': ['حبة واحدة', 'حبتان', '٣ حبات', '١١ حبة'],
-    'clove': ['فص واحد', 'فصان', '٣ فصوص', '١١ فصًا'],
-    'bunch': ['حزمة واحدة', 'حزمتان', '٣ حزمات', '١١ حزمة'],
-    'can': ['علبة واحدة', 'علبتان', '٣ علب', '١١ علبة'],
-    'slice': ['شريحة واحدة', 'شريحتان', '٣ شرائح', '١١ شريحة'],
+    'piece': ['حبة واحدة', 'حبتان', '3 حبات', '11 حبة'],
+    'clove': ['فص واحد', 'فصان', '3 فصوص', '11 فصًا'],
+    'bunch': ['حزمة واحدة', 'حزمتان', '3 حزمات', '11 حزمة'],
+    'can': ['علبة واحدة', 'علبتان', '3 علب', '11 علبة'],
+    'slice': ['شريحة واحدة', 'شريحتان', '3 شرائح', '11 شريحة'],
   };
 
   for (final entry in cases.entries) {
@@ -38,7 +38,7 @@ void main() {
     // This decides the unit and the separator; the digits themselves are the
     // screen's job (S.digits), and the Arabic digits sweep is what holds that
     // end up. So the figure here stays Latin and only the unit is checked.
-    expect(Planner.formatQty(1500, 'g', arabic: true), '1٫5 كغ');
+    expect(Planner.formatQty(1500, 'g', arabic: true), '1.5 كغ');
     expect(Planner.formatQty(60, 'g', arabic: true), '60 غ');
     expect(Planner.formatQty(300, 'ml', arabic: true), '300 مل');
   });

@@ -13,18 +13,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// A number written in Arabic-Indic digits has to reach the screen in order,
 /// not merely in the right alphabet.
 ///
-/// The mistake this exists for: the Arabic store frame was read as ٣٠١ وصفات
-/// under a chip on a library of ١٠٣ recipes. The frame was right and the read
+/// The mistake this exists for: the Arabic store frame was read as 301 وصفات
+/// under a chip on a library of 103 recipes. The frame was right and the read
 /// was wrong: a figure run inside an Arabic line is laid out left to right
-/// while the words around it run right to left, so ١٠٣ sits at the right end of
-/// the line and reads ١ then ٠ then ٣ from the left. No string test can see
+/// while the words around it run right to left, so 103 sits at the right end of
+/// the line and reads 1 then 0 then 3 from the left. No string test can see
 /// that, because the sentence was always correct; only the laid-out line shows
 /// which way the figures go. So this measures the laid-out line: the drawn
 /// order of the digits, read off their boxes, has to match the order they are
 /// written in, and the count on the recipes screen has to be the number of
 /// recipes the app actually holds.
 void main() {
-  final isDigit = RegExp(r'[\u0660-\u0669]');
+  final isDigit = RegExp(r'[0-9]');
   // A mark between two digits is still one number: it is exactly how a figure
   // run gets pulled apart and drawn backwards, so the run has to be measured
   // across it rather than split at it.
@@ -145,7 +145,7 @@ void main() {
         final ro = e.renderObject;
         if (ro is! RenderParagraph) continue;
         final text = ro.text.toPlainText();
-        runs += RegExp('[\u0660-\u0669][\u0660-\u0669\u200E\u200F\u061C]+')
+        runs += RegExp('[0-9][0-9\u200E\u200F\u061C]+')
             .allMatches(text)
             .where((m) => isDigit.allMatches(m[0]!).length > 1)
             .length;

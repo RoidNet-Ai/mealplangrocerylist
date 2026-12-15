@@ -64,7 +64,7 @@ void main() {
   });
 
   test('a temperature in the English line is the same number in the Arabic line', () {
-    const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
+    const arabicDigits = '0123456789';
     final mismatched = <String>[];
     var checked = 0;
     for (final r in repo.recipes) {

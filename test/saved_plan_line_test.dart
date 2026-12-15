@@ -15,9 +15,9 @@ void main() {
   test('the basket line agrees with its number', () {
     expect(s.basketLine(1), 'صنف واحد للتسوق');
     expect(s.basketLine(2), 'صنفان للتسوق');
-    expect(s.basketLine(3), '٣ أصناف للتسوق');
-    expect(s.basketLine(11), '١١ صنفًا للتسوق');
-    expect(s.basketLine(26), '٢٦ صنفًا للتسوق');
+    expect(s.basketLine(3), '3 أصناف للتسوق');
+    expect(s.basketLine(11), '11 صنفًا للتسوق');
+    expect(s.basketLine(26), '26 صنفًا للتسوق');
   });
 
   testWidgets('a saved plan card shows the size of its basket', (tester) async {

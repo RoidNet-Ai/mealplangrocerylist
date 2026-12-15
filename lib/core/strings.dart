@@ -67,6 +67,10 @@ class S {
     'leftover_night': 'Leftovers',
     'serves': 'Serves %1 people',
     'shuffle': 'Shuffle',
+    'shuffled': 'New dinners picked for your week.',
+    'shuffle_same': 'No other combination fits this plan yet.',
+    'ad_label': 'Ad',
+    'rewarded_entry': 'Watch a video to open a locked recipe',
     'swap_recipe': 'Swap recipe',
     'skip_night': 'No cooking this night',
     'restore_night': 'Cook it after all',
@@ -184,7 +188,7 @@ class S {
     'pantry': 'مؤونة المطبخ',
     'saved_plans': 'خطط محفوظة',
     'no_saved': 'لم تحفظ أي خطة بعد. ستظهر خطتك هنا بعد إعدادها.',
-    'saved_footer': 'تبقى آخر ١٠ أسابيع على هذا الجهاز.',
+    'saved_footer': 'تبقى آخر 10 أسابيع على هذا الجهاز.',
     'plan_options': 'خيارات الخطة',
     'delete_plan_ask': 'ستُحذف هذه الخطة وعلاماتها.',
     'settings': 'الإعدادات',
@@ -232,6 +236,10 @@ class S {
     'leftover_night': 'بواقي',
     'serves': 'يكفي %1 أشخاص',
     'shuffle': 'بدّل',
+    'shuffled': 'اخترنا وجبات جديدة لأسبوعك.',
+    'shuffle_same': 'لا توجد تركيبة أخرى مناسبة لهذه الخطة بعد.',
+    'ad_label': 'إعلان',
+    'rewarded_entry': 'شاهد فيديو لفتح وصفة مقفلة',
     'swap_recipe': 'استبدال الوصفة',
     'skip_night': 'لا طبخ هذه الليلة',
     'restore_night': 'أعدها إلى الخطة',
@@ -338,15 +346,18 @@ class S {
     'more': 'أكثر',
   };
 
-  String digits(Object value) => rtl
-      ? value.toString().replaceAllMapped(
-          RegExp(r'[0-9]'),
-          (m) => '٠١٢٣٤٥٦٧٨٩'[int.parse(m[0]!)],
-        )
-      : value.toString();
+  /// Latin digits (0-9) in every language, Arabic included (Muhammad's
+  /// rule, 2026-12-15). Any Arabic-Indic digit arriving inside content is
+  /// converted, so no screen can show the two systems side by side.
+  String digits(Object value) => value.toString().split('').map((c) {
+    final unit = c.codeUnitAt(0);
+    return (unit >= 0x660 && unit <= 0x669)
+        ? '${unit - 0x660}'
+        : (unit >= 0x6F0 && unit <= 0x6F9 ? '${unit - 0x6F0}' : c);
+  }).join();
 
   /// Minutes as a phrase, with the noun agreeing with the number: دقيقة واحدة,
-  /// دقيقتان, ٤ دقائق, ١١ دقيقة.
+  /// دقيقتان, 4 دقائق, 11 دقيقة.
   String minutes(int n) => rtl
       ? arCount(
           n,
