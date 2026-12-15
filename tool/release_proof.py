@@ -92,6 +92,16 @@ def main():
     wait_log("AdsInit: ready", 90)
     wait_log("AdsInit: banner loaded", 90)
     shot("02-home-banner")
+    # A full-screen test ad may be up; dismiss it without tapping the ad.
+    if any("Test Ad" in x for x in texts(dump())):
+        sh("adb", "shell", "input", "keyevent", "4")
+        time.sleep(3)
+        shot("02b-after-ad-dismiss")
+    # Default language is English; switch to Arabic like Muhammad's device.
+    if not any("خطّط" in x for x in texts(dump())):
+        tap_text("Change language", timeout=15)
+        time.sleep(2)
+        shot("02c-home-arabic")
 
     # Wizard in Arabic, exactly Muhammad's path.
     if not tap_text("خطّط وجبات الأسبوع"):

@@ -219,10 +219,12 @@ class AppOpenAdsObserver with WidgetsBindingObserver {
 
   DateTime? _backgroundedAt;
   bool _started = false;
+  DateTime? _launchedAt;
 
   void start() {
     if (_started) return;
     _started = true;
+    _launchedAt = DateTime.now();
     WidgetsBinding.instance.addObserver(this);
     AdsInit.whenReady().then((_) => FullScreenAds.preloadAppOpen());
   }
@@ -232,6 +234,14 @@ class AppOpenAdsObserver with WidgetsBindingObserver {
     switch (state) {
       case AppLifecycleState.paused:
       case AppLifecycleState.hidden:
+        // The first minute belongs to launch/onboarding: consent forms and
+        // system dialogs pause the app there, and returning from one of
+        // those is not a genuine return from the background.
+        if (_launchedAt != null &&
+            DateTime.now().difference(_launchedAt!) <
+                const Duration(seconds: 60)) {
+          return;
+        }
         _backgroundedAt ??= DateTime.now();
       case AppLifecycleState.resumed:
         final since = _backgroundedAt;
