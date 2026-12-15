@@ -22,6 +22,14 @@ jobs:
           flutter-version: 3.50.3
           cache: true
       - run: flutter pub get
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties', 'pubspec.lock') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
       - name: Materialise the release keystore
         env:
           KEYSTORE: ${{ secrets.KEYSTORE_BASE64 }}
@@ -48,17 +56,20 @@ jobs:
           APK=build/app/outputs/flutter-apk/app-release.apk
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort | tail -1)
           echo "aapt2: $AAPT"
-          "$AAPT" dump badging "$APK" | grep -E "package:|application-label:|application: label|icon" || true
-          unzip -l "$APK" | grep -E "ic_launcher" || { echo "::error::no launcher icon resources in APK"; exit 1; }
-          mkdir -p build/proof/icon && cd build/proof/icon && unzip -o -q "../../../$APK" "res/*ic_launcher*" || true
-          find . -type f -exec ls -la {} \;
+          "$AAPT" dump badging "$APK" | tee build/proof/badging.txt | grep -E "package:|application-label:|application: label|icon"
+          grep -q "application: label=" build/proof/badging.txt || { echo "::error::no application icon in badging"; exit 1; }
+          # Resource shrinking renames res files (res/BW.xml), so the icon is
+          # proven through the resource table, not file names.
+          "$AAPT" dump resources "$APK" > build/proof/resources.txt
+          grep -E "ic_launcher" build/proof/resources.txt | head -20
+          grep -q "ic_launcher" build/proof/resources.txt || { echo "::error::no ic_launcher in resource table"; exit 1; }
+          mkdir -p build/proof/icon && cd build/proof/icon && unzip -o -q "../../../$APK" "res/*" || true
           python3 - <<'PY'
           import glob, os, sys
-          pngs = [p for p in glob.glob('res/**/*.png', recursive=True) if 'ic_launcher' in p]
-          print('icon pngs in APK:', [(p, os.path.getsize(p)) for p in pngs])
-          big = [p for p in pngs if os.path.getsize(p) > 3000]
-          if not big:
-              print('::error::no real launcher icon png inside the APK')
+          pngs = sorted(glob.glob('res/**/*.png', recursive=True), key=os.path.getsize, reverse=True)
+          print('largest pngs in APK:', [(p, os.path.getsize(p)) for p in pngs[:8]])
+          if not pngs or os.path.getsize(pngs[0]) < 3000:
+              print('::error::no real icon-sized png inside the APK')
               sys.exit(1)
           PY
       - name: Enable KVM
