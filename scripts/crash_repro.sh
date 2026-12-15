@@ -88,6 +88,12 @@ PYEOF
   if [ -z "${x:-}" ]; then echo "tap not found: first free recipe"; return 1; fi
   echo "tap first free recipe '$rest' at $x $y"; adb shell input tap "$x" "$y"; sleep 3
 }
+dismiss_anr() {
+  # Emulator Pixel Launcher ANR dialog can cover the app; tap Wait.
+  for i in 1 2 3; do
+    if has_text "isn't responding"; then tap_text "Wait" || true; sleep 3; else break; fi
+  done
+}
 dismiss_consent() {
   # Google UMP form may precede Home on a fresh install.
   if has_text "consent" || has_text "الموافقة"; then
@@ -101,7 +107,9 @@ shot 01_cold_launch_home
 grep -oE 'text="[^"]+"' "$OUT/ui.xml" 2>/dev/null | head -40 || true
 
 if [ -n "$PID" ]; then
+  dismiss_anr
   dismiss_consent
+  dismiss_anr
   shot 02_home
   # Wizard / onboarding.
   essential "Plan my week" "Plan my week" "خطّط وجبات الأسبوع" || true
