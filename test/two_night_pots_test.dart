@@ -22,8 +22,9 @@ void main() {
   test('a pot that covers two nights makes at least six portions', () {
     final twoNight = <String, int>{};
     for (final r in recipes.cast<Map<String, dynamic>>()) {
-      if (r['covers'] == 2)
+      if (r['covers'] == 2) {
         twoNight[r['id'] as String] = r['baseServings'] as int;
+      }
     }
     expect(
       twoNight,
