@@ -19,7 +19,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    SharedPreferences.setMockInitialValues({'lang': 'ar'});
+    SharedPreferences.setMockInitialValues({'lang': 'ar', 'paywall_after_onboarding': true});
     final storage = (await tester.runAsync(Storage.load))!;
     final repo = (await tester.runAsync(ContentRepository.load))!;
     final key = GlobalKey();
@@ -154,7 +154,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    SharedPreferences.setMockInitialValues({'lang': 'ar'});
+    SharedPreferences.setMockInitialValues({'lang': 'ar', 'paywall_after_onboarding': true});
     final storage = (await tester.runAsync(Storage.load))!;
     final repo = (await tester.runAsync(ContentRepository.load))!;
     final plan = Planner(repo).buildPlan(
@@ -222,7 +222,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    SharedPreferences.setMockInitialValues({'lang': 'ar'});
+    SharedPreferences.setMockInitialValues({'lang': 'ar', 'paywall_after_onboarding': true});
     final storage = (await tester.runAsync(Storage.load))!;
     final repo = (await tester.runAsync(ContentRepository.load))!;
     final recipe = repo.recipes.first;
