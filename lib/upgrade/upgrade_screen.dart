@@ -1,17 +1,21 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../core/ads/full_screen_ads.dart';
+import '../core/config/app_config.dart';
 import 'iap_config.dart';
+import 'pro_store.dart';
 
-/// Platform billing is intentionally unconfigured until a real store product
-/// exists. A later store adapter supplies verified listings and callbacks.
+/// The store behind the paywall. It answers only with prices the store
+/// itself formatted; the app never invents a price.
 abstract interface class StoreOffers {
-  Future<UpgradeOffer?> find(String productId);
+  Future<List<UpgradeOffer>> findAll();
 }
 
 class NoStoreOffers implements StoreOffers {
   const NoStoreOffers();
   @override
-  Future<UpgradeOffer?> find(String productId) async => null;
+  Future<List<UpgradeOffer>> findAll() async => const [];
 }
 
 class UpgradeOffer {
@@ -27,64 +31,68 @@ class UpgradeOffer {
   final Future<bool> Function() restore;
 }
 
-/// The purchase sheet, and the two ways it could ever be reached.
-///
-/// Nothing in this build is held back and no store product exists, so no
-/// prompt may be shown: onboarding no longer calls this at all, and
-/// [IapConfig.promptEnabled] stops both entry points even if something calls
-/// them. The sheet itself is kept for the day a real product and a real gated
-/// feature exist together.
+/// The paywall sheet and the ways it is reached: once after onboarding
+/// (after the first plan, never during the wizard, never to a
+/// subscriber), and whenever a locked item is tapped. A locked recipe
+/// can also be opened by one rewarded ad.
 class UpgradePrompt {
   UpgradePrompt(this.store);
   final StoreOffers store;
-  bool _onboardingAttempted = false;
   bool _checking = false;
 
   Future<void> finishOnboarding(
     BuildContext context, {
     required bool ar,
   }) async {
-    if (_onboardingAttempted) return;
-    _onboardingAttempted = true;
+    if (ProStore.instance.pro) return;
     await _show(context, ar: ar);
   }
 
-  // Wire to a user tap only when the corresponding paid feature is real.
-  Future<void> openLockedFeature(BuildContext context, {required bool ar}) =>
-      _show(context, ar: ar);
+  Future<void> openLockedFeature(
+    BuildContext context, {
+    required bool ar,
+    Future<void> Function()? onRewardedUnlock,
+  }) => _show(context, ar: ar, onRewardedUnlock: onRewardedUnlock);
 
-  Future<void> _show(BuildContext context, {required bool ar}) async {
-    // The one lock both entry points pass through. Off until a product exists.
-    if (!IapConfig.promptEnabled) return;
+  Future<void> _show(
+    BuildContext context, {
+    required bool ar,
+    Future<void> Function()? onRewardedUnlock,
+  }) async {
+    if (!IapConfig.promptEnabled || ProStore.instance.pro) return;
     if (_checking) return;
     _checking = true;
-    UpgradeOffer? offer;
+    var offers = const <UpgradeOffer>[];
     try {
-      offer = await store.find(IapConfig.lifetimeId);
+      offers = await store.findAll();
     } catch (_) {
-      return;
+      offers = const [];
     } finally {
       _checking = false;
     }
-    if (!context.mounted ||
-        offer == null ||
-        offer.productId != IapConfig.lifetimeId ||
-        offer.priceLabel.trim().isEmpty) {
-      return;
-    }
+    if (!context.mounted) return;
     if (ModalRoute.of(context)?.isCurrent != true) return;
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (context) => _UpgradeSheet(ar: ar, offer: offer!),
+      builder: (context) => _UpgradeSheet(
+        ar: ar,
+        offers: offers,
+        onRewardedUnlock: onRewardedUnlock,
+      ),
     );
   }
 }
 
 class _UpgradeSheet extends StatefulWidget {
-  const _UpgradeSheet({required this.ar, required this.offer});
+  const _UpgradeSheet({
+    required this.ar,
+    required this.offers,
+    this.onRewardedUnlock,
+  });
   final bool ar;
-  final UpgradeOffer offer;
+  final List<UpgradeOffer> offers;
+  final Future<void> Function()? onRewardedUnlock;
   @override
   State<_UpgradeSheet> createState() => _UpgradeSheetState();
 }
@@ -93,6 +101,16 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
   bool busy = false;
   bool failed = false;
   String t(String en, String ar) => widget.ar ? ar : en;
+
+  String _label(String productId) => switch (productId) {
+    IapConfig.weeklyId => t('Weekly', 'أسبوعي'),
+    IapConfig.monthlyId => t('Monthly', 'شهري'),
+    IapConfig.yearlyId => t('Yearly', 'سنوي'),
+    IapConfig.yearlyDiscountId => t('Yearly offer', 'عرض سنوي'),
+    IapConfig.lifetimeId => t('Lifetime', 'مدى الحياة'),
+    IapConfig.lifetimeDiscountId => t('Lifetime offer', 'عرض مدى الحياة'),
+    _ => productId,
+  };
 
   Future<void> action(Future<bool> Function() invoke) async {
     setState(() {
@@ -116,6 +134,24 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
     }
   }
 
+  Future<void> _rewarded() async {
+    setState(() {
+      busy = true;
+      failed = false;
+    });
+    final earned = await FullScreenAds.showRewarded();
+    if (!mounted) return;
+    if (earned && widget.onRewardedUnlock != null) {
+      await widget.onRewardedUnlock!();
+      if (mounted) Navigator.pop(context);
+    } else {
+      setState(() {
+        busy = false;
+        failed = true;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) => SafeArea(
     child: SingleChildScrollView(
@@ -130,22 +166,42 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
           ),
           const SizedBox(height: 8),
           Text(t(IapConfig.benefitEn, IapConfig.benefitAr)),
-          const SizedBox(height: 8),
-          Text(t('One payment. No subscription.', 'دفعة واحدة، بلا اشتراك.')),
           const SizedBox(height: 16),
-          FilledButton(
-            onPressed: busy ? null : () => action(widget.offer.purchase),
-            child: Text(
-              widget.offer.priceLabel.isEmpty
-                  ? t('Unlock', 'افتح المزايا')
-                  : '${t('Unlock', 'افتح المزايا')} '
-                        '${widget.offer.priceLabel}',
+          if (widget.offers.isEmpty)
+            Text(
+              t(
+                'Plans are unavailable right now. You can continue for free '
+                    'and try again later.',
+                'الخطط غير متاحة الآن. يمكنك المتابعة مجانًا والمحاولة لاحقًا.',
+              ),
             ),
-          ),
-          TextButton(
-            onPressed: busy ? null : () => action(widget.offer.restore),
-            child: Text(t('Restore purchases', 'استعادة المشتريات')),
-          ),
+          for (final offer in widget.offers) ...[
+            FilledButton(
+              onPressed: busy ? null : () => action(offer.purchase),
+              child: Text('${_label(offer.productId)} · ${offer.priceLabel}'),
+            ),
+            const SizedBox(height: 8),
+          ],
+          if (widget.onRewardedUnlock != null) ...[
+            OutlinedButton.icon(
+              icon: const Icon(Icons.ondemand_video_outlined),
+              onPressed: busy ? null : _rewarded,
+              label: Text(
+                t(
+                  'Watch an ad to open this recipe',
+                  'شاهد إعلانًا لفتح هذه الوصفة',
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
+          if (widget.offers.isNotEmpty)
+            TextButton(
+              onPressed: busy
+                  ? null
+                  : () => action(widget.offers.first.restore),
+              child: Text(t('Restore purchases', 'استعادة المشتريات')),
+            ),
           TextButton(
             onPressed: busy ? null : () => Navigator.pop(context),
             child: Text(t('Continue free', 'تابع مجانًا')),
@@ -157,6 +213,36 @@ class _UpgradeSheetState extends State<_UpgradeSheet> {
                 'لم تُفتح المزايا. يمكنك المحاولة مجددًا أو المتابعة مجانًا.',
               ),
             ),
+          const SizedBox(height: 8),
+          Wrap(
+            alignment: WrapAlignment.center,
+            children: [
+              TextButton(
+                onPressed: () => launchUrl(
+                  Uri.parse(AppConfig.privacyPolicyUrl),
+                  mode: LaunchMode.externalApplication,
+                ),
+                child: Text(t('Privacy Policy', 'سياسة الخصوصية')),
+              ),
+              TextButton(
+                onPressed: () => launchUrl(
+                  Uri.parse(AppConfig.termsOfUseUrl),
+                  mode: LaunchMode.externalApplication,
+                ),
+                child: Text(t('Terms of Use (EULA)', 'شروط الاستخدام (EULA)')),
+              ),
+            ],
+          ),
+          Text(
+            t(
+              'Subscriptions renew automatically until cancelled in your '
+                  'store account. Lifetime is a one-time payment.',
+              'تتجدد الاشتراكات تلقائيًا حتى الإلغاء من حساب المتجر. '
+                  'مدى الحياة دفعة واحدة.',
+            ),
+            style: Theme.of(context).textTheme.bodySmall,
+            textAlign: TextAlign.center,
+          ),
         ],
       ),
     ),

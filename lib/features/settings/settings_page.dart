@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../app.dart';
 import '../../core/config/app_config.dart';
 import '../../core/strings.dart';
+import '../../upgrade/pro_store.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -86,8 +87,41 @@ class SettingsPage extends StatelessWidget {
                   ListTile(
                     leading: const Icon(Icons.mail_outline),
                     title: Text(s.t('contact')),
+                    subtitle: const Text(AppConfig.supportPhone),
                     onTap: () =>
                         _open(context, 'mailto:${AppConfig.supportEmail}'),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.workspace_premium_outlined),
+                    title: Text(
+                      s.rtl ? 'خطط بلس' : 'Plus plans',
+                    ),
+                    onTap: () =>
+                        app.upgrade.openLockedFeature(context, ar: s.rtl),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.restore_outlined),
+                    title: Text(
+                      s.rtl ? 'استعادة المشتريات' : 'Restore purchases',
+                    ),
+                    onTap: () async {
+                      final ok = await ProStore.instance.restore();
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              ok
+                                  ? (s.rtl
+                                        ? 'تمت الاستعادة'
+                                        : 'Purchases restored')
+                                  : (s.rtl
+                                        ? 'لا مشتريات للاستعادة'
+                                        : 'No purchases to restore'),
+                            ),
+                          ),
+                        );
+                      }
+                    },
                   ),
                 ],
               ),

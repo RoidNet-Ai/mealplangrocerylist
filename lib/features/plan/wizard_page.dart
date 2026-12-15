@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
+import '../../core/ads/full_screen_ads.dart';
 import '../../core/count_pill.dart';
+import '../../upgrade/pro_store.dart';
 import 'plan_page.dart';
 
 /// Four questions, one per screen, then the week.
@@ -49,18 +51,26 @@ class _PlanWizardPageState extends State<PlanWizardPage> {
       packId: _pack == 'none' ? '' : _pack,
       diet: _diet,
       allowLeftovers: _leftovers,
+      allowedIds: app.allowedRecipeIds,
     );
     final first = !app.storage.completedIntro && app.plan == null;
     await app.setPlan(plan);
-    if (first) {
-      // No purchase prompt at the end of onboarding: nothing in this build is
-      // held back behind a payment, so there is nothing to offer here.
-      await app.storage.finishIntro();
-    }
+    if (first) await app.storage.finishIntro();
     if (!mounted) return;
     Navigator.of(
       context,
     ).pushReplacement(MaterialPageRoute(builder: (_) => PlanPage(plan: plan)));
+    // The paywall is offered once, after onboarding completes (never
+    // during the wizard, never to a subscriber). Later plan builds may
+    // show an interstitial at this natural break instead.
+    if (first && !app.storage.paywallOfferedAfterOnboarding) {
+      await app.storage.markPaywallOfferedAfterOnboarding();
+      if (mounted) {
+        await app.upgrade.finishOnboarding(context, ar: app.s.rtl);
+      }
+    } else if (!ProStore.instance.pro) {
+      await FullScreenAds.maybeShowInterstitial();
+    }
   }
 
   @override

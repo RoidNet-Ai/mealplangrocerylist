@@ -1,13 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// The RevenueCat public SDK key is a build input, never source:
 ///   --dart-define=RC_ANDROID_KEY=goog_xxx --dart-define=RC_IOS_KEY=appl_xxx
 ///
-/// A build with no key for its own platform keeps billing off. Nothing is
-/// locked and no paywall opens in that build, so a key that was never set
-/// cannot leave a buyer looking at a price the app cannot charge.
+/// The gate is fail-closed: paid content stays locked for non-subscribers
+/// even when billing is unreachable or no key is configured, while a
+/// subscriber's cached entitlement keeps their content open offline.
 abstract final class BillingConfig {
   static const String androidKey = String.fromEnvironment('RC_ANDROID_KEY');
   static const String iosKey = String.fromEnvironment('RC_IOS_KEY');
@@ -42,9 +43,11 @@ class ProStore extends ChangeNotifier {
   bool get busy => _busy;
   String? get error => _error;
 
-  /// True when a store is reachable and this user has not bought yet: the only
-  /// state in which holding content back is honest.
-  bool get gating => _configured && !_pro;
+  /// Paid content is held back whenever the user is not a known
+  /// subscriber. Billing failure never unlocks the paid tier.
+  bool get gating => !_pro;
+
+  static const _cachedProKey = 'cached_pro_entitlement';
 
   bool _isPro(CustomerInfo info) =>
       info.entitlements.active.containsKey(BillingConfig.entitlement);
@@ -52,6 +55,11 @@ class ProStore extends ChangeNotifier {
   void _setPro(bool pro) {
     if (_pro == pro) return;
     _pro = pro;
+    // Cache the entitlement so a subscriber is not locked out when
+    // RevenueCat cannot be reached on a later launch.
+    SharedPreferences.getInstance().then(
+      (prefs) => prefs.setBool(_cachedProKey, pro),
+    );
     notifyListeners();
   }
 
@@ -64,6 +72,12 @@ class ProStore extends ChangeNotifier {
   Future<void> start() async {
     if (_started) return;
     _started = true;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool(_cachedProKey) ?? false) _setPro(true);
+    } catch (_) {
+      // No cache readable: stay fail-closed until the store answers.
+    }
     final key = BillingConfig.apiKey;
     if (key.isEmpty) {
       debugPrint('billing: no SDK key for this platform, store is off');

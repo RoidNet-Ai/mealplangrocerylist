@@ -19,11 +19,28 @@ class AdConfig {
   static const String androidAppId = 'ca-app-pub-1953373847953177~5236286168';
   static const String iosAppId = 'ca-app-pub-1953373847953177~9690536496';
 
-  /// The Banner unit of each record. Only the Banner placement is used.
+  /// The five usual units of each record, live-verified in AdMob
+  /// (admob_provision state run 49544449519, 2026-12-15).
   static const String androidBannerUnitId =
       'ca-app-pub-1953373847953177/6980612672';
   static const String iosBannerUnitId =
       'ca-app-pub-1953373847953177/9415204323';
+  static const String androidInterstitialUnitId =
+      'ca-app-pub-1953373847953177/7255944841';
+  static const String iosInterstitialUnitId =
+      'ca-app-pub-1953373847953177/2276574196';
+  static const String androidRewardedUnitId =
+      'ca-app-pub-1953373847953177/4354449338';
+  static const String iosRewardedUnitId =
+      'ca-app-pub-1953373847953177/7225648548';
+  static const String androidNativeUnitId =
+      'ca-app-pub-1953373847953177/9802217139';
+  static const String iosNativeUnitId =
+      'ca-app-pub-1953373847953177/9468668502';
+  static const String androidAppOpenUnitId =
+      'ca-app-pub-1953373847953177/6215819205';
+  static const String iosAppOpenUnitId =
+      'ca-app-pub-1953373847953177/6984482107';
 
   /// Ads are non-personalised on iOS, always: no tracking permission is asked
   /// for and no advertising identifier is used, so the app needs no prompt and
@@ -36,6 +53,14 @@ class AdConfig {
 
   static String get bannerUnitId =>
       isIos ? iosBannerUnitId : androidBannerUnitId;
+  static String get interstitialUnitId =>
+      isIos ? iosInterstitialUnitId : androidInterstitialUnitId;
+  static String get rewardedUnitId =>
+      isIos ? iosRewardedUnitId : androidRewardedUnitId;
+  static String get nativeUnitId =>
+      isIos ? iosNativeUnitId : androidNativeUnitId;
+  static String get appOpenUnitId =>
+      isIos ? iosAppOpenUnitId : androidAppOpenUnitId;
 
   /// True only when every identifier this app uses is a real one.
   /// Capture builds run with ads off: a store screenshot may not carry an ad.
@@ -47,7 +72,15 @@ class AdConfig {
       isReal(androidAppId) &&
       isReal(iosAppId) &&
       isReal(androidBannerUnitId) &&
-      isReal(iosBannerUnitId);
+      isReal(iosBannerUnitId) &&
+      isReal(androidInterstitialUnitId) &&
+      isReal(iosInterstitialUnitId) &&
+      isReal(androidRewardedUnitId) &&
+      isReal(iosRewardedUnitId) &&
+      isReal(androidNativeUnitId) &&
+      isReal(iosNativeUnitId) &&
+      isReal(androidAppOpenUnitId) &&
+      isReal(iosAppOpenUnitId);
 
   static final RegExp _shape = RegExp(r'^ca-app-pub-\d{16}[~/]\d+$');
 

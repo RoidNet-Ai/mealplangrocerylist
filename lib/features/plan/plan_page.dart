@@ -23,7 +23,7 @@ class PlanPage extends StatelessWidget {
         : this.plan;
 
     Future<void> swap(MealSlot slot) async {
-      final options = app.planner.alternatives(plan);
+      final options = app.planner.alternatives(plan, app.allowedRecipeIds);
       final picked = await showModalBottomSheet<Recipe>(
         context: context,
         showDragHandle: true,
@@ -181,6 +181,7 @@ class PlanPage extends StatelessWidget {
                               packId: plan.packId,
                               diet: plan.diet,
                               allowLeftovers: plan.allowLeftovers,
+                              allowedIds: app.allowedRecipeIds,
                             );
                             await app.setPlan(next);
                           },

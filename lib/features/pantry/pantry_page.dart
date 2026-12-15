@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
+import '../../upgrade/gate.dart';
 import '../../upgrade/iap_config.dart';
 import '../../upgrade/pro_store.dart';
 
@@ -33,7 +34,7 @@ class PantryPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 for (final (index, pack) in repo.packs.indexed) ...[
-                  if (pro || index < IapConfig.freePacks)
+                  if (pro || index < Gate.freeCountFor(repo.packs.length))
                     Card(
                       child: Theme(
                         data: Theme.of(context)
@@ -110,24 +111,12 @@ class PantryPage extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 8),
-                if (!pro)
-                  Card(
-                    child: ListTile(
-                      leading: const Icon(Icons.lock_outline),
-                      title: Text(
-                        s.rtl ? IapConfig.titleAr : IapConfig.titleEn,
-                      ),
-                      subtitle: Text(
-                        s.rtl
-                            ? 'بطاقات البدائل مع بقية الوصفات وحزم المؤونة'
-                            : 'The substitution cards come with the rest of '
-                                  'the recipes and the pantry packs',
-                      ),
-                      onTap: openPaid,
-                    ),
-                  )
-                else
-                  for (final sub in repo.substitutions)
+                for (final (index, sub) in repo.substitutions.indexed)
+                  if (pro ||
+                      index <
+                          Gate.freeSubstitutionCount(
+                            repo.substitutions.length,
+                          ))
                     Card(
                       margin: const EdgeInsets.only(bottom: 10),
                       child: Padding(
@@ -148,6 +137,22 @@ class PantryPage extends StatelessWidget {
                         ),
                       ),
                     ),
+                if (!pro)
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.lock_outline),
+                      title: Text(
+                        s.rtl ? IapConfig.titleAr : IapConfig.titleEn,
+                      ),
+                      subtitle: Text(
+                        s.rtl
+                            ? 'بقية بطاقات البدائل مع بقية الوصفات وحزم المؤونة'
+                            : 'The rest of the substitution cards, recipes '
+                                  'and pantry packs',
+                      ),
+                      onTap: openPaid,
+                    ),
+                  ),
               ],
             );
           },

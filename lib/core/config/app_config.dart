@@ -10,9 +10,9 @@ class AppConfig {
       packageName.replaceFirst('com.roidnet.', '');
 
   static String get privacyPolicyUrl =>
-      'https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html?utm_source=$packageSuffix';
+      'https://roidnet.com/links/app-privacy.html';
   static String get termsOfUseUrl =>
-      'https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html?utm_source=$packageSuffix';
+      'https://roidnet.com/links/app-terms.html';
   static String get ourAppsUrl =>
       'https://roidnet.com/links/apps.html?utm_source=$packageSuffix';
   static String get whatsappChannelUrl =>
@@ -20,5 +20,7 @@ class AppConfig {
 
   static const String roidnetUrl = 'https://roidnet.com/';
   static const String supportEmail = 'info@roidnet.com';
+  static const String supportPhone = '+905510185488';
+  static const String appStoreId = '6847136706';
   static const String developerName = 'RoidNet';
 }

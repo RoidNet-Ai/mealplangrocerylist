@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
 import '../../data/models.dart';
+import '../../upgrade/gate.dart';
 import '../../upgrade/iap_config.dart';
 import '../../upgrade/pro_store.dart';
 import 'recipe_page.dart';
@@ -106,10 +107,18 @@ class _RecipesPageState extends State<RecipesPage> {
                 animation: ProStore.instance,
                 builder: (context, _) {
                   final pro = ProStore.instance.pro;
-                  final recipes = pro
-                      ? all
-                      : all.take(IapConfig.freeRecipes).toList(growable: false);
-                  final locked = all.length - recipes.length;
+                  // The free set comes from the whole library (35% per
+                  // cuisine), never from this filtered result, so search
+                  // cannot pull a locked recipe into the free window.
+                  final allowed = Gate.allowedRecipeIds(
+                    app.repo.recipes,
+                    pro: pro,
+                    rewardedIds: app.storage.rewardedUnlocked,
+                  );
+                  final recipes = all;
+                  final locked = all
+                      .where((r) => !allowed.contains(r.id))
+                      .length;
                   if (all.isEmpty) {
                     return Center(
                       child: Padding(
@@ -150,6 +159,7 @@ class _RecipesPageState extends State<RecipesPage> {
                         );
                       }
                       final recipe = recipes[index];
+                      final isLocked = !allowed.contains(recipe.id);
                       return Card(
                         child: ListTile(
                           shape: RoundedRectangleBorder(
@@ -167,18 +177,28 @@ class _RecipesPageState extends State<RecipesPage> {
                                 : TextDirection.ltr,
                           ),
                           trailing: Icon(
-                            app.favourites.contains(recipe.id)
+                            isLocked
+                                ? Icons.lock_outline
+                                : app.favourites.contains(recipe.id)
                                 ? Icons.favorite
                                 : Icons.chevron_right,
                             color: app.favourites.contains(recipe.id)
                                 ? Theme.of(context).colorScheme.primary
                                 : null,
                           ),
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => RecipePage(recipe: recipe),
-                            ),
-                          ),
+                          onTap: isLocked
+                              ? () => app.upgrade.openLockedFeature(
+                                  context,
+                                  ar: s.rtl,
+                                  onRewardedUnlock: () =>
+                                      app.unlockWithReward(recipe.id),
+                                )
+                              : () => Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        RecipePage(recipe: recipe),
+                                  ),
+                                ),
                         ),
                       );
                     },

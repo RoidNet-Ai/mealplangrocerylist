@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""Apply decided US-base prices to Play for mealplangrocerylist.
+weekly $1.99, monthly $3.99, yearly $19.99, yearly-discount $14.99,
+lifetime $34.99, lifetime-discount $24.99.
+Other Play regions scaled by USD ratio. Apple pricing is applied by
+tools/ios/asc_iap_align.py (USA price point + equalizations).
+Modes: inspect | apply. Never submits for review."""
+import json,os,sys,subprocess
+mode=sys.argv[1] if len(sys.argv)>1 else 'inspect'
+targets={'pro_weekly':{'USD':1.99},'pro_monthly':{'USD':3.99},'pro_yearly':{'USD':19.99},'pro_yrdisc':{'USD':14.99},'pro_lifetime':{'USD':34.99},'pro_lifetime_discount':{'USD':24.99}}
+# Reuse proven .github/play_pricing.py (ported from sibling app).
+sa=os.environ.get('PLAY_SA_JSON','')
+if sa and not os.path.exists('play-sa.json'):
+    open('play-sa.json','w').write(sa)
+pkg=os.environ.get('PACKAGE_NAME','com.roidnet.mealplan.grocerylist')
+r=subprocess.run([sys.executable,'.github/play_pricing.py',pkg,mode,json.dumps(targets)])
+sys.exit(r.returncode)

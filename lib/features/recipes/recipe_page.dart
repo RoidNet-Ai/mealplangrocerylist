@@ -30,6 +30,43 @@ class _RecipePageState extends State<RecipePage> {
     final plan = app.plan;
     final inPlan = plan != null && plan.usedRecipeIds.contains(recipe.id);
 
+    // Central gate: every entry point (list, plan, saved plan, restore)
+    // lands here, so a locked recipe shows the lock, never its content.
+    if (!app.isRecipeUnlocked(recipe.id)) {
+      return Scaffold(
+        appBar: AppBar(title: Text(recipe.name(s.code))),
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Icon(Icons.lock_outline, size: 48),
+                const SizedBox(height: 16),
+                Text(
+                  s.rtl
+                      ? 'هذه الوصفة ضمن خطة بلس. افتحها باشتراك أو بمشاهدة إعلان.'
+                      : 'This recipe is part of Plus. Open it with a plan '
+                            'or by watching an ad.',
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 16),
+                FilledButton(
+                  onPressed: () => app.upgrade.openLockedFeature(
+                    context,
+                    ar: s.rtl,
+                    onRewardedUnlock: () => app.unlockWithReward(recipe.id),
+                  ),
+                  child: Text(s.rtl ? 'افتح الوصفة' : 'Unlock this recipe'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: Text(recipe.name(s.code)),
