@@ -3,4 +3,4 @@
 # shipping file does not match its hash, or the painted count is not the bank
 # floored above a hundred and stated exactly below it.
 fastlane/metadata/android/en-US/images/featureGraphic.png	39412d84facb36dbcd54b328889045c949fdfd82293f9b3de0127f100b488cf1	100
-fastlane/metadata/android/ar/images/featureGraphic.png	96ab0dc7d691a82a85eb0f1b3dc20f12859432004926cc273ab007679b76d95f	100
+fastlane/metadata/android/ar/images/featureGraphic.png	4602318c3604d3d8012e61b4f707a801303032de6a8e53b97d8d6f09f93c07f7	100
