@@ -5,6 +5,7 @@ Proves Muhammad's 1.0.0+3 complaints are fixed in the shipped build:
 shuffle changes the dinners, Arabic screens use Latin digits, and the
 banner/native/app-open placements load. Screenshots land in build/proof.
 """
+import os
 import re
 import subprocess
 import sys
