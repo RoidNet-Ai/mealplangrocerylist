@@ -25,10 +25,10 @@ Default language on both stores: English (United States). Arabic is an additiona
 
 | Field | en-US | ar-SA |
 | --- | --- | --- |
-| Name | `Meal Planner & Grocery List` (27 / 30) | `خطة الوجبات وقائمة التسوق` (25 / 30) |
-| Subtitle | `Weekly dinners, one list` (24 / 30) | `عشاء الأسبوع وقائمة تسوق` (24 / 30) |
+| Name | `Meal Plan & Grocery List` (24 / 30) | `خطة الوجبات وقائمة التسوق` (25 / 30) |
+| Subtitle | `Weekly meal plan, one list` (26 / 30) | `عشاء الأسبوع وقائمة تسوق` (24 / 30) |
 | Keywords | `recipes,shopping,family,cooking,menu,pantry,portions,leftovers,ingredients,levantine,gulf` (89 / 100 bytes) | `وصفات,طبخ,مقادير,مؤونة,أكلات,عائلة,مطبخ,حصص,بواقي` (90 / 100 bytes) |
-| Description | `description.txt` (2305 / 4,000) | `description.txt` (1729 / 4,000) |
+| Description | `description.txt` (2453 / 4,000) | `description.txt` (1909 / 4,000) |
 
 | App Store record | Value |
 | --- | --- |
