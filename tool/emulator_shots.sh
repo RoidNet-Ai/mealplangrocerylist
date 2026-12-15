@@ -72,29 +72,42 @@ echo "launching"
 adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 || true
 sleep 12
 
+# The store set is taken in the listing's language; the app keeps its own
+# language setting, which the capture build seeds from CAPTURE_LOCALE.
+LOC="${CAPTURE_LOCALE:-en}"
+if [ "$LOC" = "ar" ]; then
+  L_CTAW='خطّط وجبات الأسبوع|خطّط'; L_NEXT='^التالي$'; L_BUILD='جهّز خطة الأسبوع'
+  L_GROCERY='قائمة التسوق'; L_RECIPES='^الوصفات$'; L_COOK='ابدأ الطهي|ابدأ الطبخ'
+  FX_RECIPES=880
+else
+  L_CTAW='Plan my week'; L_NEXT='^Next$'; L_BUILD='Build my week'
+  L_GROCERY='Grocery list'; L_RECIPES='^Recipes$'; L_COOK='Start cooking'
+  FX_RECIPES=200
+fi
+
 # 1. Home, as a fresh install shows it.
-wait_node 'Plan my week|Dinner this week|Meal Planner' 240
+wait_node "$L_CTAW|Dinner this week|Meal Planner" 240
 shot 01-home; dump_ui 01
 
 # 2. The wizard: people, then three Nexts, then build.
-tap_text 'Plan my week' 540 1100 5
+tap_text "$L_CTAW" 540 1100 5
 shot 02-wizard; dump_ui 02
-for i in 1 2 3; do tap_text '^Next$' 540 2200 4; done
+for i in 1 2 3; do tap_text "$L_NEXT" 540 2200 4; done
 shot 03-wizard-last; dump_ui 03
-tap_text 'Build my week' 540 2200 10
+tap_text "$L_BUILD" 540 2200 10
 shot 04-plan; dump_ui 04
 
 # 3. Grocery list, then the recipes tab from home.
-tap_text 'Grocery list' 540 2200 6
+tap_text "$L_GROCERY" 540 2200 6
 shot 05-grocery; dump_ui 05
 adb shell input keyevent 4 || true; sleep 4
 adb shell input keyevent 4 || true; sleep 4
 shot 06-home-again; dump_ui 06
-tap_text '^Recipes$' 200 2300 6
+tap_text "$L_RECIPES" 200 2300 6
 shot 07-recipes; dump_ui 07
 tap_text 'Mujadara|Chickpeas|Stew|Bake' 540 900 6
 shot 08-recipe; dump_ui 08
-tap_text 'Start cooking' 540 2200 6
+tap_text "$L_COOK" 540 2200 6
 shot 09-cook; dump_ui 09
 adb shell input keyevent 4 || true; sleep 4
 
