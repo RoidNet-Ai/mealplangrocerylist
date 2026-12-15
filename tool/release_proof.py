@@ -124,11 +124,6 @@ def main():
         tap_text("Meal Plan & Grocery List", timeout=15)
         time.sleep(6)
         shot("02b-relaunched")
-    # A full-screen test ad may be up; dismiss it without tapping the ad.
-    if any("Test Ad" in x for x in texts(dump())):
-        sh("adb", "shell", "input", "keyevent", "4")
-        time.sleep(3)
-        shot("02b-after-ad-dismiss")
     # Default language is English; switch to Arabic like Muhammad's device.
     if not any("خطّط" in x for x in texts(dump())):
         tap_text("Change language", timeout=15)
