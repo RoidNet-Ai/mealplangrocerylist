@@ -78,7 +78,7 @@ def tap_text(needle, timeout=60, exact=False):
             and len(texts(nodes)) <= 6
             and not any(needle in x for x in texts(nodes))
         ):
-            print("dismissing full-screen test ad with Back")
+            print("dismissing full-screen test ad with Back", nodes)
             sh("adb", "shell", "input", "keyevent", "4")
             time.sleep(3)
             continue
