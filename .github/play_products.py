@@ -14,8 +14,8 @@ s=AuthorizedSession(c)
 B=f'https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{pkg}'
 TARGETS={'pro_weekly':1.99,'pro_monthly':3.99,'pro_yearly':19.99,'pro_yrdisc':14.99,'pro_lifetime':34.99,'pro_lifetime_discount':24.99}
 PERIODS={'pro_weekly':'P1W','pro_monthly':'P1M','pro_yearly':'P1Y','pro_yrdisc':'P1Y'}
-BENEFIT_EN='All recipes, pantry packs and substitutions'
-BENEFIT_AR='كل الوصفات وحزم المؤونة والبدائل'
+BENEFIT_EN='All recipes and pantry packs'
+BENEFIT_AR='كل الوصفات وحزم المؤونة'
 TITLES={
  'pro_weekly':(('Pro Weekly','All recipes and pantry packs for a week'),('Pro أسبوعي','كل الوصفات وحزم المؤونة لأسبوع')),
  'pro_monthly':(('Pro Monthly','All recipes and pantry packs for a month'),('Pro شهري','كل الوصفات وحزم المؤونة لشهر')),
@@ -87,7 +87,7 @@ for suf in ('pro_lifetime','pro_lifetime_discount'):
             regional.append({'regionCode':'US','price':money(TARGETS[suf]),'availability':'AVAILABILITY_AVAILABLE'})
         (title,desc),(title_ar,desc_ar)=TITLES[suf]
         body={'productId':pid,'listings':[{'languageCode':'en-US','title':title,'description':desc},{'languageCode':'ar','title':title_ar,'description':desc_ar}],'purchaseOptions':[{'purchaseOptionId':'buy','buyOption':{'legacyCompatible':True},'regionalPricingAndAvailabilityConfigs':regional,'newRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'availability':'AVAILABILITY_AVAILABLE'}}]}
-        r=s.post(B+'/oneTimeProducts',params={'productId':pid,'regionsVersion.version':'2026/01'},json=body)
+        r=s.patch(f'{B}/oneTimeProducts/{pid}',params={'regionsVersion.version':'2026/01','updateMask':'listings,purchaseOptions'},json=body)
         print('CREATE_OTP',pid,r.status_code,r.text[:1000]); ok=ok and r.ok
         if r.ok:
             r=s.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions:batchUpdateStates",json={'requests':[{'activatePurchaseOptionRequest':{'packageName':pkg,'productId':pid,'purchaseOptionId':'buy'}}]})

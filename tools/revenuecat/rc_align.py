@@ -157,6 +157,13 @@ def apply(apps,products,entitlements,offering_packages):
     # package), RC store_identifier for a Play subscription is
     # <productId>:<basePlanId>. A wrong-format Play product is deleted and
     # recreated with the exact store id.
+    # Legacy single-lifetime product from the pre-Plus design: it blocks
+    # the $rc_lifetime package, so remove it from RevenueCat.
+    for p in list(products):
+        if p.get("store_identifier")=="meal_pack_lifetime":
+            print("deleting legacy RC product",p["id"])
+            write(f"delete legacy {p['id']}","DELETE",f"/projects/{PROJECT}/products/{p['id']}")
+            products.remove(p)
     by_key={(p.get("app_id"),p.get("store_identifier")):p for p in products}
     wanted={}  # (app_id, suffix) -> rc product id
     for suf in SUFFIXES:
