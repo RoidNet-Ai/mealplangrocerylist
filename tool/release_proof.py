@@ -63,6 +63,15 @@ def tap_text(needle, timeout=60, exact=False):
                     time.sleep(6)
                     break
             continue
+        # A full-screen test ad may cover the screen; Back dismisses it
+        # without tapping the ad itself.
+        if any("Test Ad" in x for x in texts(nodes)) and not any(
+            needle in x for x in texts(nodes)
+        ):
+            print("dismissing full-screen test ad with Back")
+            sh("adb", "shell", "input", "keyevent", "4")
+            time.sleep(3)
+            continue
         for text, desc, x, y in nodes:
             if (text == needle if exact else needle in text) or needle in desc:
                 sh("adb", "shell", "input", "tap", str(x), str(y))
