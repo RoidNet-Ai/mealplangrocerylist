@@ -90,8 +90,17 @@ def main():
     time.sleep(8)
     shot("01-home")
     wait_log("AdsInit: ready", 90)
-    wait_log("AdsInit: banner loaded", 90)
+    wait_log("AdsInit: banner loaded", 45)
     shot("02-home-banner")
+    # If the system dropped us on the launcher, tap our own icon there:
+    # that both proves the icon is visible and relaunches the app.
+    if any("Meal Plan & Grocery List" in x for x in texts(dump())) and not any(
+        "Plan my week" in x or "خطّط" in x for x in texts(dump())
+    ):
+        shot("02a-launcher-icon")
+        tap_text("Meal Plan & Grocery List", timeout=15)
+        time.sleep(6)
+        shot("02b-relaunched")
     # A full-screen test ad may be up; dismiss it without tapping the ad.
     if any("Test Ad" in x for x in texts(dump())):
         sh("adb", "shell", "input", "keyevent", "4")
