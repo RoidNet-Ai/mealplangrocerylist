@@ -87,7 +87,7 @@ for suf in ('pro_lifetime','pro_lifetime_discount'):
             regional.append({'regionCode':'US','price':money(TARGETS[suf]),'availability':'AVAILABILITY_AVAILABLE'})
         (title,desc),(title_ar,desc_ar)=TITLES[suf]
         body={'productId':pid,'listings':[{'languageCode':'en-US','title':title,'description':desc},{'languageCode':'ar','title':title_ar,'description':desc_ar}],'purchaseOptions':[{'purchaseOptionId':'buy','buyOption':{'legacyCompatible':True},'regionalPricingAndAvailabilityConfigs':regional,'newRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'availability':'AVAILABILITY_AVAILABLE'}}]}
-        r=s.patch(f'{B}/oneTimeProducts/{pid}',params={'regionsVersion.version':'2026/01','updateMask':'listings,purchaseOptions','allowMissing':'true'},json=body)
+        r=s.post(B+'/oneTimeProducts:batchUpdate',json={'requests':[{'updateOneTimeProductRequest':{'oneTimeProduct':body,'updateMask':'listings,purchaseOptions','allowMissing':True,'regionsVersion':{'version':'2026/01'}}}]})
         print('CREATE_OTP',pid,r.status_code,r.text[:1000]); ok=ok and r.ok
         if r.ok:
             r=s.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions:batchUpdateStates",json={'requests':[{'activatePurchaseOptionRequest':{'packageName':pkg,'productId':pid,'purchaseOptionId':'buy'}}]})
