@@ -234,12 +234,12 @@ class AppOpenAdsObserver with WidgetsBindingObserver {
     switch (state) {
       case AppLifecycleState.paused:
       case AppLifecycleState.hidden:
-        // The first minute belongs to launch/onboarding: consent forms and
+        // The first three minutes belong to launch/onboarding: consent forms and
         // system dialogs pause the app there, and returning from one of
         // those is not a genuine return from the background.
         if (_launchedAt != null &&
             DateTime.now().difference(_launchedAt!) <
-                const Duration(seconds: 60)) {
+                const Duration(seconds: 180)) {
           return;
         }
         _backgroundedAt ??= DateTime.now();
