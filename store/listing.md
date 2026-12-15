@@ -9,11 +9,11 @@ Default language on both stores: English (United States). Arabic is an additiona
 | Field | Value | Characters |
 | --- | --- | --- |
 | App name, en-US (limit 30) | `Meal Planner & Grocery List` | 27 / 30 |
-| Short description, en-US (limit 80) | `Weekly family dinners and one grocery list, scaled to your table, offline.` | 74 / 80 |
-| Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 2275 / 4,000 |
+| Short description, en-US (limit 80) | `Meal Planner for family dinners: scale portions and shop from one grocery list.` | 79 / 80 |
+| Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 3542 / 4,000 |
 | App name, ar (limit 30) | `خطة الوجبات وقائمة التسوق` | 25 / 30 |
-| Short description, ar (limit 80) | `عشاء الأسبوع وقائمة تسوق واحدة، بمقادير على قياس أهل البيت، وبلا إنترنت.` | 72 / 80 |
-| Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 1729 / 4,000 |
+| Short description, ar (limit 80) | `خطة الوجبات وقائمة التسوق: رتّب عشاء الأسبوع واضبط المقادير لعدد الأشخاص.` | 73 / 80 |
+| Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 2755 / 4,000 |
 | Category | Lifestyle |  |
 | Contains ads | yes. Every ad answer on both stores is the ads-on set (see `docs/store/store-forms.md`) |  |
 | In-app purchases | **no**. No billing code in this app. |  |
