@@ -26,6 +26,18 @@ r = s.put(f'{B}/edits/{eid}/details', json=details)
 print('DETAILS_PUT (phone removed)', r.status_code, r.text[:300])
 if not r.ok:
     sys.exit(1)
+# Listing text in the same edit/commit (descriptions carry no phone).
+for code, folder in (('en-US', 'en-US'), ('ar', 'ar')):
+    m = f'fastlane/metadata/android/{folder}'
+    rd = lambda f: open(f'{m}/{f}').read().strip()
+    body = {'language': code, 'title': rd('title.txt'),
+            'shortDescription': rd('short_description.txt'),
+            'fullDescription': rd('full_description.txt')}
+    assert '+90' not in body['fullDescription'] and '+963' not in body['fullDescription']
+    r = s.put(f'{B}/edits/{eid}/listings/{code}', json=body)
+    print('LISTING', code, r.status_code, r.text[:300])
+    if not r.ok:
+        sys.exit(1)
 aab = sorted(glob.glob('aab/*.aab'))[0]
 print('AAB', aab, os.path.getsize(aab))
 with open(aab, 'rb') as fh:

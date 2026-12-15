@@ -32,6 +32,6 @@ The app helps you organize dinners and groceries. It does not check food allergi
 
 For support and inquiries: info@roidnet.com
 
-Support: info@roidnet.com · +905510185488
+Support: info@roidnet.com
 Privacy Policy: https://roidnet.com/links/app-privacy.html
 Terms of Use (EULA): https://roidnet.com/links/app-terms.html
