@@ -127,6 +127,42 @@ jobs:
           sed -i '' "s|^FLUTTER_BUILD_NUMBER=.*|FLUTTER_BUILD_NUMBER=$BUILD_NUMBER|" ios/Flutter/Generated.xcconfig
           grep -E '^FLUTTER_BUILD_(NAME|NUMBER)=' ios/Flutter/Generated.xcconfig
 
+      - name: Free a development certificate slot (CI creates one per run)
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          pip install --quiet pyjwt cryptography requests
+          python3 - <<'PYEOF'
+          import os, time, jwt, requests
+          key = os.environ["ASC_KEY_P8"].strip()
+          if "BEGIN PRIVATE KEY" not in key:
+              import base64
+              try: key = base64.b64decode(key).decode()
+              except Exception: key = key.replace("\\n", "\n")
+          now = int(time.time())
+          tok = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": now,
+                            "exp": now + 600, "aud": "appstoreconnect-v1"},
+                           key, algorithm="ES256",
+                           headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"})
+          h = {"Authorization": "Bearer " + tok}
+          r = requests.get("https://api.appstoreconnect.apple.com/v1/certificates",
+                           headers=h, params={"limit": 100}, timeout=60)
+          certs = r.json().get("data", [])
+          dev = [c for c in certs
+                 if c["attributes"].get("certificateType") == "DEVELOPMENT"
+                 and c["attributes"].get("displayName") == "Created via API"]
+          dev.sort(key=lambda c: c["attributes"].get("expirationDate") or "")
+          print("development Created-via-API certs:", len(dev))
+          # Ephemeral runners lose the private keys, so old ones are dead
+          # weight; Apple caps development certificates and archive fails
+          # with "maximum number of certificates" once full.
+          for c in dev[:2]:
+              rr = requests.delete(
+                  "https://api.appstoreconnect.apple.com/v1/certificates/" + c["id"],
+                  headers=h, timeout=60)
+              print("revoked", c["id"], rr.status_code)
+          PYEOF
+
       - name: Archive with automatic signing via App Store Connect API key
         run: |
           xcodebuild \
