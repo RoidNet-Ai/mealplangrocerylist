@@ -12,6 +12,20 @@ s = AuthorizedSession(c)
 B = f'https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PKG}'
 e = s.post(B + '/edits', json={}); print('EDIT', e.status_code, e.text[:200] if not e.ok else '')
 eid = e.json()['id']
+# Public contact in the same edit/commit: email + website only, no
+# public phone (Muhammad 2026-12-15). Play auto-sends details changes,
+# so removing it here avoids a separate review send before production.
+d = s.get(f'{B}/edits/{eid}/details')
+details = d.json() if d.ok else {}
+print('DETAILS before', details)
+details['contactEmail'] = 'info@roidnet.com'
+details['contactWebsite'] = 'https://roidnet.com/'
+details.pop('contactPhone', None)
+details['defaultLanguage'] = details.get('defaultLanguage') or 'en-US'
+r = s.put(f'{B}/edits/{eid}/details', json=details)
+print('DETAILS_PUT (phone removed)', r.status_code, r.text[:300])
+if not r.ok:
+    sys.exit(1)
 aab = sorted(glob.glob('aab/*.aab'))[0]
 print('AAB', aab, os.path.getsize(aab))
 with open(aab, 'rb') as fh:
