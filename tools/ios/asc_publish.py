@@ -342,13 +342,12 @@ def upload_build(client, app, short_version, build_number, ipa):
     client.call('PATCH', '/v1/buildUploadFiles/%s' % file_id,
                 {'data': {'type': 'buildUploadFiles', 'id': file_id,
                           'attributes': {'uploaded': True}}})
-    # Commit the upload itself: without this PATCH the build never appears
-    # in /v1/builds and processing never starts (build 5 sat invisible
-    # through runs 49661342628/49667100737/49668637974).
-    client.call('PATCH', '/v1/buildUploads/%s' % upload_id,
-                {'data': {'type': 'buildUploads', 'id': upload_id,
-                          'attributes': {'uploaded': True}}})
-    say('uploaded', '%s (%d bytes)' % (ipa, size))
+    say('uploaded', '%s (%d bytes) upload_id=%s' % (ipa, size, upload_id))
+    try:
+        st = client.call('GET', '/v1/buildUploads/%s' % upload_id)
+        say('upload_state', json.dumps(st.get('data', {}).get('attributes')))
+    except Exception as e:
+        say('upload_state', 'read failed: %s' % e)
 
 
 def attach(client, ver, build_id, dry_run):

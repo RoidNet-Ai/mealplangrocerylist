@@ -30,6 +30,11 @@ if _expected and str(app['id'] if isinstance(app,dict) else app)!=_expected:
 
 for b in getall('/v1/builds',**{'filter[app]':app['id'],'limit':20,'sort':'-uploadedDate'}):
     print('BUILDS_LIST',b['id'],b['attributes'])
+try:
+    for u in getall(f"/v1/apps/{app['id']}/buildUploads",**{'limit':20}):
+        print('BUILD_UPLOADS',u['id'],u['attributes'])
+except Exception as e:
+    print('BUILD_UPLOADS read failed',e)
 for info in getall(f"/v1/apps/{app['id']}/appInfos"):
     print('APPINFO',info['id'],info['attributes'],'relationships=',info.get('relationships'))
     for rel in ('primaryCategory','primarySubcategoryOne','primarySubcategoryTwo','secondaryCategory','secondarySubcategoryOne','secondarySubcategoryTwo'):
