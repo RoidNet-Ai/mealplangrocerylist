@@ -90,8 +90,8 @@ PYEOF
 }
 dismiss_anr() {
   # Emulator Pixel Launcher ANR dialog can cover the app; tap Wait.
-  for i in 1 2 3; do
-    if has_text "isn't responding"; then tap_text "Wait" || true; sleep 3; else break; fi
+  for i in 1 2 3 4 5; do
+    if has_text "isn't responding"; then tap_text "Close app" || tap_text "Wait" || true; sleep 3; else break; fi
   done
 }
 dismiss_consent() {
