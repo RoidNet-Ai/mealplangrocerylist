@@ -112,7 +112,7 @@ def normalize_pem(value):
         body="".join(v.split()); lines=[body[i:i+64] for i in range(0,len(body),64)]
         v="-----BEGIN PRIVATE KEY-----\n"+"\n".join(lines)+"\n-----END PRIVATE KEY-----"
     return v+"\n"
-def write(label,method,path,body):
+def write(label,method,path,body=None):
     status,data=call(method,path,body)
     print(label,"->",status)
     if status>=300:
