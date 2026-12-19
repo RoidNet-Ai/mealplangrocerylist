@@ -50,23 +50,23 @@ PALETTES = [
 # ------------------------------------------------------------- headlines
 # (lines, subtitle) per raw slot; honest claims only.
 EN = [
-    (["Your whole week", "of dinners, planned"], "105 recipes · 40 free"),
+    (["Your whole week", "of dinners, planned"], "105 recipes, each with its cost"),
     (["Dinners sized", "for your family"], "Servings and times at a glance"),
     (["One grocery list", "for the whole week"], "Grouped by aisle, pantry first"),
     (["Shop only", "what's missing"], "Pantry packs check what you have"),
     (["Your plans stay", "on your phone"], "The last 10 weeks, saved on-device"),
     (["Quantities scale", "to your table"], "Every amount follows your headcount"),
     (["Chicken, fish or", "vegetarian — your call"], "Cook once, eat twice if you like"),
-    (["105 recipes.", "40 of them free."], "Works fully offline"),
+    (["105 recipes.", "Every one costed."], "Works fully offline"),
     (["Don't like it?", "Shuffle it."], "Swap any dinner in one tap"),
     (["Share the list", "in one tap"], "Copy it or send it to the shopper"),
 ]
 AR = [
-    (["عشاء أسبوعك", "مخطّط بالكامل"], "١٠٥ وصفة · ٤٠ مجانية"),
+    (["عشاء أسبوعك", "مخطّط بالكامل"], "١٠٥ وصفة، كل واحدة بتكلفتها"),
     (["وجبات على مقاس", "عائلتك"], "الحصص والأوقات بنظرة واحدة"),
     (["قائمة تسوّق واحدة", "للأسبوع كله"], "مرتّبة حسب القسم، والمؤونة أولًا"),
     (["يعمل دون إنترنت", "بالكامل"], "خططك محفوظة على جهازك"),
-    (["٤٠ وصفة مجانية", "للبدء فورًا"], "من أصل ١٠٥ وصفة"),
+    (["١٠٥ وصفة", "جاهزة لأسبوعك"], "مصنّفة حسب النوع والوقت"),
     (["الكميات على عدد", "أفراد عائلتك"], "كل مقدار يتبع عدد الأشخاص"),
     (["دجاج، سمك، أو نباتي", "— اختيارك أنت"], "اطبخ مرة وكُل مرتين إن أردت"),
     (["عربي وإنجليزي", "في تطبيق واحد"], "بدّل اللغة في أي وقت"),
@@ -240,8 +240,8 @@ def header(lang, shots):
                         radius=8, fill=accent)
     sf = font(lang, 72, bold=False)
     draw_text(d, (tx, y + 90), sub, sf, lang, anchor=anchor)
-    items = (["105 recipes", "40 free", "Offline"] if lang == "en"
-             else ["١٠٥ وصفة", "٤٠ مجانية", "دون إنترنت"])
+    items = (["105 recipes", "4 dinners a week", "Offline"] if lang == "en"
+             else ["١٠٥ وصفة", "٤ عشاءات أسبوعيًا", "دون إنترنت"])
     chips(d, lang, items, tx, y + 210, 1.55, accent,
           align="right" if rtl else "left")
     # two phones on the opposite side, slight tilt, mostly visible
@@ -262,8 +262,8 @@ def search(lang, shots):
     d = ImageDraw.Draw(img)
     title = ("Dinner planned. List ready." if lang == "en"
              else "العشاء مخطّط… والقائمة جاهزة")
-    sub = ("105 recipes · 40 free · works offline" if lang == "en"
-           else "١٠٥ وصفة · ٤٠ مجانية · يعمل دون إنترنت")
+    sub = ("105 recipes · one list · works offline" if lang == "en"
+           else "١٠٥ وصفة · قائمة واحدة · يعمل دون إنترنت")
     bf = font(lang, 64, bold=True)
     draw_text(d, (W / 2, 170), BRAND[lang], bf, lang, fill=(255, 205, 92))
     hf, hs = fit_font(d, [title], lang, 215, W * 0.92)
@@ -301,8 +301,8 @@ def feature(lang, shot):
     d.rounded_rectangle([tx - (84 if rtl else 0), y - 14,
                          tx + (0 if rtl else 84), y - 14 + 9],
                         radius=4, fill=accent)
-    sub = ("105 recipes · 40 free · offline" if lang == "en"
-           else "١٠٥ وصفة · ٤٠ مجانية · دون إنترنت")
+    sub = ("105 recipes · one list · offline" if lang == "en"
+           else "١٠٥ وصفة · قائمة واحدة · دون إنترنت")
     sf, _ = fit_font(d, [sub], lang, 35, 610, bold=False)
     draw_text(d, (tx, y + 52), sub, sf, lang, anchor=anchor)
     ph = phone(shot, 262).rotate(-4 if rtl else 4, expand=True,
