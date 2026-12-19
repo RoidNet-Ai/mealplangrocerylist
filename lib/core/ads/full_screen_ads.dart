@@ -45,7 +45,7 @@ abstract final class FullScreenAds {
       !ProStore.instance.pro;
 
   static AdRequest get _request => AdRequest(
-    nonPersonalizedAds: AdConfig.nonPersonalized ? true : null,
+    nonPersonalizedAds: true,
   );
 
   static void _dismissed() {
