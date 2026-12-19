@@ -16,7 +16,7 @@ Future<void> main() async {
   // Capture builds only: the store set is taken in the language of the listing
   // it goes into, and this app keeps its own language setting rather than
   // following the device. A shipped build never reaches this.
-  if (const bool.fromEnvironment('CAPTURE_MODE')) {
+  if (const bool.fromEnvironment('CAPTURE_MODE') && !kReleaseMode) {
     const captureLocale = String.fromEnvironment('CAPTURE_LOCALE', defaultValue: 'en');
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('lang', captureLocale);
