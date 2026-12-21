@@ -9,6 +9,12 @@ import '../../core/config/app_config.dart';
 import '../../core/strings.dart';
 import '../../upgrade/pro_store.dart';
 
+/// One platform lookup for the life of the process: a future made inside
+/// build() starts again on every rebuild, so the widget behind it drops back to
+/// waiting on a theme change, a rotation or a keyboard opening.
+final Future<PackageInfo> _roidnetPackageInfo = PackageInfo.fromPlatform();
+
+
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
@@ -154,7 +160,7 @@ class SettingsPage extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             FutureBuilder<PackageInfo>(
-              future: PackageInfo.fromPlatform(),
+              future: _roidnetPackageInfo,
               builder: (context, snapshot) {
                 final version = snapshot.hasData
                     ? '${snapshot.data!.version} (${snapshot.data!.buildNumber})'
