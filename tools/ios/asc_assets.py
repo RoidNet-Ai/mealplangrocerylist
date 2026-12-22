@@ -139,7 +139,7 @@ def apply_screenshots(app,ver):
 def apply_metadata(app,ver):
     ok=True
     # Copyright + manual release on the version (store-fields rule).
-    st,d=call('PATCH',f"/v1/appStoreVersions/{ver['id']}",{'data':{'type':'appStoreVersions','id':ver['id'],'attributes':{'copyright':'2026 RoidNet','releaseType':'MANUAL'}}})
+    st,d=call('PATCH',f"/v1/appStoreVersions/{ver['id']}",{'data':{'type':'appStoreVersions','id':ver['id'],'attributes':{'copyright':'2026 RoidNet','releaseType':'AFTER_APPROVAL'}}})
     print('VERSION_PATCH copyright/releaseType',st); ok=ok and st<300
     # App-info localizations: name, subtitle, privacy policy URL.
     infos=getall(f"/v1/apps/{app['id']}/appInfos",**{'limit':10})
