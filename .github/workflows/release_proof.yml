@@ -53,6 +53,7 @@ jobs:
           ls -la build/app/outputs/flutter-apk/app-release.apk
       - name: Prove the icon inside the APK is ours
         run: |
+          set -o pipefail
           APK=build/app/outputs/flutter-apk/app-release.apk
           mkdir -p build/proof
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort | tail -1)
