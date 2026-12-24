@@ -22,13 +22,11 @@ def pick_font(candidates):
             return c
     raise FileNotFoundError(candidates)
 
-EN_BOLD = pick_font([
-    f"{ROOT}/assets/fonts/NotoSans-Bold.ttf",
-    "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
-    f"{ROOT}/assets/fonts/NotoSans-Regular.ttf",
-])
-EN_REG = pick_font([f"{ROOT}/assets/fonts/NotoSans-Regular.ttf",
-                    "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"])
+# Both faces live in the repo. They used to fall back to /usr/share/fonts, which
+# made the frames reproducible only on a machine that had Noto installed.
+EN_BOLD = pick_font([f"{ROOT}/assets/fonts/NotoSans-Bold.ttf",
+                     f"{ROOT}/assets/fonts/NotoSans-Regular.ttf"])
+EN_REG = pick_font([f"{ROOT}/assets/fonts/NotoSans-Regular.ttf"])
 AR_BOLD = f"{ROOT}/assets/fonts/Almarai-Bold.ttf"
 AR_REG = f"{ROOT}/assets/fonts/Almarai-Regular.ttf"
 

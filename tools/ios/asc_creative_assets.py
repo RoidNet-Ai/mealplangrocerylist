@@ -18,6 +18,13 @@ import argparse
 import hashlib
 import json
 import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# The faces come from the repo: /usr/share/fonts/truetype/dejavu/... made these
+# creatives reproducible only on a machine with DejaVu installed, and the bare
+# except below then drew them in the default face without saying so.
+FONT_BOLD = os.path.join(ROOT, "assets", "fonts", "DejaVuSans-Bold.ttf")
+FONT_REG = os.path.join(ROOT, "assets", "fonts", "DejaVuSans.ttf")
 import sys
 import time
 
@@ -245,14 +252,15 @@ def main():
                     d = ImageDraw.Draw(canvas)
                     try:
                         from PIL import ImageFont
-                        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 190)
-                        font2 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 110)
+                        font = ImageFont.truetype(FONT_BOLD, 190)
+                        font2 = ImageFont.truetype(FONT_REG, 110)
                     except Exception:
                         font = font2 = None
                     d.text((180, h // 2 - 260), "Meal Planner", fill=(255, 255, 255), font=font)
                     d.text((180, h // 2 - 40), "Weekly dinners, one grocery list", fill=(160, 200, 255), font=font2)
-                    os.makedirs("/tmp/creative", exist_ok=True)
-                    path = "/tmp/creative/%s-%s.png" % (locale, placement_type.lower())
+                    out_dir = os.path.join(ROOT, "build", "creative")
+                    os.makedirs(out_dir, exist_ok=True)
+                    path = os.path.join(out_dir, "%s-%s.png" % (locale, placement_type.lower()))
                     canvas.save(path)
                     say("generated", path)
                 except Exception as e:
