@@ -9,6 +9,7 @@ Outputs: Apple designed 1320x2868 + 1179x2556, header 3840x1646,
 Arabic shaping relies on libraqm (PIL features.check('raqm')) with
 direction='rtl'.  No commit/push is done here; files are written in place.
 """
+import importlib.util
 import os
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
@@ -46,32 +47,22 @@ PALETTES = [
 ]
 
 # ------------------------------------------------------------- headlines
-# (lines, subtitle) per raw slot; honest claims only.
-EN = [
-    (["Your whole week", "of dinners, planned"], "105 recipes, each with its cost"),
-    (["Dinners sized", "for your family"], "Servings and times at a glance"),
-    (["One grocery list", "for the whole week"], "Grouped by aisle, pantry first"),
-    (["Shop only", "what's missing"], "Pantry packs check what you have"),
-    (["Your plans stay", "on your phone"], "The last 10 weeks, saved on-device"),
-    (["Quantities scale", "to your table"], "Every amount follows your headcount"),
-    (["Chicken, fish or", "vegetarian — your call"], "Cook once, eat twice if you like"),
-    (["105 recipes.", "Every one costed."], "Works fully offline"),
-    (["Don't like it?", "Shuffle it."], "Swap any dinner in one tap"),
-    (["Share the list", "in one tap"], "Copy it or send it to the shopper"),
-]
-AR = [
-    (["عشاء أسبوعك", "مخطّط بالكامل"], "١٠٥ وصفة، كل واحدة بتكلفتها"),
-    (["وجبات على مقاس", "عائلتك"], "الحصص والأوقات بنظرة واحدة"),
-    (["قائمة تسوّق واحدة", "للأسبوع كله"], "مرتّبة حسب القسم، والمؤونة أولًا"),
-    (["يعمل دون إنترنت", "بالكامل"], "خططك محفوظة على جهازك"),
-    (["١٠٥ وصفة", "جاهزة لأسبوعك"], "مصنّفة حسب النوع والوقت"),
-    (["الكميات على عدد", "أفراد عائلتك"], "كل مقدار يتبع عدد الأشخاص"),
-    (["دجاج، سمك، أو نباتي", "— اختيارك أنت"], "اطبخ مرة وكُل مرتين إن أردت"),
-    (["عربي وإنجليزي", "في تطبيق واحد"], "بدّل اللغة في أي وقت"),
-    (["ما عجبتك الوجبة؟", "بدّلها"], "استبدل أي عشاء بضغطة واحدة"),
-    (["شارك القائمة", "بضغطة واحدة"], "انسخها أو أرسلها لمن يتسوّق"),
-]
-BRAND = {"en": "MEAL PLAN & GROCERY LIST", "ar": "خطة الوجبات وقائمة التسوق"}
+# Every caption lives in store/sheet_config.py, which is what the copy gates
+# read. This file used to hold the lists itself, which made the art readable
+# only by reading python. Loaded by path so it works from any cwd.
+_spec = importlib.util.spec_from_file_location(
+    "sheet_config", os.path.join(ROOT, "store", "sheet_config.py"))
+_cfg = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_cfg)
+CONFIG = _cfg.CONFIG
+
+def _slots(lang):
+    """(lines, subtitle) per slot, from the config's (text, accent) spans."""
+    return [([span[0][0] for span in frame["lines"]], frame["sub"])
+            for frame in CONFIG["frames"][lang]]
+
+EN, AR = _slots("en"), _slots("ar")
+BRAND = {lang: CONFIG["brand"][lang][0] for lang in ("en", "ar")}
 
 # ---------------------------------------------------------------- helpers
 def gradient(w, h, top, bottom):
@@ -224,10 +215,8 @@ def header(lang, shots):
     rtl = lang == "ar"
     tx = W - 260 if rtl else 260
     anchor = "rm" if rtl else "lm"
-    title = (["Meal Plan &", "Grocery List"] if lang == "en"
-             else ["خطة الوجبات", "وقائمة التسوق"])
-    sub = ("Plan the week's dinners. Shop one list." if lang == "en"
-           else "خطّط عشاء الأسبوع، وتسوّق بقائمة واحدة")
+    title = CONFIG["header_title"][lang]
+    sub = CONFIG["brand"][lang][1]
     hf, hs = fit_font(d, title, lang, 250, 1850)
     y = 300
     for ln in title:
@@ -238,8 +227,7 @@ def header(lang, shots):
                         radius=8, fill=accent)
     sf = font(lang, 72, bold=False)
     draw_text(d, (tx, y + 90), sub, sf, lang, anchor=anchor)
-    items = (["105 recipes", "4 dinners a week", "Offline"] if lang == "en"
-             else ["١٠٥ وصفة", "٤ عشاءات أسبوعيًا", "دون إنترنت"])
+    items = CONFIG["brand"][lang][2]
     chips(d, lang, items, tx, y + 210, 1.55, accent,
           align="right" if rtl else "left")
     # two phones on the opposite side, slight tilt, mostly visible
@@ -258,10 +246,8 @@ def search(lang, shots):
     top, bottom, accent = PALETTES[1]  # tomato: loud in search results
     img = decorate(gradient(W, H, top, bottom), accent, 1)
     d = ImageDraw.Draw(img)
-    title = ("Dinner planned. List ready." if lang == "en"
-             else "العشاء مخطّط… والقائمة جاهزة")
-    sub = ("105 recipes · one list · works offline" if lang == "en"
-           else "١٠٥ وصفة · قائمة واحدة · يعمل دون إنترنت")
+    title = CONFIG["search_title"][lang]
+    sub = CONFIG["search"][lang]
     bf = font(lang, 64, bold=True)
     draw_text(d, (W / 2, 170), BRAND[lang], bf, lang, fill=(255, 205, 92))
     hf, hs = fit_font(d, [title], lang, 215, W * 0.92)
@@ -289,8 +275,7 @@ def feature(lang, shot):
     rtl = lang == "ar"
     tx = W - 56 if rtl else 56
     anchor = "rm" if rtl else "lm"
-    title = (["Meal Plan &", "Grocery List"] if lang == "en"
-             else ["خطة الوجبات", "وقائمة التسوق"])
+    title = CONFIG["feature_title"][lang]
     hf, hs = fit_font(d, title, lang, 74, 600)
     y = 128
     for ln in title:
@@ -299,8 +284,7 @@ def feature(lang, shot):
     d.rounded_rectangle([tx - (84 if rtl else 0), y - 14,
                          tx + (0 if rtl else 84), y - 14 + 9],
                         radius=4, fill=accent)
-    sub = ("105 recipes · one list · offline" if lang == "en"
-           else "١٠٥ وصفة · قائمة واحدة · دون إنترنت")
+    sub = CONFIG["feature"][lang]
     sf, _ = fit_font(d, [sub], lang, 35, 610, bold=False)
     draw_text(d, (tx, y + 52), sub, sf, lang, anchor=anchor)
     ph = phone(shot, 262).rotate(-4 if rtl else 4, expand=True,
