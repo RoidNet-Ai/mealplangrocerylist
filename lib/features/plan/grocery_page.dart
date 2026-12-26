@@ -552,7 +552,13 @@ class _SectionHeader extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: Theme.of(context).textTheme.titleMedium),
+          // The title scales down rather than breaking: a single Arabic word has no
+          // space to wrap at, and Flutter breaks it between letters instead.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(title, style: Theme.of(context).textTheme.titleMedium),
+          ),
           if (subtitle != null)
             Padding(
               padding: const EdgeInsets.only(top: 2),
