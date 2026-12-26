@@ -12,6 +12,7 @@ import 'package:mealplangrocerylist/data/storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'frame_edges.dart';
+import 'sdk_font.dart';
 
 /// Store listing screenshots, rendered from the real app root at 1080 by 2160.
 ///
@@ -38,7 +39,7 @@ void main() {
         ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
         (
           'MaterialIcons',
-          '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+          materialIconsPath(),
         ),
       ]) {
         final bytes = ByteData.sublistView(File(path).readAsBytesSync());

@@ -14,6 +14,7 @@ import 'package:mealplangrocerylist/data/repository.dart';
 import 'package:mealplangrocerylist/core/strings.dart';
 import 'package:mealplangrocerylist/data/storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'sdk_font.dart';
 
 void main() {
   testWidgets('store frame for the feature graphic', (tester) async {
@@ -35,7 +36,7 @@ void main() {
         ('Noto Sans', 'assets/fonts/NotoSans-Regular.ttf'),
         (
           'MaterialIcons',
-          '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+          materialIconsPath(),
         ),
       ]) {
         final bytes = ByteData.sublistView(File(path).readAsBytesSync());

@@ -9,6 +9,7 @@ import 'package:mealplangrocerylist/app.dart';
 import 'package:mealplangrocerylist/data/repository.dart';
 import 'package:mealplangrocerylist/data/storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'sdk_font.dart';
 
 /// Frames of a recipe added in the content pass, in Arabic: the recipe page and
 /// the first cook step. The point is to read the new Arabic on a drawn screen
@@ -33,7 +34,7 @@ void main() {
         ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
         (
           'MaterialIcons',
-          '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+          materialIconsPath(),
         ),
       ]) {
         final bytes = ByteData.sublistView(File(path).readAsBytesSync());

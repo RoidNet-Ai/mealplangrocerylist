@@ -10,6 +10,7 @@ import 'package:mealplangrocerylist/data/planner.dart';
 import 'package:mealplangrocerylist/data/repository.dart';
 import 'package:mealplangrocerylist/data/storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'sdk_font.dart';
 
 /// When this run started, so a frame older than it is one this run did not write.
 final DateTime runStart = DateTime.now();
@@ -33,7 +34,7 @@ void main() {
           ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
           (
             'MaterialIcons',
-            '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+            materialIconsPath(),
           ),
         ]) {
           final bytes = ByteData.sublistView(File(path).readAsBytesSync());
@@ -189,7 +190,7 @@ void main() {
           ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
           (
             'MaterialIcons',
-            '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+            materialIconsPath(),
           ),
         ]) {
           final bytes = ByteData.sublistView(File(path).readAsBytesSync());
@@ -249,7 +250,7 @@ void main() {
           ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
           (
             'MaterialIcons',
-            '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+            materialIconsPath(),
           ),
         ]) {
           final bytes = ByteData.sublistView(File(path).readAsBytesSync());

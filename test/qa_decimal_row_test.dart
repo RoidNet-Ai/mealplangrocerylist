@@ -9,6 +9,7 @@ import 'package:mealplangrocerylist/app.dart';
 import 'package:mealplangrocerylist/data/repository.dart';
 import 'package:mealplangrocerylist/data/storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'sdk_font.dart';
 
 /// The decimal separator has to be seen in a shopping list, not in a string:
 /// a six-person week pulls at least one ingredient past a kilo, and that row
@@ -35,7 +36,7 @@ void main() {
         ('Almarai', 'assets/fonts/Almarai-Bold.ttf'),
         (
           'MaterialIcons',
-          '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+          materialIconsPath(),
         ),
       ]) {
         final bytes = ByteData.sublistView(File(path).readAsBytesSync());

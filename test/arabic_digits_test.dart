@@ -9,6 +9,7 @@ import 'package:mealplangrocerylist/core/strings.dart';
 import 'package:mealplangrocerylist/data/repository.dart';
 import 'package:mealplangrocerylist/data/storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'sdk_font.dart';
 
 /// An Arabic screen writes its figures in Arabic-Indic digits, everywhere.
 ///
@@ -37,7 +38,7 @@ void main() {
         ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
         (
           'MaterialIcons',
-          '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+          materialIconsPath(),
         ),
       ]) {
         if (!File(path).existsSync()) continue;

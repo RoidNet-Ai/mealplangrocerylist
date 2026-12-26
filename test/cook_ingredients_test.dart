@@ -9,6 +9,7 @@ import 'package:mealplangrocerylist/app.dart';
 import 'package:mealplangrocerylist/data/repository.dart';
 import 'package:mealplangrocerylist/data/storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'sdk_font.dart';
 
 /// The method is on screen in cook mode; the amounts are not. One tap has to
 /// bring up the list, scaled exactly as the recipe page showed it.
@@ -32,7 +33,7 @@ void main() {
           ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
           (
             'MaterialIcons',
-            '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+            materialIconsPath(),
           ),
         ]) {
           final bytes = ByteData.sublistView(File(path).readAsBytesSync());

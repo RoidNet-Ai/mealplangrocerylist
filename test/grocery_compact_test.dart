@@ -9,6 +9,7 @@ import 'package:mealplangrocerylist/app.dart';
 import 'package:mealplangrocerylist/data/repository.dart';
 import 'package:mealplangrocerylist/data/storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'sdk_font.dart';
 
 /// The "add your own item" action is one row, not a card. This checks it is
 /// still there, still readable, and takes one line of the viewport.
@@ -31,7 +32,7 @@ void main() {
           ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
           (
             'MaterialIcons',
-            '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+            materialIconsPath(),
           ),
         ]) {
           final bytes = ByteData.sublistView(File(path).readAsBytesSync());

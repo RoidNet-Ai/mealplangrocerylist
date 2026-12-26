@@ -13,6 +13,7 @@ import 'package:mealplangrocerylist/core/strings.dart';
 import 'package:mealplangrocerylist/features/plan/plan_page.dart';
 import 'package:mealplangrocerylist/features/settings/settings_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'sdk_font.dart';
 
 /// Frames of the two wizard answers that were telling a person the wrong thing:
 /// the kitchen step with every kitchen offered, and the plan line that says a
@@ -37,7 +38,7 @@ void main() {
         ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
         (
           'MaterialIcons',
-          '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+          materialIconsPath(),
         ),
       ]) {
         final bytes = ByteData.sublistView(File(path).readAsBytesSync());

@@ -9,6 +9,7 @@ import 'package:mealplangrocerylist/app.dart';
 import 'package:mealplangrocerylist/data/repository.dart';
 import 'package:mealplangrocerylist/data/storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'sdk_font.dart';
 
 /// Two numbers on one line need a drawn separator, not a comma or a middot:
 /// in Arabic a punctuation mark between digits reads as another digit.
@@ -31,7 +32,7 @@ void main() {
           ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
           (
             'MaterialIcons',
-            '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+            materialIconsPath(),
           ),
         ]) {
           final bytes = ByteData.sublistView(File(path).readAsBytesSync());
