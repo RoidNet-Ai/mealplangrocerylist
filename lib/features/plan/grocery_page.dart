@@ -506,7 +506,11 @@ class _GroceryPageState extends State<GroceryPage> {
       buffer.writeln('\n[${s.t('my_extras')}]');
       for (final item in extras) {
         final done = app.checkedFor(plan).contains('extra:$item');
-        buffer.writeln('${done ? '✔' : '•'} $item');
+        // Plain ASCII, because this text leaves the app: the share sheet draws
+        // it in whatever font the receiving app has, and a check mark no font
+        // carries is a box in someone else's list. [x] and [ ] read the same in
+        // every client.
+        buffer.writeln('${done ? '[x]' : '[ ]'} $item');
       }
     }
     String? aisle;
